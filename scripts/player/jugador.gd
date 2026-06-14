@@ -27,9 +27,37 @@ func _ready():
 	floor_snap_length = snap_distance
 	floor_max_angle = deg_to_rad(45)
 
-	# 🔥 IMPORTANTE: iniciar escena en negro y hacer fade in
+	# El fade_in se maneja en animacion_despertar o por defecto si no hay animación
+	if get_tree().current_scene.name != "Casa":
+		fade_rect.modulate.a = 1.0
+		await fade_in(0.6)
+
+func animacion_despertar():
+	is_transitioning = true
+	
+	# Posición 1: Acostado
+	global_position = Vector3(3.16, 1.10, 5.48)
+	rotation_degrees = Vector3(0, 90, -90)
+	camera.rotation_degrees = Vector3.ZERO # Reset camera local rotation
+	
 	fade_rect.modulate.a = 1.0
-	await fade_in(0.6)
+	await get_tree().create_timer(1.0).timeout
+	fade_in(2.0)
+	
+	var tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	
+	# Posición 2: Sentado/Bajando la vista
+	tween.tween_property(self, "global_position", Vector3(3.16, 0.55, 5.48), 2.0)
+	tween.parallel().tween_property(self, "rotation_degrees", Vector3(0, 90, 0), 2.0)
+	
+	# Posición 3: Levantándose
+	tween.tween_property(self, "global_position", Vector3(3.16, 1.10, 5.48), 1.5)
+	
+	# Posición 4: Moviéndose a la posición final
+	tween.tween_property(self, "global_position", Vector3(2.44, 1.10, 5.48), 1.5)
+	
+	await tween.finished
+	is_transitioning = false
 
 func _input(event):
 	if is_transitioning:

@@ -58,6 +58,7 @@
 [ext_resource type="Texture2D" uid="uid://b4qlwojbm8wcd" path="res://models/modelos organizados/casa/casa_100.png" id="85_08up2"]
 [ext_resource type="Texture2D" uid="uid://bcvbc6q0l58ae" path="res://models/modelos organizados/casa/casa_102.png" id="86_3yt1o"]
 [ext_resource type="Texture2D" uid="uid://lxcybfpxwwbq" path="res://models/modelos organizados/casa/casa_103.png" id="87_wvfu0"]
+[ext_resource type="Script" path="res://scripts/levels/casa.gd" id="88_casa_script"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_a0p00"]
 
@@ -1986,6 +1987,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_noatu")
 
 [node name="Casa" type="Node3D" unique_id=1491266361]
+script = ExtResource("88_casa_script")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1539114146]
 follow_viewport_enabled = true
