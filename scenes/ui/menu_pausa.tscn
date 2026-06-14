@@ -1,0 +1,157 @@
+[gd_scene load_steps=2 format=3 uid="uid://menu_pausa_rencor"]
+
+[ext_resource type="Script" path="res://scripts/ui/menu_pausa.gd" id="1_pausa"]
+
+[node name="MenuPausa" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_pausa")
+
+[node name="Overlay" type="ColorRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.0, 0.0, 0.0, 0.72)
+mouse_filter = 0
+
+[node name="PanelPausa" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -185.0
+offset_right = 160.0
+offset_bottom = 185.0
+
+[node name="TituloPausa" type="Label" parent="PanelPausa"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -160.0
+offset_right = 160.0
+offset_top = -10.0
+offset_bottom = 46.0
+text = "PAUSA"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 42
+theme_override_colors/font_color = Color(0.85, 0.08, 0.08, 1.0)
+theme_override_colors/font_shadow_color = Color(0.0, 0.0, 0.0, 1.0)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+
+[node name="VBox" type="VBoxContainer" parent="PanelPausa"]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 0.0
+offset_top = 60.0
+offset_right = 320.0
+offset_bottom = 370.0
+theme_override_constants/separation = 14
+
+[node name="BtnReanudar" type="Button" parent="PanelPausa/VBox"]
+layout_mode = 2
+text = "REANUDAR"
+theme_override_font_sizes/font_size = 19
+custom_minimum_size = Vector2(320, 48)
+
+[node name="BtnOpciones" type="Button" parent="PanelPausa/VBox"]
+layout_mode = 2
+text = "OPCIONES"
+theme_override_font_sizes/font_size = 19
+custom_minimum_size = Vector2(320, 48)
+
+[node name="BtnMenu" type="Button" parent="PanelPausa/VBox"]
+layout_mode = 2
+text = "MENÚ PRINCIPAL"
+theme_override_font_sizes/font_size = 19
+custom_minimum_size = Vector2(320, 48)
+
+[node name="BtnSalir" type="Button" parent="PanelPausa/VBox"]
+layout_mode = 2
+text = "SALIR DEL JUEGO"
+theme_override_font_sizes/font_size = 19
+custom_minimum_size = Vector2(320, 48)
+
+[node name="PanelOpciones" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -190.0
+offset_right = 240.0
+offset_bottom = 190.0
+modulate = Color(1, 1, 1, 0)
+visible = false
+
+[node name="PanelBG" type="ColorRect" parent="PanelOpciones"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.02, 0.02, 0.97)
+
+[node name="VBox" type="VBoxContainer" parent="PanelOpciones"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 18.0
+offset_right = -24.0
+offset_bottom = -18.0
+theme_override_constants/separation = 18
+
+[node name="LblOpciones" type="Label" parent="PanelOpciones/VBox"]
+layout_mode = 2
+text = "OPCIONES"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.85, 0.08, 0.08, 1.0)
+
+[node name="LblVol" type="Label" parent="PanelOpciones/VBox"]
+layout_mode = 2
+text = "Volumen General"
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1.0)
+
+[node name="SliderVolumen" type="HSlider" parent="PanelOpciones/VBox"]
+layout_mode = 2
+min_value = -40.0
+max_value = 6.0
+value = 0.0
+custom_minimum_size = Vector2(0, 28)
+
+[node name="LblSens" type="Label" parent="PanelOpciones/VBox"]
+layout_mode = 2
+text = "Sensibilidad del Ratón"
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1.0)
+
+[node name="SliderSensibilidad" type="HSlider" parent="PanelOpciones/VBox"]
+layout_mode = 2
+min_value = 0.0001
+max_value = 0.003
+step = 0.0001
+value = 0.001
+custom_minimum_size = Vector2(0, 28)
+
+[node name="BtnCerrar" type="Button" parent="PanelOpciones/VBox"]
+layout_mode = 2
+text = "CERRAR"
+theme_override_font_sizes/font_size = 17
+custom_minimum_size = Vector2(0, 44)
+
+[node name="FadeRect" type="ColorRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.0, 0.0, 0.0, 0.0)
+mouse_filter = 2

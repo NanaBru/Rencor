@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bceojhp8euqg"
+path="res://.godot/imported/tren.mp3-05497225757f9d5fa03cf9882ea9e44d.mp3str"
+
+[deps]
+
+source_file="res://audio/sfx/estacion de tren/tren.mp3"
+dest_files=["res://.godot/imported/tren.mp3-05497225757f9d5fa03cf9882ea9e44d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

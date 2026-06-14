@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dcahiblspbetr"
+path="res://.godot/imported/ambiente 27s.mp3-f8ac2150f4bf737a2a7b9651995da060.mp3str"
+
+[deps]
+
+source_file="res://audio/sfx/estacion de tren/ambiente 27s.mp3"
+dest_files=["res://.godot/imported/ambiente 27s.mp3-f8ac2150f4bf737a2a7b9651995da060.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

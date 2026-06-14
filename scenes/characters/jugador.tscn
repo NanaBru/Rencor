@@ -1,0 +1,95 @@
+[gd_scene load_steps=6 format=3 uid="uid://do0d81ybovc11"]
+
+[ext_resource type="Script" uid="uid://cfe15qc2dnhp" path="res://scripts/player/jugador.gd" id="1_iw742"]
+[ext_resource type="AudioStream" uid="uid://d0x5vjqny6ktr" path="res://audio/sfx/puerta.mp3" id="2_65j3h"]
+[ext_resource type="PackedScene" uid="uid://cvj36tmsgp3bv" path="res://scenes/ui/LabelFPS.tscn" id="2_w28g1"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w28g1"]
+radius = 0.4
+height = 2.002
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_65j3h"]
+radius = 0.2
+
+[node name="CharacterBody3D" type="CharacterBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+collision_layer = 0
+script = ExtResource("1_iw742")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75385416, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D"]
+transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, -0.99999994, 0, 0.99999994, -4.3711385e-08, 0, 0, 0)
+target_position = Vector3(0, -3, 0)
+collision_mask = 12
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.3682921)
+visible = false
+light_energy = 4.0
+spot_range = 10.0
+spot_angle = 35.0
+
+[node name="HandPosition" type="Marker3D" parent="Camera3D"]
+
+[node name="DoorSound" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74757123, 0)
+stream = ExtResource("2_65j3h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_w28g1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D"]
+mesh = SubResource("CapsuleMesh_65j3h")
+skeleton = NodePath("../..")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Control" parent="CanvasLayer" instance=ExtResource("2_w28g1")]
+
+[node name="punto del medio" type="Label" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -94.75
+offset_top = 11.019989
+offset_right = 94.75
+offset_bottom = 134.5199
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+text = "Preciona \"E\"
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FadeRect" type="ColorRect" parent="CanvasLayer"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
