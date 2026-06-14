@@ -2,39 +2,39 @@
 
 **Rencor** es un videojuego de terror/aventura desarrollado en **Godot Engine 4**. El proyecto sumerge al jugador en una atmósfera tensa, comenzando en una casa misteriosa y expandiéndose a través de diversas locaciones como estaciones de tren y escuelas abandonadas.
 
-## 🚀 Características Principales
+## Caracteristicas Principales
 
-- **Sistema de Interacción**: Mecánicas para interactuar con objetos del entorno (puertas, notas, etc.).
-- **Gestión de Inventario (Linterna)**: El jugador puede recoger y utilizar una linterna para explorar zonas oscuras.
-- **Cinemáticas de Inicio**: Secuencia de despertar totalmente animada mediante código (Tweens).
-- **Atmósfera Inmersiva**: Uso de iluminación dinámica, sonido 3D y transiciones de pantalla (fades).
-- **Optimización**: Incluye un contador de FPS integrado para pruebas de rendimiento.
+- **Sistema de Interaccion**: Mecanicas para interactuar con objetos del entorno (puertas, notas, etc.).
+- **Gestion de Inventario (Linterna)**: El jugador puede recoger y utilizar una linterna para explorar zonas oscuras.
+- **Cinematicas de Inicio**: Secuencia de despertar totalmente animada mediante codigo (Tweens).
+- **Atmosfera Inmersiva**: Uso de iluminacion dinamica, sonido 3D y transiciones de pantalla (fades).
+- **Optimizacion**: Incluye un contador de FPS integrado para pruebas de rendimiento.
 
-## 🛠️ Requisitos Técnicos
+## Requisitos Tecnicos
 
 - **Motor**: Godot Engine 4.x (compatible con Forward+ o Mobile).
-- **Git LFS**: Este repositorio utiliza **Git Large File Storage (LFS)** para manejar assets pesados (modelos 3D, videos y audio). Asegúrate de tenerlo instalado antes de clonar.
+- **Git LFS**: Este repositorio utiliza **Git Large File Storage (LFS)** para manejar assets pesados (modelos 3D, videos y audio). Asegurate de tenerlo instalado antes de clonar.
 
-## 📁 Estructura del Proyecto
+## Estructura del Proyecto
 
 - `scenes/`: Contiene las escenas de niveles (`levels/`), personajes (`characters/`) e interfaz (`ui/`).
-- `scripts/`: Lógica de juego organizada por categorías (jugador, interacción, UI).
+- `scripts/`: Logica de juego organizada por categorias (jugador, interaccion, UI).
 - `models/`: Modelos 3D (formato GLB/FBX) de los entornos y personajes.
 - `textures/`: Texturas y materiales del juego.
-- `audio/`: Efectos de sonido (SFX) y música.
+- `audio/`: Efectos de sonido (SFX) y musica.
 
-## 💻 Instalación y Configuración
+## Instalacion y Configuracion
 
 1. **Clonar el repositorio**:
    ```bash
    git clone https://github.com/NanaBru/Rencor.git
    ```
 2. **Instalar Git LFS** (si no lo tienes):
-   [Descargar aquí](https://git-lfs.github.com/) e iniciar con `git lfs install`.
+   [Descargar aqui](https://git-lfs.github.com/) e iniciar con `git lfs install`.
 3. **Abrir en Godot**:
    Importa el archivo `project.godot` en el Godot Editor.
 
-## 🎮 Controles (Provisionales)
+## Controles (Provisionales)
 
 - **WASD**: Movimiento.
 - **Mouse**: Mirar.
@@ -43,4 +43,4 @@
 - **ESC / P**: Pausa.
 
 ---
-Desarrollado con ❤️ por NanaBru.
+Desarrollado por NanaBru.
