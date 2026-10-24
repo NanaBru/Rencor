@@ -22,6 +22,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 GameManager="*res://scripts/ui/GameManager.gd"
+DebugMenu="*res://scripts/debug/menu_debug.gd"
 
 [display]
 

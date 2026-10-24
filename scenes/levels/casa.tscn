@@ -1888,7 +1888,6 @@ size = Vector3(41.529175, 3.0449219, 92.001526)
 [sub_resource type="Environment" id="Environment_jim0s"]
 background_mode = 3
 ssao_enabled = true
-ssil_enabled = true
 glow_enabled = true
 fog_enabled = true
 fog_light_energy = 0.1

@@ -733,7 +733,6 @@ fog_light_color = Color(0.17010698, 0.18660638, 0.21961167, 1)
 fog_light_energy = 1.85
 fog_density = 0.05
 fog_height_density = -0.057
-volumetric_fog_enabled = true
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_b7txe"]
 

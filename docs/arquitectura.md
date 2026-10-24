@@ -47,6 +47,14 @@ casa.tscn ──(Puerta Casa.gd)──▶ estacion_de_tren.tscn
 - `has_flashlight`: si el jugador ya recogió la linterna. Se resetea al pulsar Jugar y al volver al menú.
 - `mouse_sensitivity`: la cambian los menús de opciones y la lee el jugador.
 
+`DebugMenu` (`scripts/debug/menu_debug.gd`) — **TEMPORAL**:
+
+- Se abre y se cierra con **F1** desde cualquier escena (Esc también lo cierra). Pausa el juego mientras está abierto.
+- Lista solo los `.tscn` de `scenes/levels/`: si se agrega un nivel nuevo, aparece sin tocar nada.
+- Trae un botón al menú principal, otro para recargar la escena actual y un check para tener la linterna.
+- Solo funciona en builds de debug.
+- Para sacarlo: borrar la línea `DebugMenu` de `[autoload]` en `project.godot` y la carpeta `scripts/debug/`.
+
 ## Jugador (`scenes/characters/jugador.tscn` + `scripts/player/jugador.gd`)
 
 - `CharacterBody3D` en primera persona: WASD, mouse para mirar (con límite de ±70° en vertical), espacio para saltar.

@@ -50,7 +50,6 @@ glow_enabled = true
 fog_enabled = true
 fog_light_color = Color(0.16026554, 0.17791006, 0.20536512, 1)
 fog_density = 0.0135
-volumetric_fog_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jj51b"]
 resource_name = "automatic_ticket_gate"

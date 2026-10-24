@@ -9,7 +9,9 @@
 
 ## Warnings de consola
 
-### 1. `ext_resource, invalid UID … using text path instead` (≈246 recursos únicos)
+### 1. `ext_resource, invalid UID … using text path instead` (≈246 recursos únicos) — ✅ resuelto el 2026-10-24
+
+Las escenas se re-guardaron en el editor y la escena de prueba se corrigió con un script. Cargando los 4 niveles ya no aparece ningún warning de UID.
 
 | Escena | Cantidad |
 |---|---|
@@ -31,7 +33,11 @@
 - **Efecto**: esos huesos no se animan, así que los NPCs pueden quedar rígidos o en T-pose parcial.
 - **Arreglo**: revisar en el editor si los NPCs se ven bien. Si no, reimportar el `.glb` o volver a mapear las pistas (`Animation → Edit tracks`). Si los NPCs se ven bien, se puede ignorar o desactivar el warning en Project Settings.
 
-### 3. `SSIL is only available when using the Forward+ renderer` / `Volumetric fog is only available when using the Forward+ renderer` {#renderer}
+### 3. `SSIL is only available when using the Forward+ renderer` / `Volumetric fog is only available when using the Forward+ renderer` {#renderer} — ✅ resuelto el 2026-10-24
+
+**Decisión**: el proyecto se queda en **GL Compatibility**, porque Forward+ pide demasiada GPU. Se quitaron SSIL y la niebla volumétrica; queda solo la niebla normal (`fog_enabled`), que ya estaba activa en los 4 niveles.
+
+Diagnóstico original:
 
 - **Causa**: los `WorldEnvironment` tienen `ssil_enabled = true` (`casa.tscn`) y `volumetric_fog_enabled = true` (`estacion_de_tren.tscn`, `patio_escuela.tscn`), pero el proyecto usa **GL Compatibility**.
 - **Efecto**: **la niebla volumétrica no se ve**, y para la atmósfera del guion importa mucho (niebla baja, escuela). El SSIL tampoco funciona.
@@ -50,7 +56,8 @@
 7. **Scripts que no son de UI en `scripts/ui/`**: tren, luces y puertas.
 8. `project.godot` tiene `movie_writer/movie_file` apuntando a `C:/Users/nahum/...`, una ruta de otra PC.
 9. `juegos_multijugador_gratis_dos_laptops.md` en la raíz tiene **el mismo texto que `guion.md`** (creado el 24/10). Revisar si sobra.
-10. **Git no está instalado en esta PC** (no está en el PATH), aunque el proyecto es un repo con remoto `github.com/NanaBru/Rencor`. Sin git ni LFS no hay forma de versionar ni de volver atrás.
+10. ~~Git no estaba instalado en esta PC.~~ ✅ Se instaló el 2026-10-24 (Git 2.56 + LFS).
+11. En `scenes/levels/` hay `estacion_de_tren.tscn.bak` (30/5, versionado en git) y `estacion_de_tren.tscn.corrupted` (27/6, sin versionar). Son copias viejas; revisar si se pueden borrar.
 
 ## Rendimiento
 

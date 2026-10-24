@@ -4,5 +4,10 @@ Formato: la fecha y, debajo, qué cambió y por qué. Lo más nuevo va arriba.
 
 ## 2026-10-24
 
+- **Menú debug temporal** (`scripts/debug/menu_debug.gd`, autoload `DebugMenu`): se abre con F1 en cualquier escena. Lista automáticamente los niveles de `scenes/levels/`, tiene un botón al menú principal, otro para recargar la escena y un check para tener la linterna. Solo existe en builds de debug. **Hay que sacarlo antes de la versión final.**
+- **Niebla y SSIL**: se quitaron `volumetric_fog_enabled` (estación y patio) y `ssil_enabled` (casa), que no funcionan en GL Compatibility. La niebla normal (`fog_enabled`) ya estaba activa en los 4 niveles, así que lo que se ve no cambia. Decisión: **seguir en GL Compatibility**, porque Forward+ pide demasiada GPU.
+- **UIDs**: los 4 niveles ya se habían re-guardado en el editor con los UIDs nuevos. Se corrigieron con un script los 11 UIDs viejos que quedaban en `scenes/ui/preuva del jugador.tscn`.
+- **Git**: se instaló Git 2.56 y Git LFS en esta PC. Commit de respaldo con el estado de la migración.
+
 - **Migración a Godot 4.7.2**: el proyecto se abrió y se guardó en 4.7 (antes estaba en 4.5). Los warnings que aparecieron están en [estado-tecnico.md](estado-tecnico.md).
 - **Se creó `docs/`** con arquitectura, narrativa, estado técnico y este changelog, para no perder contexto entre sesiones.
