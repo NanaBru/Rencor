@@ -1,114 +1,111 @@
-[gd_scene load_steps=3 format=3 uid="uid://menu_principal_rencor"]
+[gd_scene format=3 uid="uid://tclrns3h55hr"]
 
-[ext_resource type="Script" path="res://scripts/ui/menu_principal.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://bnlbsq2sn70ji" path="res://scripts/ui/menu_principal.gd" id="1_menu"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
-bg_color = Color(0.08, 0.04, 0.04, 0.85)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.6, 0.1, 0.1, 0.8)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[node name="MenuPrincipal" type="Control"]
+[node name="MenuPrincipal" type="Control" unique_id=1883645838]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_menu")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=1576269936]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.02, 0.01, 0.01, 1.0)
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.01, 0.01, 1)
 
-[node name="VignetteRect" type="ColorRect" parent="."]
+[node name="VignetteRect" type="ColorRect" parent="." unique_id=1428955685]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.0, 0.0, 0.0, 0.0)
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
+color = Color(0, 0, 0, 0)
 
-[node name="Titulo" type="Label" parent="."]
+[node name="Titulo" type="Label" parent="." unique_id=1798843642]
 layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.5
-anchor_right = 0.5
 anchor_top = 0.18
+anchor_right = 0.5
 anchor_bottom = 0.18
 offset_left = -350.0
-offset_right = 350.0
 offset_top = -60.0
+offset_right = 350.0
 offset_bottom = 60.0
-text = "RENCOR"
-label_settings = null
-horizontal_alignment = 1
-vertical_alignment = 1
-theme_override_font_sizes/font_size = 96
-theme_override_colors/font_color = Color(0.85, 0.08, 0.08, 1.0)
-theme_override_colors/font_shadow_color = Color(0.0, 0.0, 0.0, 1.0)
+theme_override_colors/font_color = Color(0.85, 0.08, 0.08, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 4
 theme_override_constants/shadow_offset_y = 4
+theme_override_font_sizes/font_size = 96
+text = "RENCOR"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Subtitulo" type="Label" parent="."]
+[node name="Subtitulo" type="Label" parent="." unique_id=217024941]
 layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.5
-anchor_right = 0.5
 anchor_top = 0.32
+anchor_right = 0.5
 anchor_bottom = 0.32
 offset_left = -250.0
-offset_right = 250.0
 offset_top = -20.0
+offset_right = 250.0
 offset_bottom = 20.0
+theme_override_colors/font_color = Color(0.55, 0.55, 0.55, 1)
+theme_override_font_sizes/font_size = 18
 text = "Presiona cualquier tecla para comenzar..."
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_font_sizes/font_size = 18
-theme_override_colors/font_color = Color(0.55, 0.55, 0.55, 1.0)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=901887477]
 layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.5
-anchor_right = 0.5
 anchor_top = 0.42
+anchor_right = 0.5
 anchor_bottom = 0.42
 offset_left = -140.0
 offset_right = 140.0
-offset_top = 0.0
 offset_bottom = 220.0
 theme_override_constants/separation = 16
 
-[node name="BtnJugar" type="Button" parent="VBoxContainer"]
+[node name="BtnJugar" type="Button" parent="VBoxContainer" unique_id=263267214]
+custom_minimum_size = Vector2(280, 48)
 layout_mode = 2
+theme_override_font_sizes/font_size = 20
 text = "NUEVA PARTIDA"
-theme_override_font_sizes/font_size = 20
-custom_minimum_size = Vector2(280, 48)
 
-[node name="BtnContinuar" type="Button" parent="VBoxContainer"]
+[node name="BtnContinuar" type="Button" parent="VBoxContainer" unique_id=1434027123]
+custom_minimum_size = Vector2(280, 48)
 layout_mode = 2
+theme_override_font_sizes/font_size = 20
 text = "CONTINUAR"
-theme_override_font_sizes/font_size = 20
-custom_minimum_size = Vector2(280, 48)
 
-[node name="BtnOpciones" type="Button" parent="VBoxContainer"]
+[node name="BtnOpciones" type="Button" parent="VBoxContainer" unique_id=677275333]
+custom_minimum_size = Vector2(280, 48)
 layout_mode = 2
+theme_override_font_sizes/font_size = 20
 text = "OPCIONES"
-theme_override_font_sizes/font_size = 20
-custom_minimum_size = Vector2(280, 48)
 
-[node name="BtnSalir" type="Button" parent="VBoxContainer"]
+[node name="BtnSalir" type="Button" parent="VBoxContainer" unique_id=849967856]
+custom_minimum_size = Vector2(280, 48)
 layout_mode = 2
-text = "SALIR"
 theme_override_font_sizes/font_size = 20
-custom_minimum_size = Vector2(280, 48)
+text = "SALIR"
 
-[node name="PanelOpciones" type="Control" parent="."]
+[node name="PanelOpciones" type="Control" parent="." unique_id=27681054]
+visible = false
+modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -119,17 +116,19 @@ offset_left = -250.0
 offset_top = -180.0
 offset_right = 250.0
 offset_bottom = 180.0
-modulate = Color(1, 1, 1, 0)
-visible = false
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="PanelBG" type="ColorRect" parent="PanelOpciones"]
+[node name="PanelBG" type="ColorRect" parent="PanelOpciones" unique_id=1672342196]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 color = Color(0.05, 0.02, 0.02, 0.97)
 
-[node name="VBox" type="VBoxContainer" parent="PanelOpciones"]
+[node name="VBox" type="VBoxContainer" parent="PanelOpciones" unique_id=1949917325]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -138,56 +137,59 @@ offset_left = 24.0
 offset_top = 20.0
 offset_right = -24.0
 offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/separation = 20
 
-[node name="LblOpciones" type="Label" parent="PanelOpciones/VBox"]
+[node name="LblOpciones" type="Label" parent="PanelOpciones/VBox" unique_id=1660214070]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.08, 0.08, 1)
+theme_override_font_sizes/font_size = 28
 text = "OPCIONES"
 horizontal_alignment = 1
-theme_override_font_sizes/font_size = 28
-theme_override_colors/font_color = Color(0.85, 0.08, 0.08, 1.0)
 
-[node name="LblVol" type="Label" parent="PanelOpciones/VBox"]
+[node name="LblVol" type="Label" parent="PanelOpciones/VBox" unique_id=1518729671]
 layout_mode = 2
-text = "Volumen General"
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
 theme_override_font_sizes/font_size = 16
-theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1.0)
+text = "Volumen General"
 
-[node name="SliderVolumen" type="HSlider" parent="PanelOpciones/VBox"]
+[node name="SliderVolumen" type="HSlider" parent="PanelOpciones/VBox" unique_id=7813028]
+custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 min_value = -40.0
 max_value = 6.0
-value = 0.0
-custom_minimum_size = Vector2(0, 28)
 
-[node name="LblSens" type="Label" parent="PanelOpciones/VBox"]
+[node name="LblSens" type="Label" parent="PanelOpciones/VBox" unique_id=1056106070]
 layout_mode = 2
-text = "Sensibilidad del Ratón"
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
 theme_override_font_sizes/font_size = 16
-theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1.0)
+text = "Sensibilidad del Ratón"
 
-[node name="SliderSensibilidad" type="HSlider" parent="PanelOpciones/VBox"]
+[node name="SliderSensibilidad" type="HSlider" parent="PanelOpciones/VBox" unique_id=35007319]
+custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
 min_value = 0.0001
 max_value = 0.003
 step = 0.0001
 value = 0.001
-custom_minimum_size = Vector2(0, 28)
 
-[node name="BtnCerrar" type="Button" parent="PanelOpciones/VBox"]
-layout_mode = 2
-text = "CERRAR"
-theme_override_font_sizes/font_size = 18
+[node name="BtnCerrar" type="Button" parent="PanelOpciones/VBox" unique_id=1091223564]
 custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "CERRAR"
 
-[node name="FadeRect" type="ColorRect" parent="."]
+[node name="FadeRect" type="ColorRect" parent="." unique_id=840154324]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0.0, 0.0, 0.0, 1.0)
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
-[node name="ParpadeoTimer" type="Timer" parent="."]
+[node name="ParpadeoTimer" type="Timer" parent="." unique_id=249709622]
 wait_time = 0.8
 autostart = true

@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d105lfqephwv6"
+uid="uid://cmygokaupp6fu"
 path.s3tc="res://.godot/imported/baños toilet_2_55.png-591481d72bfda34696e984df94012314.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "27e3458ffcd1fde966ac13e751e4398e"
 }
 
 [deps]

@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c010r7ofaw36b"
+uid="uid://kin3cl1233gn"
 path.s3tc="res://.godot/imported/high_school_15.jpg-8a0fb11b890bc5c775d020a5b9fe39b4.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "5f02cd34404cbe313a279ae20ed60ad0"
 }
 
 [deps]

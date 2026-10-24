@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://crt4mp6ut1xfy"
+uid="uid://bhqal1kcl77y7"
 path.s3tc="res://.godot/imported/room_2_9.png-408f401da0fb779db26563cd28d58fbc.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "eba50ea7f4f2cc424a596e3cb721376d"
 }
 
 [deps]

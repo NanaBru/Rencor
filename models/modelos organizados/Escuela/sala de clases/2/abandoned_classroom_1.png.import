@@ -2,13 +2,10 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8kqhgnl0tahb"
+uid="uid://xlmnagoschmn"
 path="res://.godot/imported/abandoned_classroom_1.png-827bb37eb34f6d5e7467052e1e6403f5.ctex"
 metadata={
 "vram_texture": false
-}
-generator_parameters={
-"md5": "7b2f5e4814e9f84be2bd94c86204cd89"
 }
 
 [deps]
@@ -26,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

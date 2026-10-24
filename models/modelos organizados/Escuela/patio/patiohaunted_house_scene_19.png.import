@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://63gxsp0ysoti"
+uid="uid://rsm8vmojd11n"
 path.s3tc="res://.godot/imported/patiohaunted_house_scene_19.png-6fa5e0d9fa75b4d81737c0f8eb32fe18.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "4682c7c90386ca02b63e6210cb0a2125"
 }
 
 [deps]

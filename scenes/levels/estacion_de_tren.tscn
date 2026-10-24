@@ -1,47 +1,47 @@
 [gd_scene format=4 uid="uid://bolraqhjfiggu"]
 
 [ext_resource type="PackedScene" uid="uid://do0d81ybovc11" path="res://scenes/characters/jugador.tscn" id="1_em6q6"]
-[ext_resource type="Texture2D" uid="uid://cid3jrc0k6b51" path="res://models/modelos organizados/via del tren/otra via del tren/metro_0.png" id="3_flk1y"]
-[ext_resource type="Texture2D" uid="uid://dytxa5bh8wtep" path="res://models/modelos organizados/via del tren/otra via del tren/metro_1.png" id="4_p31l3"]
-[ext_resource type="Texture2D" uid="uid://bdusrji8itu0y" path="res://models/modelos organizados/via del tren/otra via del tren/metro_2.jpg" id="5_u475b"]
-[ext_resource type="Texture2D" uid="uid://bpf6hb16ollo6" path="res://models/modelos organizados/via del tren/otra via del tren/metro_3.png" id="6_yj4jo"]
-[ext_resource type="Texture2D" uid="uid://bdsx8pxfulew0" path="res://models/modelos organizados/via del tren/otra via del tren/metro_4.jpg" id="7_l0crm"]
-[ext_resource type="Texture2D" uid="uid://mi7gw8ocfx1a" path="res://models/modelos organizados/via del tren/otra via del tren/metro_5.png" id="8_35bnn"]
-[ext_resource type="Texture2D" uid="uid://d0vqrt7xv2jjm" path="res://models/modelos organizados/via del tren/otra via del tren/metro_6.png" id="9_v30pa"]
-[ext_resource type="Texture2D" uid="uid://cjxqga0jytpky" path="res://models/modelos organizados/via del tren/otra via del tren/metro_7.png" id="10_wl5it"]
-[ext_resource type="Texture2D" uid="uid://dqkwo5qg0r67d" path="res://models/modelos organizados/via del tren/otra via del tren/metro_8.png" id="11_2mj2m"]
-[ext_resource type="Texture2D" uid="uid://dwosu235d5y8l" path="res://textures/metro_988888888888.png" id="11_tm775"]
-[ext_resource type="Texture2D" uid="uid://bhsb00qdg4eyi" path="res://models/modelos organizados/via del tren/otra via del tren/metro_10.jpg" id="13_mytiu"]
-[ext_resource type="Texture2D" uid="uid://bt8docjty24nr" path="res://models/modelos organizados/via del tren/otra via del tren/metro_11.png" id="14_gjsuj"]
-[ext_resource type="Texture2D" uid="uid://bqk4l2wk8odjq" path="res://models/modelos organizados/via del tren/otra via del tren/metro_12.png" id="15_h636r"]
-[ext_resource type="Texture2D" uid="uid://cyfyksnurslb1" path="res://models/modelos organizados/via del tren/otra via del tren/metro_13.jpg" id="16_tm775"]
-[ext_resource type="Texture2D" uid="uid://c3d6e2ucbtqdb" path="res://models/modelos organizados/via del tren/otra via del tren/metro_14.png" id="17_moryn"]
-[ext_resource type="Texture2D" uid="uid://dlxor1utgsari" path="res://models/modelos organizados/via del tren/otra via del tren/metro_15.png" id="18_ca1f8"]
-[ext_resource type="Texture2D" uid="uid://75laynmh6vwd" path="res://models/modelos organizados/via del tren/otra via del tren/metro_16.png" id="19_xb6nm"]
+[ext_resource type="Texture2D" uid="uid://dpa5pwdm4rp2q" path="res://models/modelos organizados/via del tren/otra via del tren/metro_0.png" id="3_flk1y"]
+[ext_resource type="Texture2D" uid="uid://481r3477ylj3" path="res://models/modelos organizados/via del tren/otra via del tren/metro_1.png" id="4_p31l3"]
+[ext_resource type="Texture2D" uid="uid://c62vosb6an2fe" path="res://models/modelos organizados/via del tren/otra via del tren/metro_2.jpg" id="5_u475b"]
+[ext_resource type="Texture2D" uid="uid://bhs7u11drr2u2" path="res://models/modelos organizados/via del tren/otra via del tren/metro_3.png" id="6_yj4jo"]
+[ext_resource type="Texture2D" uid="uid://dn85m8ishl0oe" path="res://models/modelos organizados/via del tren/otra via del tren/metro_4.jpg" id="7_l0crm"]
+[ext_resource type="Texture2D" uid="uid://c7cy36elxlp5y" path="res://models/modelos organizados/via del tren/otra via del tren/metro_5.png" id="8_35bnn"]
+[ext_resource type="Texture2D" uid="uid://b1bugya5sl8gf" path="res://models/modelos organizados/via del tren/otra via del tren/metro_6.png" id="9_v30pa"]
+[ext_resource type="Texture2D" uid="uid://cmklkqs3fhvw1" path="res://models/modelos organizados/via del tren/otra via del tren/metro_7.png" id="10_wl5it"]
+[ext_resource type="Texture2D" uid="uid://c1fo0kvtbemqq" path="res://models/modelos organizados/via del tren/otra via del tren/metro_8.png" id="11_2mj2m"]
+[ext_resource type="Texture2D" uid="uid://dgtrb8qllloof" path="res://textures/metro_988888888888.png" id="11_tm775"]
+[ext_resource type="Texture2D" uid="uid://b6d17op3xrneq" path="res://models/modelos organizados/via del tren/otra via del tren/metro_10.jpg" id="13_mytiu"]
+[ext_resource type="Texture2D" uid="uid://dyy6x4nmycvns" path="res://models/modelos organizados/via del tren/otra via del tren/metro_11.png" id="14_gjsuj"]
+[ext_resource type="Texture2D" uid="uid://dv3rqcp7gtcvq" path="res://models/modelos organizados/via del tren/otra via del tren/metro_12.png" id="15_h636r"]
+[ext_resource type="Texture2D" uid="uid://dgs1mvt3q6oha" path="res://models/modelos organizados/via del tren/otra via del tren/metro_13.jpg" id="16_tm775"]
+[ext_resource type="Texture2D" uid="uid://bk32xl65vs18h" path="res://models/modelos organizados/via del tren/otra via del tren/metro_14.png" id="17_moryn"]
+[ext_resource type="Texture2D" uid="uid://d3gyqov0dltnd" path="res://models/modelos organizados/via del tren/otra via del tren/metro_15.png" id="18_ca1f8"]
+[ext_resource type="Texture2D" uid="uid://cg7ii8nooft5s" path="res://models/modelos organizados/via del tren/otra via del tren/metro_16.png" id="19_xb6nm"]
 [ext_resource type="Script" uid="uid://duveftkj0hddk" path="res://scripts/ui/subway_car_001.gd" id="20_h636r"]
-[ext_resource type="Texture2D" uid="uid://813xhq56fp5q" path="res://models/modelos organizados/via del tren/otra via del tren/metro_20.jpg" id="20_ktp3t"]
-[ext_resource type="Texture2D" uid="uid://dy3cwq1144mkp" path="res://models/modelos organizados/via del tren/otra via del tren/metro_21.png" id="21_ql5pe"]
-[ext_resource type="Texture2D" uid="uid://df23b3sc11qme" path="res://models/modelos organizados/via del tren/otra via del tren/metro_22.png" id="22_pwtf2"]
-[ext_resource type="Texture2D" uid="uid://dkitbjrlny11" path="res://models/modelos organizados/via del tren/otra via del tren/metro_23.jpg" id="23_auln3"]
-[ext_resource type="Texture2D" uid="uid://b0cjd6n4cg3vg" path="res://models/modelos organizados/via del tren/otra via del tren/metro_24.png" id="24_w42ri"]
-[ext_resource type="Texture2D" uid="uid://dfbu6b8b37abp" path="res://models/modelos organizados/via del tren/otra via del tren/metro_25.jpg" id="25_4lmuk"]
-[ext_resource type="Texture2D" uid="uid://cqgm0w1ynn443" path="res://models/modelos organizados/via del tren/otra via del tren/metro_26.png" id="26_aehm5"]
-[ext_resource type="Texture2D" uid="uid://2b8fhjva8ijf" path="res://models/modelos organizados/via del tren/otra via del tren/metro_17.png" id="27_30da1"]
-[ext_resource type="Texture2D" uid="uid://b1pmdw5k67gox" path="res://models/modelos organizados/via del tren/otra via del tren/metro_18.jpg" id="28_tlx3o"]
-[ext_resource type="Texture2D" uid="uid://v1vj1kqw0rr2" path="res://models/modelos organizados/via del tren/otra via del tren/metro_19.png" id="29_27vdc"]
+[ext_resource type="Texture2D" uid="uid://curggyv16tqb1" path="res://models/modelos organizados/via del tren/otra via del tren/metro_20.jpg" id="20_ktp3t"]
+[ext_resource type="Texture2D" uid="uid://cxrttoos0dj" path="res://models/modelos organizados/via del tren/otra via del tren/metro_21.png" id="21_ql5pe"]
+[ext_resource type="Texture2D" uid="uid://y3t6cgwv0nkt" path="res://models/modelos organizados/via del tren/otra via del tren/metro_22.png" id="22_pwtf2"]
+[ext_resource type="Texture2D" uid="uid://cnqin4fyxn7re" path="res://models/modelos organizados/via del tren/otra via del tren/metro_23.jpg" id="23_auln3"]
+[ext_resource type="Texture2D" uid="uid://beqg1wjxrwr8t" path="res://models/modelos organizados/via del tren/otra via del tren/metro_24.png" id="24_w42ri"]
+[ext_resource type="Texture2D" uid="uid://dfuwtrbtnib5m" path="res://models/modelos organizados/via del tren/otra via del tren/metro_25.jpg" id="25_4lmuk"]
+[ext_resource type="Texture2D" uid="uid://bsusc841ragjj" path="res://models/modelos organizados/via del tren/otra via del tren/metro_26.png" id="26_aehm5"]
+[ext_resource type="Texture2D" uid="uid://6kn42llwsst" path="res://models/modelos organizados/via del tren/otra via del tren/metro_17.png" id="27_30da1"]
+[ext_resource type="Texture2D" uid="uid://c7w8x06tck037" path="res://models/modelos organizados/via del tren/otra via del tren/metro_18.jpg" id="28_tlx3o"]
+[ext_resource type="Texture2D" uid="uid://deyyu0jbvmd1a" path="res://models/modelos organizados/via del tren/otra via del tren/metro_19.png" id="29_27vdc"]
 [ext_resource type="Script" uid="uid://cyd0d1ih3g3vd" path="res://scripts/ui/omni_light_3d_3.gd" id="30_p31l3"]
 [ext_resource type="Script" uid="uid://clqqio1m1b2x" path="res://scripts/ui/Puertas/puerta del tren.gd" id="37_tm775"]
-[ext_resource type="Texture2D" uid="uid://ir5f2baub50p" path="res://models/modelos organizados/personas/people_at_restaurant_street_8.jpg" id="39_rqm3h"]
-[ext_resource type="Texture2D" uid="uid://bddpi4dk4hqdr" path="res://models/modelos organizados/personas/people_at_restaurant_street_9.jpg" id="40_6xkh4"]
-[ext_resource type="Texture2D" uid="uid://bre56xhai6rkr" path="res://models/modelos organizados/personas/people_at_restaurant_street_10.jpg" id="41_tdi51"]
-[ext_resource type="Texture2D" uid="uid://bxei2a2qyabla" path="res://models/modelos organizados/personas/people_at_restaurant_street_11.jpg" id="42_0tsbj"]
-[ext_resource type="AudioStream" uid="uid://bceojhp8euqg" path="res://audio/sfx/estacion de tren/tren.mp3" id="42_tm775"]
-[ext_resource type="Texture2D" uid="uid://r055tc7lxp65" path="res://models/modelos organizados/personas/people_at_restaurant_street_12.jpg" id="43_x7e27"]
-[ext_resource type="Texture2D" uid="uid://btix1wnd6iuqe" path="res://models/modelos organizados/personas/people_at_restaurant_street_13.jpg" id="44_durt7"]
-[ext_resource type="Texture2D" uid="uid://loatpx3ivggv" path="res://models/modelos organizados/personas/people_at_restaurant_street_14.jpg" id="45_lxfb4"]
-[ext_resource type="Texture2D" uid="uid://8xoengavsf64" path="res://models/modelos organizados/personas/people_at_restaurant_street_15.jpg" id="46_sotq4"]
-[ext_resource type="Texture2D" uid="uid://ddmlxhfrgm1yj" path="res://models/modelos organizados/personas/people_at_restaurant_street_16.jpg" id="47_2lm2a"]
-[ext_resource type="Texture2D" uid="uid://cbjli5ari2wih" path="res://models/modelos organizados/personas/people_at_restaurant_street_17.jpg" id="48_v4fa8"]
+[ext_resource type="Texture2D" uid="uid://d2tic3m0rt3ud" path="res://models/modelos organizados/personas/people_at_restaurant_street_8.jpg" id="39_rqm3h"]
+[ext_resource type="Texture2D" uid="uid://b2tku1rpt0cv6" path="res://models/modelos organizados/personas/people_at_restaurant_street_9.jpg" id="40_6xkh4"]
+[ext_resource type="Texture2D" uid="uid://diyad4bd2xaqe" path="res://models/modelos organizados/personas/people_at_restaurant_street_10.jpg" id="41_tdi51"]
+[ext_resource type="Texture2D" uid="uid://c6fye8787o06b" path="res://models/modelos organizados/personas/people_at_restaurant_street_11.jpg" id="42_0tsbj"]
+[ext_resource type="AudioStream" uid="uid://b1sja203pptop" path="res://audio/sfx/estacion de tren/tren.mp3" id="42_tm775"]
+[ext_resource type="Texture2D" uid="uid://da3y0h5n8g44" path="res://models/modelos organizados/personas/people_at_restaurant_street_12.jpg" id="43_x7e27"]
+[ext_resource type="Texture2D" uid="uid://kxjwtf48gjy5" path="res://models/modelos organizados/personas/people_at_restaurant_street_13.jpg" id="44_durt7"]
+[ext_resource type="Texture2D" uid="uid://sivncpnaik8d" path="res://models/modelos organizados/personas/people_at_restaurant_street_14.jpg" id="45_lxfb4"]
+[ext_resource type="Texture2D" uid="uid://b62j0j8ysf2pd" path="res://models/modelos organizados/personas/people_at_restaurant_street_15.jpg" id="46_sotq4"]
+[ext_resource type="Texture2D" uid="uid://cv8omr6hh1e41" path="res://models/modelos organizados/personas/people_at_restaurant_street_16.jpg" id="47_2lm2a"]
+[ext_resource type="Texture2D" uid="uid://k4adttqxst5" path="res://models/modelos organizados/personas/people_at_restaurant_street_17.jpg" id="48_v4fa8"]
 
 [sub_resource type="Environment" id="Environment_p31l3"]
 background_mode = 3
@@ -11474,7 +11474,6 @@ skeleton = NodePath("")
 [node name="StaticBody3D" type="StaticBody3D" parent="Estacion del Tren/Sketchfab_model/Metro_Esc_fbx/RootNode/Stairs_001/Stairs_001_Tiles_0" unique_id=11251445]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Estacion del Tren/Sketchfab_model/Metro_Esc_fbx/RootNode/Stairs_001/Stairs_001_Tiles_0/StaticBody3D" unique_id=422758227]
-transform = Transform3D(0.9999645, 0.00842984, -3.6848005e-10, -0.00842984, 0.9999645, 1.5560886e-12, 3.6848002e-10, 1.5560886e-12, 1, 0, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_d6bs0")
 
 [node name="Stairs_01_001" type="Node3D" parent="Estacion del Tren/Sketchfab_model/Metro_Esc_fbx/RootNode" unique_id=1138680851]
@@ -11563,32 +11562,27 @@ shape = SubResource("ConvexPolygonShape3D_p31l3")
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1034366818]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.784508, 0.2527709, 8.669295)
 shadow_enabled = true
-shadow_opacity = 0.7
-omni_range = 14.0
+omni_range = 10.0
 
 [node name="OmniLight3D" type="OmniLight3D" parent="OmniLight3D" unique_id=620007491]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.584042, -0.26006722, -0.1618452)
 shadow_enabled = true
-shadow_opacity = 0.7
-omni_range = 14.0
+omni_range = 10.0
 
 [node name="OmniLight3D" type="OmniLight3D" parent="OmniLight3D/OmniLight3D" unique_id=530649679]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.082032, 4.193756, 0.07340431)
 shadow_enabled = true
-shadow_opacity = 0.7
 omni_range = 10.0
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="OmniLight3D" unique_id=317238907]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.606357, 0.05271399, -0.1618452)
 shadow_enabled = true
-shadow_opacity = 0.7
-omni_range = 14.0
+omni_range = 10.0
 
 [node name="OmniLight3D3" type="OmniLight3D" parent="OmniLight3D" unique_id=1381114415]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.294861, 0.18681026, -0.1618452)
 shadow_enabled = true
-shadow_opacity = 0.7
-omni_range = 14.0
+omni_range = 10.0
 script = ExtResource("30_p31l3")
 
 [node name="Sketchfab_Scene" type="Node3D" parent="." unique_id=1306886984]

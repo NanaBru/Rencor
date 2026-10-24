@@ -1,0 +1,103 @@
+# Arquitectura
+
+Última revisión: 2026-10-24.
+
+## Motor y configuración
+
+- **Godot 4.7.2** (`config/features = "4.7"`). El proyecto venía de 4.5 y se migró a 4.7; ver [estado-tecnico.md](estado-tecnico.md).
+- **Renderer: GL Compatibility** (`rendering/renderer/rendering_method`). Importa porque varios efectos (SSIL, niebla volumétrica) solo funcionan en Forward+. Ver [estado-tecnico.md](estado-tecnico.md#renderer).
+- Ventana en pantalla completa exclusiva (`window/size/mode=3`) y VSync desactivado.
+- Occlusion culling activado.
+- Importador de Blender desactivado: los modelos entran como `.glb` / `.fbx`.
+- Assets pesados (png, jpg, glb, fbx, mp3, avi) en **Git LFS** (`.gitattributes`).
+
+## Escena principal y flujo del juego
+
+```
+menu_principal.tscn
+   │  Jugar / Continuar  (ESCENA_INICIO en menu_principal.gd)
+   ▼
+estacion_de_tren.tscn ──(puerta del tren)──▶ patio_escuela.tscn ──(Puerta Casa.gd)──▶ escuela_por_dentro.tscn
+
+casa.tscn ──(Puerta Casa.gd)──▶ estacion_de_tren.tscn
+```
+
+- Hoy el menú arranca directamente en la **estación**, así que `casa.tscn` no se ve desde el menú. Según el guion, el orden es oficina → casa → ciudad → estación → tren → escuela.
+- `scenes/ui/preuva del jugador.tscn` es una escena de pruebas.
+
+## Carpetas
+
+| Carpeta | Contenido |
+|---|---|
+| `scenes/levels/` | Niveles: `casa`, `estacion_de_tren`, `patio_escuela`, `escuela_por_dentro`. Son muy pesados (4–29 MB) porque tienen los modelos importados embebidos. |
+| `scenes/characters/` | `jugador.tscn`. |
+| `scenes/props/` | `linterna.tscn` (objeto recogible). |
+| `scenes/ui/` | Menú principal, menú de pausa, label de FPS y la escena de prueba. |
+| `scripts/player/` | `jugador.gd`. |
+| `scripts/levels/` | `casa.gd`. |
+| `scripts/ui/` | UI, pero también scripts que no son de UI: luces, tren y puertas. |
+| `models/` | Modelos por zona (`modelos organizados/casa`, `Escuela`, `via del tren`, `accesorios`…) y personajes (`characters/`). |
+| `textures/`, `materials/`, `audio/sfx/`, `videos/` | Assets. |
+| `juego html/` | Export web (no forma parte del proyecto Godot). |
+
+## Autoload
+
+`GameManager` (`scripts/ui/GameManager.gd`) guarda el estado global:
+
+- `has_flashlight`: si el jugador ya recogió la linterna. Se resetea al pulsar Jugar y al volver al menú.
+- `mouse_sensitivity`: la cambian los menús de opciones y la lee el jugador.
+
+## Jugador (`scenes/characters/jugador.tscn` + `scripts/player/jugador.gd`)
+
+- `CharacterBody3D` en primera persona: WASD, mouse para mirar (con límite de ±70° en vertical), espacio para saltar.
+- `Camera3D/SpotLight3D` es la linterna. Se enciende con **F**, solo si `GameManager.has_flashlight`.
+- `Camera3D/RayCast3D` (3 m, máscara de colisión 12) detecta objetos interactuables.
+- `CanvasLayer` contiene la mira (`+`), el label de interacción, el `FadeRect` para fundidos y el contador de FPS.
+- `is_transitioning` bloquea input y movimiento durante fundidos y cinemáticas.
+- **Fundidos**: `fade_out()` pone `is_transitioning = true`; `fade_in()` lo vuelve a `false`. Al entrar a cualquier escena que no sea `Casa`, el jugador hace un fade in automático.
+- **Animación de despertar**: `animacion_despertar()` (tweens con posiciones fijas de la cama en `casa.tscn`). La llama `scripts/levels/casa.gd` en `_ready`.
+- **Pausa**: ESC instancia `menu_pausa.tscn` como hijo del jugador, con `PROCESS_MODE_ALWAYS`, y pausa el árbol. Al reanudar, el menú emite `on_resume`.
+
+## Sistema de interacción
+
+En cada frame de física, `check_interaction()` mira qué toca el raycast y sube por los padres del collider hasta encontrar algo que reconozca:
+
+1. **Grupo `flashlight`**: muestra "Presiona E para recoger linterna" y, con E, llama a `recoger_linterna()`.
+2. **Cualquier nodo con `get_interaction_text()`**: muestra ese texto y, con E, reproduce `DoorSound` y hace `await target.interact(jugador)`.
+
+Para crear un interactuable nuevo basta un script con `get_interaction_text() -> String` e `interact(player)`.
+
+Puertas actuales (`scripts/ui/Puertas/`):
+
+| Script | Qué hace | Export |
+|---|---|---|
+| `Puerta Casa.gd` | fade out y cambia de escena | `scene_to_load` |
+| `puerta del tren.gd` | ídem, con otro texto | `scene_to_load` |
+| `puerta casa cuarto.gd` | fade out, teletransporta dentro de la misma escena y fade in | `target_position: Node3D` |
+| `Escuela Entrar.gd` / `Escuela salir.gd` | ídem, con otro texto | `target_position: Node3D` |
+
+Estos cinco scripts son en realidad dos lógicas repetidas; se podrían unificar en dos scripts con el texto como export.
+
+## Otros scripts
+
+| Script | Dónde | Qué hace |
+|---|---|---|
+| `subway_car_001.gd` | Tren de la estación | El tren pasa rápido (con vibración), reaparece, llega lento a la estación, abre las puertas en 10 s y activa `BotonTren`. |
+| `omni_light_3d_3.gd` | Luces de la estación | Parpadeo errático (caídas de tensión). |
+| `luz de la calle.gd` | SpotLight | Configura una luz de calle amarilla de sodio. |
+| `linterna.gd` | Prop de la linterna | Se elimina si ya se recogió. |
+| `Contador FPS.gd` | `LabelFPS.tscn` | Muestra FPS, RAM, VRAM y tiempo de CPU. |
+| `menu_principal.gd` | Menú | Fundidos, título animado, subtítulo que parpadea, opciones (volumen y sensibilidad). "Continuar" todavía no tiene sistema de guardado. |
+| `menu_pausa.gd` | Pausa | Reanudar, opciones, volver al menú, salir. |
+
+## Input (`project.godot`)
+
+| Acción | Tecla |
+|---|---|
+| `move_forward/back/left/right` | W / S / A / D (teclas físicas) |
+| `jump` | Espacio |
+| `interact` | E |
+| `toggle_flash` | F |
+| `pause` | Esc |
+
+Grupos globales: `flashlight`, `door`, `interactable`.

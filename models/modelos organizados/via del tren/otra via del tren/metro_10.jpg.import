@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bhsb00qdg4eyi"
+uid="uid://b6d17op3xrneq"
 path.s3tc="res://.godot/imported/metro_10.jpg-7c26db5dc5d96ed9cbd26c118c1c012d.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "5bdb090743f1d0aeb48f4462874661cc"
 }
 
 [deps]

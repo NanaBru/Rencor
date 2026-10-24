@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cd1u6khorjixk"
+uid="uid://cr4xvl8dd4vri"
 path.s3tc="res://.godot/imported/despenza locker_room_1.png-0a6a2669bc8ef0a0c95c4b82cbae8622.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "7123a640f70f87047e97c4bddcae00de"
 }
 
 [deps]

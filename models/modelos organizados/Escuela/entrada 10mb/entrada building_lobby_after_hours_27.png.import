@@ -2,24 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dth5160r74v36"
-path.s3tc="res://.godot/imported/entrada building_lobby_after_hours_27.png-987a02baa9c77b1f0a19f8db5dba1d4c.s3tc.ctex"
+uid="uid://d3kr8ci0xl2rq"
+path="res://.godot/imported/entrada building_lobby_after_hours_27.png-987a02baa9c77b1f0a19f8db5dba1d4c.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
-}
-generator_parameters={
-"md5": "c6830b0f9c31792fd34917f15514c48c"
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://models/modelos organizados/Escuela/entrada 10mb/entrada building_lobby_after_hours_27.png"
-dest_files=["res://.godot/imported/entrada building_lobby_after_hours_27.png-987a02baa9c77b1f0a19f8db5dba1d4c.s3tc.ctex"]
+dest_files=["res://.godot/imported/entrada building_lobby_after_hours_27.png-987a02baa9c77b1f0a19f8db5dba1d4c.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -27,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -41,4 +37,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

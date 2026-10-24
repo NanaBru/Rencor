@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://db2sovv456s3v"
+uid="uid://b5rc0k2hy8pvx"
 path.s3tc="res://.godot/imported/door_metal_door_window_1.png-b9f8566ed69ef4eafda4a4a47c5890b5.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "383dd593f35a84736eafb148773ee672"
 }
 
 [deps]

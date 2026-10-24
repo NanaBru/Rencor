@@ -2,24 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c40ufyi3bny6o"
-path.s3tc="res://.godot/imported/patiohaunted_house_scene_34.png-ebfa6bf6d88018223f73a7178153e205.s3tc.ctex"
+uid="uid://dimjeq4sg8tle"
+path="res://.godot/imported/patiohaunted_house_scene_34.png-ebfa6bf6d88018223f73a7178153e205.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
-}
-generator_parameters={
-"md5": "477a612d87553af8d8042b9e867f10e5"
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://models/modelos organizados/Escuela/patio/patiohaunted_house_scene_34.png"
-dest_files=["res://.godot/imported/patiohaunted_house_scene_34.png-ebfa6bf6d88018223f73a7178153e205.s3tc.ctex"]
+dest_files=["res://.godot/imported/patiohaunted_house_scene_34.png-ebfa6bf6d88018223f73a7178153e205.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -27,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -41,4 +37,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

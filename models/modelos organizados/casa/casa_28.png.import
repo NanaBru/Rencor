@@ -2,24 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cngxp7pwti4f4"
-path.s3tc="res://.godot/imported/casa_28.png-889dd3e2201c8ef92f7d599e759c315a.s3tc.ctex"
+uid="uid://bhjrjqcgey0sm"
+path="res://.godot/imported/casa_28.png-889dd3e2201c8ef92f7d599e759c315a.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
-}
-generator_parameters={
-"md5": "cd6614485e431982b269b75441cdf78e"
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://models/modelos organizados/casa/casa_28.png"
-dest_files=["res://.godot/imported/casa_28.png-889dd3e2201c8ef92f7d599e759c315a.s3tc.ctex"]
+dest_files=["res://.godot/imported/casa_28.png-889dd3e2201c8ef92f7d599e759c315a.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -27,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -41,4 +37,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

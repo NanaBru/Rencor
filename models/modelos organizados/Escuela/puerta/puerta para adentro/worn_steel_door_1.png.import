@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c8trq2nynuwdj"
+uid="uid://d05amf754wxun"
 path.s3tc="res://.godot/imported/worn_steel_door_1.png-319228255b86a756478a9f64d6c605ad.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "a49fc4bf69338511ca63c5acef3b1d60"
 }
 
 [deps]

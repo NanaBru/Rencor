@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://nsi5ayjvqfrj"
+uid="uid://807i4tagvrb5"
 path.s3tc="res://.godot/imported/abandoned_school_25.png-ac458b73716d63d95a24d5eb54b84d6c.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "e2ced7ca3b7dca0f9ab16c45f3f48b0e"
 }
 
 [deps]

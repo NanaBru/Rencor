@@ -2,13 +2,10 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b88cwao04q1xy"
+uid="uid://dkkqm2b3mqtcs"
 path="res://.godot/imported/entrada building_lobby_after_hours_25.png-7f2e15981dbdd67d50afd1ffab3166ae.ctex"
 metadata={
 "vram_texture": false
-}
-generator_parameters={
-"md5": "65c6102617cf62a2ee32b2e28ac69a79"
 }
 
 [deps]
@@ -26,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

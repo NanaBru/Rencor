@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdqh1laybtqd1"
+uid="uid://cso7pbbrsslis"
 path.s3tc="res://.godot/imported/low_poly_shop_1.png-4dbe8ae76e3751f399ffa629f7ae636d.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "6317b1a4c7fd5fc4d1b0d3c9d7f5f10d"
 }
 
 [deps]

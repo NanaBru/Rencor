@@ -2,24 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://g77prkhrlr1r"
-path.s3tc="res://.godot/imported/people_at_restaurant_street_3.png-b6cb0f407c684a6f7f0f9bf306020bdb.s3tc.ctex"
+uid="uid://b85sws2be7vts"
+path="res://.godot/imported/people_at_restaurant_street_3.png-b6cb0f407c684a6f7f0f9bf306020bdb.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
-}
-generator_parameters={
-"md5": "44c2638edbe586413994eab4bf6a7428"
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://models/modelos organizados/personas/people_at_restaurant_street_3.png"
-dest_files=["res://.godot/imported/people_at_restaurant_street_3.png-b6cb0f407c684a6f7f0f9bf306020bdb.s3tc.ctex"]
+dest_files=["res://.godot/imported/people_at_restaurant_street_3.png-b6cb0f407c684a6f7f0f9bf306020bdb.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -27,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -41,4 +37,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

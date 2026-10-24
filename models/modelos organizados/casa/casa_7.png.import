@@ -2,13 +2,10 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c0xu6ag2rrkbn"
+uid="uid://dtoa3i5mj2frx"
 path="res://.godot/imported/casa_7.png-05aecea459ec8d1dc0c4a4cc6de00969.ctex"
 metadata={
 "vram_texture": false
-}
-generator_parameters={
-"md5": "0e4e6b4451a0ca6cd79abaf84dfd4e7e"
 }
 
 [deps]
@@ -26,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

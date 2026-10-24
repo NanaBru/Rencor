@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ir5f2baub50p"
+uid="uid://d2tic3m0rt3ud"
 path.s3tc="res://.godot/imported/people_at_restaurant_street_8.jpg-78c4d5862d3489349ba7b493fde1debe.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "6caca5e8e70b4368f7b15e543602b180"
 }
 
 [deps]

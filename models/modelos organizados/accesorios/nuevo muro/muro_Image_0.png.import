@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d26sgk3e7sl8j"
+uid="uid://86a0t4bq0q6x"
 path.s3tc="res://.godot/imported/muro_Image_0.png-088e53345786e1b846dd22cafe26b879.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "b97a5f02bea0e4fe03a7dbf511097ba3"
 }
 
 [deps]

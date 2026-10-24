@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dajjgniyqx8ov"
+uid="uid://bldhpas8b8ens"
 path.s3tc="res://.godot/imported/valla_2.png-5b37a877c5e7e448481dca2a1ee969b4.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "4f2a4e05470fda83eb2a81af6b8b2d04"
 }
 
 [deps]

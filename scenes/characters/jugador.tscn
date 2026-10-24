@@ -1,7 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://do0d81ybovc11"]
+[gd_scene format=3 uid="uid://do0d81ybovc11"]
 
 [ext_resource type="Script" uid="uid://cfe15qc2dnhp" path="res://scripts/player/jugador.gd" id="1_iw742"]
-[ext_resource type="AudioStream" uid="uid://d0x5vjqny6ktr" path="res://audio/sfx/puerta.mp3" id="2_65j3h"]
+[ext_resource type="AudioStream" uid="uid://blqs7xw4jiilx" path="res://audio/sfx/puerta.mp3" id="2_65j3h"]
 [ext_resource type="PackedScene" uid="uid://cvj36tmsgp3bv" path="res://scenes/ui/LabelFPS.tscn" id="2_w28g1"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w28g1"]
@@ -11,44 +11,44 @@ height = 2.002
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_65j3h"]
 radius = 0.2
 
-[node name="CharacterBody3D" type="CharacterBody3D"]
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=565829474]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 collision_layer = 0
 script = ExtResource("1_iw742")
 
-[node name="Camera3D" type="Camera3D" parent="."]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=583643406]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75385416, 0)
 
-[node name="RayCast3D" type="RayCast3D" parent="Camera3D"]
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=1515035898]
 transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, -0.99999994, 0, 0.99999994, -4.3711385e-08, 0, 0, 0)
 target_position = Vector3(0, -3, 0)
 collision_mask = 12
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Camera3D"]
+[node name="SpotLight3D" type="SpotLight3D" parent="Camera3D" unique_id=1774253856]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.3682921)
 visible = false
 light_energy = 4.0
 spot_range = 10.0
 spot_angle = 35.0
 
-[node name="HandPosition" type="Marker3D" parent="Camera3D"]
+[node name="HandPosition" type="Marker3D" parent="Camera3D" unique_id=1781943843]
 
-[node name="DoorSound" type="AudioStreamPlayer3D" parent="."]
+[node name="DoorSound" type="AudioStreamPlayer3D" parent="." unique_id=1000677141]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74757123, 0)
 stream = ExtResource("2_65j3h")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=770823840]
 shape = SubResource("CapsuleShape3D_w28g1")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D" unique_id=139764878]
 mesh = SubResource("CapsuleMesh_65j3h")
 skeleton = NodePath("../..")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=879242788]
 
-[node name="Control" parent="CanvasLayer" instance=ExtResource("2_w28g1")]
+[node name="Control" parent="CanvasLayer" unique_id=939872390 instance=ExtResource("2_w28g1")]
 
-[node name="punto del medio" type="Label" parent="CanvasLayer"]
+[node name="punto del medio" type="Label" parent="CanvasLayer" unique_id=2035504381]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -65,7 +65,7 @@ text = "+"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label" type="Label" parent="CanvasLayer"]
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=819305493]
 visible = false
 anchors_preset = 8
 anchor_left = 0.5
@@ -84,7 +84,7 @@ text = "Preciona \"E\"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FadeRect" type="ColorRect" parent="CanvasLayer"]
+[node name="FadeRect" type="ColorRect" parent="CanvasLayer" unique_id=1547223195]
 modulate = Color(1, 1, 1, 0)
 anchors_preset = 15
 anchor_right = 1.0

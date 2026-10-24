@@ -2,13 +2,10 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bru06f2wq10l5"
+uid="uid://cad7dl6uct46s"
 path="res://.godot/imported/edificios_0.png-3287db86f84e33827ca38b6456d204fe.ctex"
 metadata={
 "vram_texture": false
-}
-generator_parameters={
-"md5": "67c3bc1be42ca509ad56644b104a3154"
 }
 
 [deps]
@@ -26,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

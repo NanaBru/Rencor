@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://buyr5d0sfc3es"
+uid="uid://dnkney2l8uour"
 path.s3tc="res://.godot/imported/AAAjapanese_shop__1.png-92d80bd41c027e17401641a2aaa75030.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "032ec066e9980b5fdf676e3abb9c33e5"
 }
 
 [deps]

@@ -2,14 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cue83qoorljff"
+uid="uid://dfgrl34an7ov6"
 path.s3tc="res://.godot/imported/casa_99.png-735982332b4e4a030b5e083e91680e31.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
-}
-generator_parameters={
-"md5": "56ff17bc327e3d18a5e0f94a4a3d9f52"
 }
 
 [deps]

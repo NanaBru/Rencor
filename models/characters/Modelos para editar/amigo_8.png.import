@@ -2,35 +2,31 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cyqyu8j4ci4lq"
-path.s3tc="res://.godot/imported/amigo_8.png-954a7f9bd263c8a4d4090fe4277e437e.s3tc.ctex"
+uid="uid://qyi52sdsxd8p"
+path="res://.godot/imported/amigo_8.png-954a7f9bd263c8a4d4090fe4277e437e.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
-}
-generator_parameters={
-"md5": "37f2521e9c380aa643547b1dc585023a"
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://models/characters/Modelos para editar/amigo_8.png"
-dest_files=["res://.godot/imported/amigo_8.png-954a7f9bd263c8a4d4090fe4277e437e.s3tc.ctex"]
+dest_files=["res://.godot/imported/amigo_8.png-954a7f9bd263c8a4d4090fe4277e437e.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=1
+compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
-roughness/mode=1
-roughness/src_normal="res://models/characters/Modelos para editar/amigo_8.png"
+roughness/mode=0
+roughness/src_normal=""
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2
@@ -41,4 +37,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1
