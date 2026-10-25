@@ -64,7 +64,7 @@ func _cerrar() -> void:
 func _ir_a(ruta: String) -> void:
 	raiz.visible = false
 	get_tree().paused = false
-	get_tree().change_scene_to_file(ruta)
+	Cargador.cambiar_escena(ruta)
 
 
 func _recargar() -> void:

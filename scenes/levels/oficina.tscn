@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://do0d81ybovc11" path="res://scenes/characters/jugador.tscn" id="1_jugador"]
+
+[sub_resource type="Environment" id="Environment_oficina"]
+background_mode = 1
+background_color = Color(0, 0, 0, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.32, 0.36, 0.48, 1)
+ambient_light_energy = 0.15
+fog_enabled = true
+fog_light_color = Color(0.12, 0.14, 0.19, 1)
+fog_density = 0.02
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_piso"]
+size = Vector3(20, 0.2, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_piso"]
+size = Vector3(20, 0.2, 20)
+
+[node name="Oficina" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_oficina")
+
+[node name="LuzLuna" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.25, 0.433013, 0, 0.866025, 0.5, -0.5, -0.433013, 0.75, 0, 6, 0)
+light_color = Color(0.62, 0.7, 0.9, 1)
+light_energy = 0.4
+shadow_enabled = true
+
+[node name="Jugador" parent="." instance=ExtResource("1_jugador")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+
+[node name="PisoTemporal" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PisoTemporal"]
+shape = SubResource("BoxShape3D_piso")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PisoTemporal"]
+mesh = SubResource("BoxMesh_piso")

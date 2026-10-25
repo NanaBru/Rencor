@@ -62,14 +62,14 @@ func _ready() -> void:
 func _on_jugar() -> void:
 	GameManager.has_flashlight = false          # reset estado
 	await _fade_out(0.6)
-	get_tree().change_scene_to_file(ESCENA_INICIO)
+	Cargador.cambiar_escena(ESCENA_INICIO)
 
 
 func _on_continuar() -> void:
 	# Si hay save-file en el futuro se usará aquí.
 	# Por ahora redirige igual que Jugar.
 	await _fade_out(0.6)
-	get_tree().change_scene_to_file(ESCENA_INICIO)
+	Cargador.cambiar_escena(ESCENA_INICIO)
 
 
 func _on_opciones() -> void:

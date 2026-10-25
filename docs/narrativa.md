@@ -27,7 +27,7 @@ Leyenda: ✅ hecho · 🟡 parcial · ❌ no empezado.
 
 | # | Escena | Qué pasa | Escena Godot | Estado |
 |---|---|---|---|---|
-| 0 | Oficina de maestros (in medias res) | Cuerpo en el suelo, voz en off de Lucas en pánico, fundido a blanco. | — | ❌ |
+| 0 | Oficina de maestros (in medias res) | Cuerpo en el suelo, voz en off de Lucas en pánico, fundido a blanco. | `oficina.tscn` | 🟡 escena creada con el jugador; falta la oficina, el cuerpo, la voz en off y la puerta bloqueada |
 | 1 | Cuarto de Mateo | Despertar, Valeria en la puerta, teléfono con llamadas de "Val", foto, cuchillo, linterna, llega Lucas, primeras opciones de diálogo. | `casa.tscn` | 🟡 despertar, linterna, puertas y modelo de Lucas (`amigo.glb`); falta diálogo, Valeria y objetos |
 | 2 | Ciudad / camino a la estación | Calles con niebla, la escuela a lo lejos, los tres nombres en la pared con el de Lucas tachado. | ¿`patio_escuela.tscn`? (tiene edificios y tiendas) | ❌ |
 | 3 | Estación de tren | Charla en el andén, pasa el tren rápido, Valeria al final del andén, foto en el celular de Lucas, llega el tren lento. | `estacion_de_tren.tscn` | 🟡 tren rápido y lento, puertas, luces que parpadean, NPCs; falta diálogo y Valeria |

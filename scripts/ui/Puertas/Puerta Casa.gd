@@ -7,4 +7,4 @@ func get_interaction_text() -> String:
 
 func interact(player):
 	await player.fade_out(0.5)
-	get_tree().change_scene_to_file(scene_to_load)
+	Cargador.cambiar_escena(scene_to_load)

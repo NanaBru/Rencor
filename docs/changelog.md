@@ -4,6 +4,9 @@ Formato: la fecha y, debajo, qué cambió y por qué. Lo más nuevo va arriba.
 
 ## 2026-10-24
 
+- **Escena nueva `scenes/levels/oficina.tscn`** (escena 0 del guion). Tiene al jugador, una luz de luna, un ambiente oscuro con niebla normal y un `PisoTemporal` para que el jugador no se caiga. Falta copiar la oficina desde `escuela_por_dentro` y borrar el piso temporal.
+- **Pantalla de carga** (`scripts/ui/cargador_escenas.gd`, autoload `Cargador`): fondo negro, "Cargando..." y una barra roja fina. La escena se carga en segundo plano. Todos los cambios de escena (puertas, menús, menú debug) pasan ahora por `Cargador.cambiar_escena(ruta)`.
+
 - **Warnings de animación de la estación**: se quitaron de la animación del andén 102 pistas que apuntaban a 4 NPCs ya borrados. La estación carga sin ningún warning. Ver [estado-tecnico.md](estado-tecnico.md).
 
 - **Menú debug temporal** (`scripts/debug/menu_debug.gd`, autoload `DebugMenu`): se abre con F1 en cualquier escena. Lista automáticamente los niveles de `scenes/levels/`, tiene un botón al menú principal, otro para recargar la escena y un check para tener la linterna. Solo existe en builds de debug. **Hay que sacarlo antes de la versión final.**

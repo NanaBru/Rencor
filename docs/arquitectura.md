@@ -20,7 +20,11 @@ menu_principal.tscn
 estacion_de_tren.tscn ──(puerta del tren)──▶ patio_escuela.tscn ──(Puerta Casa.gd)──▶ escuela_por_dentro.tscn
 
 casa.tscn ──(Puerta Casa.gd)──▶ estacion_de_tren.tscn
+
+oficina.tscn   (escena 0, todavía sin conexiones)
 ```
+
+Todos los cambios de escena pasan por la pantalla de carga (`Cargador`).
 
 - Hoy el menú arranca directamente en la **estación**, así que `casa.tscn` no se ve desde el menú. Según el guion, el orden es oficina → casa → ciudad → estación → tren → escuela.
 - `scenes/ui/preuva del jugador.tscn` es una escena de pruebas.
@@ -46,6 +50,13 @@ casa.tscn ──(Puerta Casa.gd)──▶ estacion_de_tren.tscn
 
 - `has_flashlight`: si el jugador ya recogió la linterna. Se resetea al pulsar Jugar y al volver al menú.
 - `mouse_sensitivity`: la cambian los menús de opciones y la lee el jugador.
+
+`Cargador` (`scripts/ui/cargador_escenas.gd`) es la pantalla de carga:
+
+- **Regla: cambiar de escena siempre con `Cargador.cambiar_escena("res://...")`**, nunca con `get_tree().change_scene_to_file`.
+- Muestra un fondo negro con una barra de progreso y carga la escena en un hilo con `ResourceLoader.load_threaded_request`.
+- Cuando termina, cambia de escena y se oculta. No hace fundido propio porque cada escena (jugador y menú) ya arranca negra y hace su propio fade in.
+- Va en el layer 99, por debajo del menú debug.
 
 `DebugMenu` (`scripts/debug/menu_debug.gd`) — **TEMPORAL**:
 

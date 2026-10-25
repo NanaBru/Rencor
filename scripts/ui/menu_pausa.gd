@@ -88,7 +88,7 @@ func _ir_al_menu() -> void:
 	await tw.finished
 	get_tree().paused = false
 	GameManager.has_flashlight = false
-	get_tree().change_scene_to_file(ESCENA_MENU)
+	Cargador.cambiar_escena(ESCENA_MENU)
 
 
 # ----------------------------------------------------------
