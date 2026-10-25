@@ -4,6 +4,8 @@ Formato: la fecha y, debajo, qué cambió y por qué. Lo más nuevo va arriba.
 
 ## 2026-10-24
 
+- **Lucas en la casa** ahora reproduce `Waiting_Idle` en loop. Lo hace `scripts/levels/casa.gd`, con `animar_lucas(nombre)`, que activa el loop por código porque el `.glb` trae las animaciones sin loop. Es provisorio, para ver cómo se mueve.
+
 - **Flujo completo**: el menú (Jugar) arranca en la oficina, y la `PuertaSalida` de la oficina lleva a la casa. Orden: oficina → casa → estación → escuela por fuera → escuela por dentro (final). El equipo ya colocó la oficina (`Sala del del director`) en `oficina.tscn`.
 - **Personaje en `casa.tscn`**: es el nodo `amigo`, una instancia de `models/characters/protas/amigo con animaciones y textura/amigo.glb`.
 

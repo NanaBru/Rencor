@@ -44,7 +44,7 @@ Todos los cambios de escena pasan por la pantalla de carga (`Cargador`).
 
 ## Personajes (modelos)
 
-`models/characters/protas/amigo con animaciones y textura/amigo.glb` (Lucas) es el único modelo con animaciones. Está en `casa.tscn` como nodo `amigo`, pero su AnimationPlayer no tiene autoplay, así que hoy queda quieto. Animaciones que trae:
+`models/characters/protas/amigo con animaciones y textura/amigo.glb` (Lucas) es el único modelo con animaciones. Está en `casa.tscn` como nodo `amigo`. Al arrancar la escena, `casa.gd` le reproduce `Waiting_Idle` en loop (con `animar_lucas(nombre)`, que sirve para cualquier animación de la tabla). Animaciones que trae:
 
 | Animación | Duración | Uso posible |
 |---|---|---|
