@@ -1,0 +1,1219 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rencor — Editor de diálogos</title>
+<style>
+:root {
+  --fondo: #111214;
+  --panel: #1a1c20;
+  --panel2: #22252b;
+  --borde: #33373f;
+  --texto: #e4e4e7;
+  --tenue: #9a9ca3;
+  --acento: #d64545;
+  --acento2: #ff6b6b;
+  --ok: #5fbf77;
+  --aviso: #e0b04a;
+  --linea: #2a2e36;
+  --opciones: #2c2638;
+  --evento: #23302c;
+  --cable: #6b7280;
+  --cable-sel: #ff6b6b;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--fondo); color: var(--texto);
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  display: grid; grid-template-rows: 48px 1fr; overflow: hidden;
+}
+button, select, input, textarea { font: inherit; color: inherit; }
+button {
+  background: var(--panel2); border: 1px solid var(--borde); border-radius: 6px;
+  padding: 5px 10px; cursor: pointer;
+}
+button:hover { border-color: var(--tenue); }
+button.primario { background: var(--acento); border-color: var(--acento); color: #fff; }
+button.primario:hover { background: var(--acento2); }
+button.peligro { color: var(--acento2); }
+button:disabled { opacity: .45; cursor: default; }
+input, select, textarea {
+  background: var(--fondo); border: 1px solid var(--borde); border-radius: 6px;
+  padding: 5px 8px; width: 100%;
+}
+textarea { resize: vertical; min-height: 54px; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--acento); }
+label { display: block; font-size: 12px; color: var(--tenue); margin: 10px 0 3px; }
+
+/* ---------- barra superior ---------- */
+header {
+  display: flex; align-items: center; gap: 8px; padding: 0 12px;
+  background: var(--panel); border-bottom: 1px solid var(--borde);
+}
+header h1 { font-size: 15px; margin: 0 12px 0 0; letter-spacing: .08em; }
+header h1 span { color: var(--acento); }
+.grupo { display: flex; border: 1px solid var(--borde); border-radius: 6px; overflow: hidden; }
+.grupo button { border: 0; border-radius: 0; background: transparent; }
+.grupo button.activo { background: var(--acento); color: #fff; }
+#estado { margin-left: auto; color: var(--tenue); font-size: 12px; }
+#estado.sucio { color: var(--aviso); }
+.badge { background: var(--acento); color: #fff; border-radius: 9px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
+
+/* ---------- layout ---------- */
+main { display: grid; grid-template-columns: 250px 1fr 380px; min-height: 0; }
+aside { background: var(--panel); overflow-y: auto; min-height: 0; }
+#lista { border-right: 1px solid var(--borde); padding: 10px; }
+#inspector { border-left: 1px solid var(--borde); padding: 12px 14px 40px; }
+#centro { position: relative; min-height: 0; overflow: hidden; }
+
+/* ---------- lista de conversaciones ---------- */
+#lista h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--tenue); margin: 14px 4px 4px; }
+.conv {
+  padding: 6px 8px; border-radius: 6px; cursor: pointer; font-size: 13px;
+  display: flex; justify-content: space-between; gap: 6px;
+}
+.conv:hover { background: var(--panel2); }
+.conv.activa { background: var(--acento); color: #fff; }
+.conv small { color: var(--tenue); }
+.conv.activa small { color: #fff; }
+
+/* ---------- lienzo ---------- */
+#lienzo { position: absolute; inset: 0; cursor: grab; background:
+  radial-gradient(circle, #23262c 1px, transparent 1px) 0 0 / 24px 24px; }
+#lienzo.arrastrando { cursor: grabbing; }
+#mundo { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#cables { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
+#cables path { fill: none; stroke: var(--cable); stroke-width: 2; }
+#cables path.sel { stroke: var(--cable-sel); stroke-width: 2.5; }
+#cables path.temp { stroke: var(--acento2); stroke-dasharray: 6 4; }
+.nodo {
+  position: absolute; width: 270px; border: 1px solid var(--borde); border-radius: 8px;
+  background: var(--linea); box-shadow: 0 4px 14px rgba(0,0,0,.35); cursor: default; user-select: none;
+}
+.nodo.t-opciones { background: var(--opciones); }
+.nodo.t-evento { background: var(--evento); }
+.nodo.sel { border-color: var(--acento2); box-shadow: 0 0 0 2px var(--acento2); }
+.nodo .cab {
+  display: flex; gap: 6px; align-items: center; padding: 5px 8px; font-size: 11px;
+  border-bottom: 1px solid var(--borde); cursor: move; color: var(--tenue);
+}
+.nodo .cab .tid { font-family: ui-monospace, Consolas, monospace; color: var(--texto); }
+.nodo .cab .inicio { background: var(--ok); color: #000; border-radius: 4px; padding: 0 5px; font-weight: 600; }
+.nodo .cuerpo { padding: 7px 9px 9px; }
+.nodo .per { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+.nodo .txt { font-size: 13px; margin-top: 2px; white-space: pre-wrap; word-break: break-word; max-height: 7.2em; overflow: hidden; }
+.nodo .falta { color: var(--aviso); font-style: italic; }
+.nodo .nota { color: var(--tenue); font-size: 12px; font-style: italic; margin-top: 4px; max-height: 4.2em; overflow: hidden; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.chip { font-size: 10.5px; background: rgba(255,255,255,.07); border-radius: 4px; padding: 1px 5px; color: var(--tenue); }
+.chip.anim { color: #8fd3ff; }
+.chip.ev { color: #9be7b4; }
+.chip.aviso { color: var(--aviso); }
+.chip.ok { color: var(--ok); }
+.opc { position: relative; border-top: 1px dashed var(--borde); padding: 5px 18px 5px 9px; font-size: 13px; }
+.opc:first-of-type { border-top: 0; }
+.puerto {
+  position: absolute; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--panel); border: 2px solid var(--cable); cursor: crosshair;
+}
+.puerto:hover, .puerto.conectado { border-color: var(--acento2); }
+.puerto.conectado { background: var(--acento2); }
+.puerto.abajo { left: calc(50% - 7px); bottom: -8px; }
+.puerto.lado { right: -8px; top: calc(50% - 7px); }
+#ayuda-lienzo {
+  position: absolute; left: 12px; bottom: 10px; font-size: 12px; color: var(--tenue);
+  background: rgba(17,18,20,.85); padding: 6px 10px; border-radius: 6px; pointer-events: none;
+}
+#herramientas-lienzo { position: absolute; right: 12px; top: 10px; display: flex; gap: 6px; }
+
+/* ---------- vista guion ---------- */
+#guion { position: absolute; inset: 0; overflow-y: auto; padding: 30px 40px 80px; display: none; }
+#guion .hoja { max-width: 820px; margin: 0 auto; }
+#guion h2 { font-size: 18px; margin: 34px 0 4px; color: var(--acento2); }
+#guion .meta { color: var(--tenue); font-size: 12px; margin-bottom: 14px; }
+.g-item { margin: 8px 0; padding: 6px 10px; border-left: 3px solid transparent; border-radius: 4px; }
+.g-item:hover { background: var(--panel); border-left-color: var(--acento); }
+.g-id { font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: var(--tenue); cursor: pointer; margin-right: 6px; }
+.g-id:hover { color: var(--acento2); text-decoration: underline; }
+.g-per { font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.g-acot { color: var(--tenue); font-style: italic; }
+.g-nota { color: var(--tenue); font-style: italic; }
+.g-salto { font-size: 12px; color: var(--aviso); margin-left: 6px; }
+.g-opciones ul { margin: 4px 0 0; padding-left: 22px; }
+.g-fin { color: var(--tenue); font-size: 12px; text-align: center; margin: 6px 0 20px; }
+.g-pista { font-size: 12px; color: #c9a3ff; margin-top: 2px; }
+
+/* ---------- inspector ---------- */
+#inspector h2 { font-size: 15px; margin: 0 0 4px; }
+#inspector .sub { color: var(--tenue); font-size: 12px; margin-bottom: 8px; }
+.fila { display: flex; gap: 8px; align-items: center; }
+.fila > * { flex: 1; }
+.fila > button { flex: 0 0 auto; }
+.caja { border: 1px solid var(--borde); border-radius: 8px; padding: 8px 10px 10px; margin-top: 12px; background: var(--panel2); }
+.caja h4 { margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--tenue); display: flex; justify-content: space-between; align-items: center; }
+.botones { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.ev-fila { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; margin-top: 6px; }
+.doblaje { font-size: 12px; margin-top: 6px; }
+.doblaje code { font-size: 11px; color: var(--tenue); }
+.estado-audio { font-weight: 600; }
+.estado-audio.ok { color: var(--ok); }
+.estado-audio.aviso { color: var(--aviso); }
+.estado-audio.no { color: var(--tenue); }
+
+/* ---------- problemas / bienvenida ---------- */
+#problemas { position: absolute; right: 12px; top: 50px; width: 420px; max-height: 70%; overflow-y: auto;
+  background: var(--panel); border: 1px solid var(--borde); border-radius: 8px; padding: 10px 12px; display: none; z-index: 5;
+  box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+#problemas .p { padding: 5px 6px; border-radius: 5px; cursor: pointer; font-size: 13px; }
+#problemas .p:hover { background: var(--panel2); }
+#problemas .p.error::before { content: "● "; color: var(--acento2); }
+#problemas .p.aviso::before { content: "● "; color: var(--aviso); }
+#bienvenida { position: fixed; inset: 48px 0 0 0; background: var(--fondo); display: flex; align-items: center; justify-content: center; z-index: 10; }
+#bienvenida .tarjeta { max-width: 520px; background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: 28px 30px; }
+#bienvenida h2 { margin-top: 0; }
+#bienvenida p { color: var(--tenue); }
+#bienvenida code { color: var(--texto); }
+</style>
+</head>
+<body>
+<header>
+  <h1>RENCOR <span>·</span> diálogos</h1>
+  <button id="btn-abrir" class="primario">Abrir guion.json</button>
+  <button id="btn-guardar" disabled title="Ctrl+S">Guardar</button>
+  <button id="btn-descargar" disabled title="Descarga una copia del JSON">Descargar copia</button>
+  <div class="grupo" id="grupo-vista">
+    <button data-vista="arbol" class="activo">Árbol</button>
+    <button data-vista="guion">Leer como guion</button>
+    <button data-vista="todo">Guion completo</button>
+  </div>
+  <div class="grupo" id="grupo-idioma">
+    <button data-idioma="es" class="activo">ES</button>
+    <button data-idioma="en">EN</button>
+  </div>
+  <button id="btn-problemas">Revisar <span id="n-problemas" class="badge">0</span></button>
+  <span id="estado">Sin archivo abierto</span>
+</header>
+
+<main>
+  <aside id="lista"></aside>
+  <section id="centro">
+    <div id="lienzo"><div id="mundo"><svg id="cables"><defs>
+      <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"></path></marker>
+    </defs><g id="g-cables"></g></svg></div></div>
+    <div id="herramientas-lienzo">
+      <button id="btn-ordenar" title="Acomoda los nodos automáticamente">Ordenar</button>
+      <button id="btn-centrar" title="Centra la vista en el inicio">Centrar</button>
+    </div>
+    <div id="ayuda-lienzo">Arrastrá el fondo para moverte · Ctrl + rueda: zoom · Arrastrá desde un ● para conectar (soltá en el vacío para crear una línea nueva) · Supr: borrar nodo</div>
+    <div id="guion"><div class="hoja"></div></div>
+    <div id="problemas"></div>
+  </section>
+  <aside id="inspector"></aside>
+</main>
+
+<div id="bienvenida"><div class="tarjeta">
+  <h2>Editor de diálogos de Rencor</h2>
+  <p>Abrí el archivo <code>dialogos/guion.json</code> del proyecto. Lo que guardes acá lo usa el juego directamente.</p>
+  <p>Funciona mejor en <b>Chrome</b> o <b>Edge</b>, que pueden guardar directo en el archivo. En otros navegadores, "Guardar" descarga una copia que hay que reemplazar a mano.</p>
+  <div class="botones">
+    <button class="primario" id="btn-abrir2">Abrir guion.json</button>
+    <button id="btn-reabrir" style="display:none">Reabrir el último</button>
+    <button id="btn-borrador" style="display:none">Recuperar borrador sin guardar</button>
+  </div>
+</div></div>
+<input type="file" id="input-archivo" accept=".json,application/json" hidden>
+
+<script>
+// ============================================================
+//  EDITOR DE DIÁLOGOS — RENCOR
+//  Lee y escribe dialogos/guion.json (el mismo que usa Godot).
+// ============================================================
+
+const ORDEN_ESCENAS = ["oficina", "casa", "ciudad", "estacion", "tren", "patio_escuela", "escuela_por_dentro"];
+const TIPOS = { linea: "Línea", opciones: "Opciones", evento: "Evento" };
+const CAMARAS = { libre: "Libre", pesada: "Pesada (movimiento duro)", fija: "Fija" };
+const ANCHO_NODO = 270, SEP_X = 50, SEP_Y = 70;
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+let D = null;            // datos completos
+let C = null;            // conversación actual
+let sel = null;          // id del nodo seleccionado
+let idioma = "es";
+let vista = "arbol";
+let handle = null;       // FileSystemFileHandle
+let nombreArchivo = "guion.json";
+let sucio = false;
+const cam = { x: 60, y: 40, s: 1 };
+
+// ----------------------------------------------------------
+//  Utilidades
+// ----------------------------------------------------------
+function el(tag, attrs = {}, ...hijos) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k === "class") e.className = v;
+    else if (k === "text") e.textContent = v;
+    else if (k === "html") e.innerHTML = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "style") e.style.cssText = v;
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const h of hijos.flat()) if (h !== null && h !== undefined && h !== false) e.append(h);
+  return e;
+}
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const nodo = id => C?.nodos.find(n => n.id === id);
+const per = id => D.personajes[id] || { nombre: id || "—", color: "#ccc" };
+function textoDe(obj, idi = idioma) { return (obj && obj[idi]) || ""; }
+
+function llenarIdiomas(t) {
+  t = (t && typeof t === "object") ? t : { es: t || "" };
+  for (const i of D.idiomas) if (t[i] === undefined) t[i] = "";
+  return t;
+}
+
+function normalizar() {
+  D.idiomas ??= ["es", "en"];
+  D.personajes ??= {};
+  D.eventos ??= [];
+  D.conversaciones ??= [];
+  for (const c of D.conversaciones) {
+    c.nodos ??= [];
+    c.camara ??= "pesada";
+    for (const n of c.nodos) normalizarNodo(n);
+  }
+}
+function normalizarNodo(n) {
+  n.eventos ??= [];
+  if (n.tipo === "linea") n.texto = llenarIdiomas(n.texto);
+  if (n.tipo === "opciones") {
+    n.opciones ??= [];
+    n.tiempo_limite ??= 0;
+    for (const o of n.opciones) o.texto = llenarIdiomas(o.texto);
+  }
+}
+
+// Al guardar se quitan campos vacíos para que el JSON quede limpio
+function serializar() {
+  return JSON.stringify(D, (k, v) => {
+    if (v === "" || v === null || (Array.isArray(v) && v.length === 0 && k !== "idiomas")) return undefined;
+    if (k === "pos") return { x: Math.round(v.x), y: Math.round(v.y) };
+    return v;
+  }, 2) + "\n";
+}
+
+// ----------------------------------------------------------
+//  IDs nuevos
+// ----------------------------------------------------------
+function todosLosIds() {
+  const s = new Set();
+  for (const c of D.conversaciones) for (const n of c.nodos) {
+    s.add(n.id);
+    for (const o of n.opciones || []) s.add(o.id);
+  }
+  return s;
+}
+function prefijo(c) {
+  const base = (c.inicio || c.nodos[0]?.id || "").match(/^([a-z]+)_/);
+  return base ? base[1] : (c.escena || "nd").slice(0, 2);
+}
+function nuevoId(c) {
+  const p = prefijo(c), ids = todosLosIds();
+  let max = 0;
+  for (const id of ids) { const m = id.match(new RegExp("^" + p + "_(\\d+)$")); if (m) max = Math.max(max, +m[1]); }
+  let n = max + 1, id;
+  do { id = `${p}_${String(n++).padStart(3, "0")}`; } while (ids.has(id));
+  return id;
+}
+function nuevoIdOpcion(n) {
+  const ids = todosLosIds();
+  for (const letra of "abcdefghijklmnopqrstuvwxyz") if (!ids.has(`${n.id}_${letra}`)) return `${n.id}_${letra}`;
+  return `${n.id}_${Date.now()}`;
+}
+
+// ----------------------------------------------------------
+//  Cambios / guardado
+// ----------------------------------------------------------
+function marcarSucio() {
+  sucio = true;
+  actualizarEstado();
+  try { localStorage.setItem("rencor-borrador", JSON.stringify({ fecha: Date.now(), archivo: nombreArchivo, datos: serializar() })); } catch (e) {}
+  actualizarProblemas();
+}
+function actualizarEstado() {
+  const est = $("#estado");
+  if (!D) { est.textContent = "Sin archivo abierto"; return; }
+  est.textContent = (sucio ? "● Cambios sin guardar — " : "Guardado — ") + nombreArchivo + (handle ? "" : " (modo descarga)");
+  est.classList.toggle("sucio", sucio);
+  $("#btn-guardar").disabled = false;
+  $("#btn-descargar").disabled = false;
+}
+
+async function guardar() {
+  if (!D) return;
+  const texto = serializar();
+  if (handle) {
+    try {
+      if ((await handle.queryPermission({ mode: "readwrite" })) !== "granted")
+        await handle.requestPermission({ mode: "readwrite" });
+      const w = await handle.createWritable();
+      await w.write(texto);
+      await w.close();
+      sucio = false;
+      try { localStorage.removeItem("rencor-borrador"); } catch (e) {}
+      actualizarEstado();
+      return;
+    } catch (e) {
+      alert("No se pudo guardar en el archivo: " + e.message + "\nSe va a descargar una copia.");
+    }
+  }
+  descargar(texto);
+  sucio = false;
+  actualizarEstado();
+}
+function descargar(texto = serializar()) {
+  const a = el("a", { href: URL.createObjectURL(new Blob([texto], { type: "application/json" })), download: nombreArchivo });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+// --- recordar el último archivo (IndexedDB guarda el handle) ---
+function idb(modo, fn) {
+  return new Promise((ok, mal) => {
+    const r = indexedDB.open("rencor-editor", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("handles");
+    r.onerror = () => mal(r.error);
+    r.onsuccess = () => {
+      const tx = r.result.transaction("handles", modo);
+      const req = fn(tx.objectStore("handles"));
+      tx.oncomplete = () => ok(req?.result);
+      tx.onerror = () => mal(tx.error);
+    };
+  });
+}
+const guardarHandle = h => idb("readwrite", s => s.put(h, "ultimo")).catch(() => {});
+const leerHandle = () => idb("readonly", s => s.get("ultimo")).catch(() => null);
+
+async function abrir() {
+  if (window.showOpenFilePicker) {
+    try {
+      const [h] = await showOpenFilePicker({ types: [{ description: "Guion de Rencor", accept: { "application/json": [".json"] } }] });
+      await cargarHandle(h);
+    } catch (e) { if (e.name !== "AbortError") alert("No se pudo abrir: " + e.message); }
+  } else {
+    $("#input-archivo").click();
+  }
+}
+async function cargarHandle(h) {
+  const f = await h.getFile();
+  handle = h;
+  nombreArchivo = f.name;
+  guardarHandle(h);
+  cargarTexto(await f.text());
+}
+function cargarTexto(texto) {
+  let datos;
+  try { datos = JSON.parse(texto); } catch (e) { alert("El archivo no es un JSON válido: " + e.message); return; }
+  cargarDatos(datos);
+}
+function cargarDatos(datos, marcar = false) {
+  D = datos;
+  normalizar();
+  sucio = marcar;
+  $("#bienvenida").style.display = "none";
+  const prev = C?.id;
+  C = D.conversaciones.find(c => c.id === prev) || D.conversaciones[0] || null;
+  sel = null;
+  if (C && C.nodos.some(n => !n.pos)) ordenar(C);
+  renderTodo();
+  centrar();
+  actualizarEstado();
+}
+window.cargarDatos = cargarDatos;   // útil para pruebas
+
+// ----------------------------------------------------------
+//  Render general
+// ----------------------------------------------------------
+function renderTodo() {
+  renderLista();
+  renderVista();
+  renderInspector();
+  actualizarProblemas();
+}
+function renderVista() {
+  const enArbol = vista === "arbol";
+  $("#lienzo").style.display = enArbol ? "" : "none";
+  $("#herramientas-lienzo").style.display = enArbol ? "" : "none";
+  $("#ayuda-lienzo").style.display = enArbol ? "" : "none";
+  $("#guion").style.display = enArbol ? "none" : "block";
+  if (enArbol) renderArbol(); else renderGuion();
+}
+
+function escenasOrdenadas() {
+  const esc = [...new Set(D.conversaciones.map(c => c.escena || "sin_escena"))];
+  return esc.sort((a, b) => {
+    const ia = ORDEN_ESCENAS.indexOf(a), ib = ORDEN_ESCENAS.indexOf(b);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  });
+}
+function conversacionesOrdenadas() {
+  const orden = escenasOrdenadas();
+  return [...D.conversaciones].sort((a, b) => orden.indexOf(a.escena || "sin_escena") - orden.indexOf(b.escena || "sin_escena"));
+}
+
+function renderLista() {
+  const L = $("#lista");
+  L.innerHTML = "";
+  if (!D) return;
+  L.append(el("input", { placeholder: "Buscar texto o id…", id: "buscar", value: filtro, oninput: e => filtrarLista(e.target.value) }));
+  for (const escena of escenasOrdenadas()) {
+    L.append(el("h3", { text: escena.replace(/_/g, " ") }));
+    for (const c of D.conversaciones.filter(c => (c.escena || "sin_escena") === escena)) {
+      const n = c.nodos.filter(x => x.tipo === "linea").length;
+      L.append(el("div", {
+        class: "conv" + (c === C ? " activa" : ""), "data-id": c.id, onclick: () => elegirConversacion(c)
+      }, el("span", { text: (c.titulo || c.id).replace(/^Escena \d+ — /, "") }), el("small", { text: n ? n + " lín." : "" })));
+    }
+  }
+  L.append(el("div", { class: "botones" }, el("button", { text: "+ Conversación", onclick: nuevaConversacion })));
+  if (filtro) filtrarLista(filtro);
+}
+function elegirConversacion(c) {
+  C = c;
+  sel = null;
+  if (c.nodos.some(x => !x.pos)) ordenar(c);
+  renderTodo();
+  centrar();
+}
+let filtro = "";
+function filtrarLista(q) {
+  filtro = q;
+  q = q.trim().toLowerCase();
+  for (const div of $$(".conv")) {
+    const c = D.conversaciones.find(x => x.id === div.dataset.id);
+    const ok = !q || (c.titulo || "").toLowerCase().includes(q) || c.nodos.some(n =>
+      n.id.includes(q) || Object.values(n.texto || {}).some(t => t.toLowerCase().includes(q)) ||
+      (n.opciones || []).some(o => o.id.includes(q) || Object.values(o.texto || {}).some(t => t.toLowerCase().includes(q))));
+    div.style.display = ok ? "" : "none";
+  }
+}
+
+// ----------------------------------------------------------
+//  Árbol (lienzo)
+// ----------------------------------------------------------
+function aplicarCamara() {
+  $("#mundo").style.transform = `translate(${cam.x}px, ${cam.y}px) scale(${cam.s})`;
+}
+function centrar() {
+  if (!C || vista !== "arbol") return;
+  const ini = nodo(C.inicio) || C.nodos[0];
+  const w = $("#centro").clientWidth;
+  cam.s = 1;
+  cam.x = ini ? w / 2 - (ini.pos.x + ANCHO_NODO / 2) : 60;
+  cam.y = ini ? 40 - ini.pos.y : 40;
+  aplicarCamara();
+}
+
+function estadoAudio(obj, idi) {
+  const t = textoDe(obj.texto, idi);
+  const g = obj.grabado?.[idi];
+  if (g === undefined) return "no";
+  return g === t ? "ok" : "desactualizado";
+}
+
+function renderArbol() {
+  if (vista !== "arbol") { renderGuion(); return; }
+  const M = $("#mundo");
+  $$(".nodo", M).forEach(n => n.remove());
+  if (!C) { $("#g-cables").innerHTML = ""; return; }
+  for (const n of C.nodos) M.append(tarjeta(n));
+  aplicarCamara();
+  requestAnimationFrame(dibujarCables);
+}
+
+function tarjeta(n) {
+  const cab = el("div", { class: "cab" },
+    el("span", { class: "tid", text: n.id }), el("span", { text: TIPOS[n.tipo] || n.tipo }),
+    n.id === C.inicio ? el("span", { class: "inicio", text: "INICIO" }) : null);
+  const cuerpo = el("div", { class: "cuerpo" });
+  const t = el("div", { class: `nodo t-${n.tipo}` + (n.id === sel ? " sel" : ""), "data-id": n.id,
+    style: `left:${n.pos.x}px;top:${n.pos.y}px` }, cab, cuerpo);
+
+  if (n.tipo === "linea") {
+    const p = per(n.personaje);
+    cuerpo.append(el("div", { class: "per", style: `color:${p.color}`, text: p.nombre }));
+    const tx = textoDe(n.texto);
+    cuerpo.append(tx ? el("div", { class: "txt", text: tx }) : el("div", { class: "txt falta", text: `(sin texto en ${idioma.toUpperCase()})` }));
+    if (n.acotacion) cuerpo.append(el("div", { class: "nota", text: n.acotacion }));
+  }
+  if (n.tipo === "evento" && n.nota) cuerpo.append(el("div", { class: "nota", text: n.nota }));
+  if (n.tipo === "opciones") {
+    cuerpo.append(el("div", { class: "per", style: `color:${per("mateo").color}`,
+      text: "El jugador elige" + (n.tiempo_limite > 0 ? ` · ⏱ ${n.tiempo_limite}s` : "") }));
+  }
+
+  const chips = el("div", { class: "chips" });
+  if (n.animacion) chips.append(el("span", { class: "chip anim", text: "🎬 " + n.animacion.replace("CharacterArmature|", "") }));
+  for (const e of n.eventos || []) chips.append(el("span", { class: "chip ev", text: "⚡ " + e.nombre }));
+  if (n.pista) chips.append(el("span", { class: "chip", text: "🔎 pista" }));
+  if (n.camara) chips.append(el("span", { class: "chip", text: "🎥 " + n.camara }));
+  if (n.tipo === "linea" && per(n.personaje).con_voz !== false) {
+    const est = estadoAudio(n, idioma);
+    if (est === "ok") chips.append(el("span", { class: "chip ok", text: "🔊 grabado" }));
+    if (est === "desactualizado") chips.append(el("span", { class: "chip aviso", text: "🔊 audio desactualizado" }));
+  }
+  if (chips.children.length) cuerpo.append(chips);
+
+  if (n.tipo === "opciones") {
+    n.opciones.forEach((o, i) => {
+      const tx = textoDe(o.texto);
+      t.append(el("div", { class: "opc" },
+        el("span", { class: tx ? "" : "falta", text: (tx || `(sin texto en ${idioma.toUpperCase()})`) }),
+        el("div", { class: "puerto lado" + (o.siguiente ? " conectado" : ""), "data-desde": n.id, "data-opc": i })));
+    });
+  } else {
+    t.append(el("div", { class: "puerto abajo" + (n.siguiente ? " conectado" : ""), "data-desde": n.id, "data-opc": -1 }));
+  }
+  return t;
+}
+
+function puntoMundo(elem, lado) {
+  const r = elem.getBoundingClientRect(), m = $("#mundo").getBoundingClientRect();
+  const x = lado === "der" ? r.right : r.left + r.width / 2;
+  const y = lado === "arriba" ? r.top : r.top + r.height / 2;
+  return { x: (x - m.left) / cam.s, y: (y - m.top) / cam.s };
+}
+function curva(a, b, deLado) {
+  const dy = Math.max(50, Math.abs(b.y - a.y) / 2);
+  const c1 = deLado ? { x: a.x + 50, y: a.y + Math.min(60, dy / 2) } : { x: a.x, y: a.y + dy };
+  const c2 = { x: b.x, y: b.y - dy };
+  return `M${a.x},${a.y} C${c1.x},${c1.y} ${c2.x},${c2.y} ${b.x},${b.y}`;
+}
+function dibujarCables() {
+  const G = $("#g-cables");
+  G.innerHTML = "";
+  if (!C || vista !== "arbol") return;
+  for (const p of $$(".puerto")) {
+    const n = nodo(p.dataset.desde);
+    if (!n) continue;
+    const i = +p.dataset.opc;
+    const destino = i < 0 ? n.siguiente : n.opciones[i]?.siguiente;
+    const tdest = destino && $(`.nodo[data-id="${CSS.escape(destino)}"]`);
+    if (!tdest) continue;
+    const a = puntoMundo(p, i < 0 ? "centro" : "der");
+    const b = puntoMundo(tdest, "arriba");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", curva(a, b, i >= 0));
+    path.setAttribute("marker-end", "url(#flecha)");
+    if (n.id === sel || destino === sel) path.classList.add("sel");
+    G.append(path);
+  }
+}
+
+// Acomodo automático: capas por profundidad desde el inicio
+function ordenar(c) {
+  const capa = {};
+  const porId = Object.fromEntries(c.nodos.map(n => [n.id, n]));
+  const salidas = n => [n.siguiente, ...(n.opciones || []).map(o => o.siguiente)].filter(id => id && porId[id]);
+  if (porId[c.inicio]) {
+    capa[c.inicio] = 0;
+    // relajación tipo "camino más largo", acotada para no colgarse con ciclos
+    for (let vuelta = 0; vuelta < c.nodos.length; vuelta++) {
+      let cambio = false;
+      for (const n of c.nodos) {
+        if (capa[n.id] === undefined) continue;
+        for (const s of salidas(n)) {
+          if (s === c.inicio) continue;
+          const v = capa[n.id] + 1;
+          if (capa[s] === undefined || (capa[s] < v && v < c.nodos.length)) { capa[s] = v; cambio = true; }
+        }
+      }
+      if (!cambio) break;
+    }
+  }
+  const filas = {};
+  let huerfanos = 0;
+  for (const n of c.nodos) {
+    if (capa[n.id] === undefined) { n.pos = { x: -ANCHO_NODO - 120, y: (huerfanos++) * 190 }; continue; }
+    (filas[capa[n.id]] ??= []).push(n);
+  }
+  // medimos la altura real de cada tarjeta para no superponer
+  const M = $("#mundo");
+  const alto = {};
+  for (const n of c.nodos) {
+    n.pos ??= { x: 0, y: 0 };
+    const t = tarjeta(n); t.style.visibility = "hidden"; M.append(t);
+    alto[n.id] = t.offsetHeight; t.remove();
+  }
+  let y = 0;
+  for (const k of Object.keys(filas).map(Number).sort((a, b) => a - b)) {
+    const fila = filas[k];
+    const ancho = fila.length * ANCHO_NODO + (fila.length - 1) * SEP_X;
+    fila.forEach((n, i) => { n.pos = { x: -ancho / 2 + i * (ANCHO_NODO + SEP_X), y }; });
+    y += Math.max(...fila.map(n => alto[n.id] || 120)) + SEP_Y;
+  }
+}
+
+// ----------------------------------------------------------
+//  Interacción con el lienzo
+// ----------------------------------------------------------
+let arrastre = null;
+$("#lienzo").addEventListener("mousedown", e => {
+  if (!C || e.button !== 0) return;
+  const puerto = e.target.closest(".puerto");
+  const tar = e.target.closest(".nodo");
+  if (puerto) {
+    arrastre = { modo: "cable", desde: puerto.dataset.desde, opc: +puerto.dataset.opc, a: puntoMundo(puerto, +puerto.dataset.opc < 0 ? "centro" : "der") };
+  } else if (tar) {
+    const n = nodo(tar.dataset.id);
+    if (sel !== n.id) { sel = n.id; marcarSeleccion(); renderInspector(); }
+    if (e.target.closest(".cab") || e.target.closest(".cuerpo") || e.target.closest(".opc"))
+      arrastre = { modo: "nodo", n, x0: e.clientX, y0: e.clientY, px: n.pos.x, py: n.pos.y, movio: false };
+  } else {
+    arrastre = { modo: "pan", x0: e.clientX, y0: e.clientY, cx: cam.x, cy: cam.y, movio: false };
+    $("#lienzo").classList.add("arrastrando");
+  }
+  e.preventDefault();
+});
+window.addEventListener("mousemove", e => {
+  if (!arrastre) return;
+  if (arrastre.modo === "pan") {
+    cam.x = arrastre.cx + e.clientX - arrastre.x0; cam.y = arrastre.cy + e.clientY - arrastre.y0;
+    arrastre.movio = true;
+    aplicarCamara();
+  } else if (arrastre.modo === "nodo") {
+    const n = arrastre.n;
+    n.pos.x = arrastre.px + (e.clientX - arrastre.x0) / cam.s;
+    n.pos.y = arrastre.py + (e.clientY - arrastre.y0) / cam.s;
+    arrastre.movio = true;
+    const t = $(`.nodo[data-id="${CSS.escape(n.id)}"]`);
+    t.style.left = n.pos.x + "px"; t.style.top = n.pos.y + "px";
+    dibujarCables();
+  } else if (arrastre.modo === "cable") {
+    const m = $("#mundo").getBoundingClientRect();
+    const b = { x: (e.clientX - m.left) / cam.s, y: (e.clientY - m.top) / cam.s };
+    dibujarCables();
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", curva(arrastre.a, b, arrastre.opc >= 0));
+    path.classList.add("temp");
+    $("#g-cables").append(path);
+  }
+});
+window.addEventListener("mouseup", e => {
+  if (!arrastre) return;
+  const a = arrastre; arrastre = null;
+  $("#lienzo").classList.remove("arrastrando");
+  if (a.modo === "pan" && !a.movio && e.target.closest("#lienzo")) { sel = null; marcarSeleccion(); renderInspector(); }
+  if (a.modo === "nodo" && a.movio) marcarSucio();
+  if (a.modo === "cable") {
+    const destino = e.target.closest?.(".nodo");
+    const n = nodo(a.desde);
+    if (destino && destino.dataset.id !== a.desde) {
+      conectar(n, a.opc, destino.dataset.id);
+    } else if (!destino && e.target.closest?.("#lienzo")) {
+      const m = $("#mundo").getBoundingClientRect();
+      const nuevo = crearNodo("linea", { x: (e.clientX - m.left) / cam.s - ANCHO_NODO / 2, y: (e.clientY - m.top) / cam.s }, n);
+      conectar(n, a.opc, nuevo.id);
+      sel = nuevo.id;
+    }
+    renderArbol(); renderInspector();
+  }
+});
+$("#lienzo").addEventListener("wheel", e => {
+  e.preventDefault();
+  if (e.ctrlKey) {
+    const r = $("#lienzo").getBoundingClientRect();
+    const mx = e.clientX - r.left, my = e.clientY - r.top;
+    const s = Math.min(2, Math.max(0.25, cam.s * (e.deltaY < 0 ? 1.1 : 1 / 1.1)));
+    cam.x = mx - (mx - cam.x) * s / cam.s; cam.y = my - (my - cam.y) * s / cam.s; cam.s = s;
+  } else {
+    cam.x -= e.shiftKey ? e.deltaY : e.deltaX; cam.y -= e.shiftKey ? 0 : e.deltaY;
+  }
+  aplicarCamara();
+}, { passive: false });
+
+function marcarSeleccion() {
+  $$(".nodo").forEach(t => t.classList.toggle("sel", t.dataset.id === sel));
+  dibujarCables();
+}
+function conectar(n, opc, destino) {
+  if (opc < 0) n.siguiente = destino; else n.opciones[opc].siguiente = destino;
+  marcarSucio();
+}
+
+// ----------------------------------------------------------
+//  Operaciones sobre nodos
+// ----------------------------------------------------------
+function crearNodo(tipo, pos, desde) {
+  const n = { id: nuevoId(C), tipo, eventos: [], pos };
+  if (tipo === "linea") {
+    n.personaje = desde?.tipo === "linea" ? (desde.personaje === "lucas" ? "mateo" : "lucas") : "lucas";
+    n.texto = llenarIdiomas({});
+  }
+  C.nodos.push(n);
+  if (tipo === "opciones") {
+    n.tiempo_limite = 0;
+    n.opciones = [];
+    for (let i = 0; i < 2; i++) n.opciones.push({ id: nuevoIdOpcion(n), texto: llenarIdiomas({}) });
+  }
+  marcarSucio();
+  return n;
+}
+// Inserta un nodo nuevo entre `n` y lo que venía después
+function insertarDespues(n, tipo) {
+  const pos = { x: n.pos.x, y: n.pos.y + ($(`.nodo[data-id="${CSS.escape(n.id)}"]`)?.offsetHeight || 120) + SEP_Y };
+  const nuevo = crearNodo(tipo, pos, n);
+  if (n.tipo !== "opciones") {
+    if (tipo === "opciones") nuevo.opciones[0].siguiente = n.siguiente;
+    else nuevo.siguiente = n.siguiente;
+    n.siguiente = nuevo.id;
+  }
+  // corre hacia abajo lo que estaba debajo, para hacer lugar
+  for (const otro of C.nodos) if (otro !== nuevo && otro !== n && otro.pos.y >= pos.y - 10) otro.pos.y += 160;
+  sel = nuevo.id;
+  marcarSucio();
+  renderArbol(); renderInspector();
+}
+function borrarNodo(id) {
+  const n = nodo(id);
+  if (!n || !confirm(`¿Borrar el nodo ${id}? Las conexiones que llegan a él se reconectan a lo que venía después.`)) return;
+  const despues = (n.tipo === "opciones" ? n.opciones[0]?.siguiente : n.siguiente) || null;
+  for (const otro of C.nodos) {
+    if (otro.siguiente === id) otro.siguiente = despues;
+    for (const o of otro.opciones || []) if (o.siguiente === id) o.siguiente = despues;
+  }
+  if (C.inicio === id) C.inicio = despues || C.nodos.find(x => x.id !== id)?.id || null;
+  C.nodos = C.nodos.filter(x => x.id !== id);
+  sel = null;
+  marcarSucio();
+  renderArbol(); renderInspector();
+}
+function cambiarTipo(n, tipo) {
+  if (n.tipo === tipo) return;
+  const sig = n.tipo === "opciones" ? n.opciones[0]?.siguiente : n.siguiente;
+  n.tipo = tipo;
+  delete n.opciones; delete n.siguiente;
+  if (tipo === "linea") { n.texto = llenarIdiomas(n.texto); n.personaje ??= "lucas"; n.siguiente = sig; }
+  if (tipo === "evento") n.siguiente = sig;
+  if (tipo === "opciones") {
+    n.tiempo_limite = 0;
+    n.opciones = [{ id: nuevoIdOpcion(n), texto: llenarIdiomas({}), siguiente: sig }];
+  }
+  marcarSucio();
+  renderArbol(); renderInspector();
+}
+
+function nuevaConversacion() {
+  const titulo = prompt("Título de la conversación nueva:", "Escena — ");
+  if (!titulo) return;
+  const escena = prompt("¿En qué escena va? (" + escenasOrdenadas().join(", ") + ")", C?.escena || "oficina");
+  if (!escena) return;
+  const base = titulo.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+  let id = `${escena}_${base}`.slice(0, 48), k = 2;
+  while (D.conversaciones.some(c => c.id === id)) id = `${escena}_${base}_${k++}`;
+  const pref = prompt("Prefijo para los IDs de las líneas (2-3 letras, por ejemplo 'ca' para la casa):",
+    D.conversaciones.find(c => c.escena === escena) ? prefijo(D.conversaciones.find(c => c.escena === escena)) : escena.slice(0, 2));
+  if (!pref) return;
+  const c = { id, escena, titulo, disparador: "al_entrar", camara: "pesada", descripcion: "", nodos: [] };
+  D.conversaciones.push(c);
+  C = c;
+  const primero = { id: "", tipo: "linea", personaje: "lucas", texto: llenarIdiomas({}), eventos: [], pos: { x: -ANCHO_NODO / 2, y: 0 } };
+  c.inicio = pref + "_000";       // temporal, para que nuevoId use el prefijo
+  primero.id = nuevoId(c);
+  c.nodos.push(primero);
+  c.inicio = primero.id;
+  sel = primero.id;
+  marcarSucio();
+  renderTodo(); centrar();
+}
+
+// ----------------------------------------------------------
+//  Inspector
+// ----------------------------------------------------------
+function campo(etiqueta, input) { return [el("label", { text: etiqueta }), input]; }
+function entrada(valor, alCambiar, attrs = {}) {
+  return el("input", { value: valor ?? "", ...attrs, oninput: e => { alCambiar(e.target.value); marcarSucio(); renderArbolSuave(); } });
+}
+function area(valor, alCambiar, attrs = {}) {
+  return el("textarea", { ...attrs, oninput: e => { alCambiar(e.target.value); marcarSucio(); renderArbolSuave(); } }, valor ?? "");
+}
+function selector(opciones, valor, alCambiar) {
+  const s = el("select", { onchange: e => { alCambiar(e.target.value); marcarSucio(); renderArbol(); renderInspector(); } });
+  for (const [v, t] of opciones) s.append(el("option", { value: v, text: t, selected: v === (valor ?? "") }));
+  return s;
+}
+let temporizador = null;
+function renderArbolSuave() {
+  clearTimeout(temporizador);
+  temporizador = setTimeout(() => { if (vista === "arbol") renderArbol(); else renderGuion(); }, 150);
+}
+function opcionesSiguiente(excluir) {
+  const ops = [["", "— fin de la conversación —"]];
+  for (const n of C.nodos) {
+    if (n.id === excluir) continue;
+    let resumen = n.tipo === "linea" ? `${per(n.personaje).nombre}: ${textoDe(n.texto, "es")}` :
+      n.tipo === "opciones" ? "Opciones: " + n.opciones.map(o => textoDe(o.texto, "es")).join(" / ") :
+      "Evento: " + ((n.eventos || []).map(e => e.nombre).join(", ") || n.nota || "");
+    ops.push([n.id, `${n.id} — ${resumen.slice(0, 60)}`]);
+  }
+  return ops;
+}
+
+function renderInspector() {
+  const I = $("#inspector");
+  I.innerHTML = "";
+  if (!D) return;
+  if (!C) { I.append(el("p", { class: "sub", text: "No hay conversaciones. Creá una desde la lista." })); return; }
+  const n = sel && nodo(sel);
+  if (!n) return inspectorConversacion(I);
+
+  I.append(el("h2", { text: `${TIPOS[n.tipo]} ${n.id}` }),
+    el("div", { class: "sub", text: (C.titulo || C.id) + (n.id === C.inicio ? " · nodo de inicio" : "") }));
+  I.append(...campo("Tipo de nodo", selector(Object.entries(TIPOS), n.tipo, v => cambiarTipo(n, v))));
+
+  if (n.tipo === "linea") {
+    I.append(...campo("Personaje", selector(Object.entries(D.personajes).map(([k, p]) => [k, p.nombre]), n.personaje, v => n.personaje = v)));
+    for (const idi of D.idiomas)
+      I.append(...campo(`Texto (${idi.toUpperCase()})`, area(n.texto[idi], v => n.texto[idi] = v, { rows: 3 })));
+    I.append(...campo("Acotación (cómo se dice, para el actor de doblaje)", area(n.acotacion, v => n.acotacion = v, { rows: 2 })));
+    I.append(...campo("Animación del personaje", campoAnimacion(n, n.personaje)));
+    if (per(n.personaje).con_voz !== false) I.append(cajaDoblaje(n));
+  }
+
+  if (n.tipo === "opciones") inspectorOpciones(I, n);
+
+  I.append(cajaEventos(n));
+  I.append(...campo("Nota de dirección (qué pasa en escena)", area(n.nota, v => n.nota = v, { rows: 3 })));
+  I.append(...campo("Pista narrativa (qué significa en la segunda lectura)", area(n.pista, v => n.pista = v, { rows: 2 })));
+  I.append(...campo("Cámara en este nodo", selector([["", `(la de la conversación: ${CAMARAS[C.camara] || C.camara})`], ...Object.entries(CAMARAS)], n.camara, v => { if (v) n.camara = v; else delete n.camara; })));
+  if (n.tipo !== "opciones")
+    I.append(...campo("Sigue con", selector(opcionesSiguiente(n.id), n.siguiente, v => n.siguiente = v || null)));
+
+  if (n.tipo !== "opciones")
+    I.append(el("div", { class: "botones" },
+      el("button", { text: "+ Línea después", onclick: () => insertarDespues(n, "linea") }),
+      el("button", { text: "+ Opciones después", onclick: () => insertarDespues(n, "opciones") }),
+      el("button", { text: "+ Evento después", onclick: () => insertarDespues(n, "evento") })));
+  I.append(el("div", { class: "botones" },
+    el("button", { text: "Marcar como inicio", disabled: C.inicio === n.id, onclick: () => { C.inicio = n.id; marcarSucio(); renderArbol(); renderInspector(); } }),
+    el("button", { class: "peligro", text: "Borrar nodo", onclick: () => borrarNodo(n.id) })));
+}
+
+function campoAnimacion(obj, personaje) {
+  const lista = "anims-" + Math.random().toString(36).slice(2);
+  const anims = per(personaje).animaciones || [];
+  return el("div", {},
+    el("input", { value: obj.animacion || "", list: lista, placeholder: anims.length ? "Elegí o escribí una" : "Nombre de la animación",
+      oninput: e => { obj.animacion = e.target.value; marcarSucio(); renderArbolSuave(); } }),
+    el("datalist", { id: lista }, anims.map(a => el("option", { value: a }))));
+}
+
+function cajaDoblaje(obj) {
+  const caja = el("div", { class: "caja" }, el("h4", { text: "Doblaje" }));
+  const ruta = D.ruta_audio || "res://audio/voces/{idioma}/{id}.ogg";
+  for (const idi of D.idiomas) {
+    const est = estadoAudio(obj, idi);
+    const etiqueta = { ok: ["ok", "Grabado ✓"], desactualizado: ["aviso", "⚠ El texto cambió después de grabar"], no: ["no", "Sin grabar"] }[est];
+    caja.append(el("div", { class: "doblaje" },
+      el("div", { class: "fila" },
+        el("span", {}, el("b", { text: idi.toUpperCase() + ": " }), el("span", { class: "estado-audio " + etiqueta[0], text: etiqueta[1] })),
+        est === "ok"
+          ? el("button", { text: "Desmarcar", onclick: () => { delete obj.grabado[idi]; marcarSucio(); renderArbol(); renderInspector(); } })
+          : el("button", { text: "Marcar grabado", disabled: !textoDe(obj.texto, idi), onclick: () => {
+              obj.grabado ??= {}; obj.grabado[idi] = textoDe(obj.texto, idi); marcarSucio(); renderArbol(); renderInspector(); } })),
+      el("code", { text: ruta.replace("{idioma}", idi).replace("{id}", obj.id) })));
+  }
+  return caja;
+}
+
+function cajaEventos(n) {
+  const caja = el("div", { class: "caja" }, el("h4", {}, el("span", { text: n.tipo === "evento" ? "Eventos" : "Eventos al empezar" }),
+    el("button", { text: "+ Agregar", onclick: () => { n.eventos.push({ nombre: "", parametros: {} }); marcarSucio(); renderInspector(); } })));
+  const lista = "evs-" + Math.random().toString(36).slice(2);
+  caja.append(el("datalist", { id: lista }, D.eventos.map(e => el("option", { value: e.nombre, text: e.descripcion }))));
+  if (!n.eventos.length) caja.append(el("div", { class: "sub", text: "Ninguno." }));
+  n.eventos.forEach((ev, i) => {
+    const def = D.eventos.find(e => e.nombre === ev.nombre);
+    const params = Object.entries(ev.parametros || {}).map(([k, v]) => `${k}=${v}`).join(", ");
+    caja.append(el("div", { class: "ev-fila" },
+      el("input", { value: ev.nombre, list: lista, placeholder: "evento", oninput: e => { ev.nombre = e.target.value; marcarSucio(); renderArbolSuave(); }, onchange: () => renderInspector() }),
+      el("input", { value: params, placeholder: def?.parametros?.length ? def.parametros.map(p => p + "=").join(", ") : "parámetros", title: "clave=valor, separados por coma",
+        oninput: e => { ev.parametros = leerParametros(e.target.value); marcarSucio(); } }),
+      el("button", { text: "✕", title: "Quitar", onclick: () => { n.eventos.splice(i, 1); marcarSucio(); renderArbol(); renderInspector(); } })));
+    if (def) caja.append(el("div", { class: "sub", style: "margin:2px 0 0", text: def.descripcion }));
+  });
+  return caja;
+}
+function leerParametros(texto) {
+  const p = {};
+  for (const par of texto.split(",")) {
+    const [k, ...resto] = par.split("=");
+    if (!k.trim()) continue;
+    const v = resto.join("=").trim();
+    p[k.trim()] = v === "true" ? true : v === "false" ? false : (v !== "" && !isNaN(+v)) ? +v : v;
+  }
+  return p;
+}
+
+function inspectorOpciones(I, n) {
+  I.append(...campo("Tiempo límite en segundos (0 = sin límite)",
+    entrada(n.tiempo_limite || 0, v => { n.tiempo_limite = Math.max(0, +v || 0); }, { type: "number", min: 0, step: 1 })));
+  if (n.tiempo_limite > 0)
+    I.append(...campo("Si se acaba el tiempo", selector([["", "Mateo se queda callado (sigue la primera opción sin decirla)"],
+      ...n.opciones.map((o, i) => [String(i), `Elige: ${textoDe(o.texto, "es") || o.id}`])],
+      n.opcion_por_defecto === undefined || n.opcion_por_defecto === null ? "" : String(n.opcion_por_defecto),
+      v => { if (v === "") delete n.opcion_por_defecto; else n.opcion_por_defecto = +v; })));
+
+  n.opciones.forEach((o, i) => {
+    const caja = el("div", { class: "caja" }, el("h4", {}, el("span", { text: `Opción ${i + 1} · ${o.id}` }),
+      el("span", {},
+        el("button", { text: "↑", title: "Subir", disabled: i === 0, onclick: () => { [n.opciones[i - 1], n.opciones[i]] = [n.opciones[i], n.opciones[i - 1]]; marcarSucio(); renderArbol(); renderInspector(); } }),
+        " ",
+        el("button", { text: "✕", title: "Quitar opción", onclick: () => { if (confirm("¿Quitar esta opción?")) { n.opciones.splice(i, 1); marcarSucio(); renderArbol(); renderInspector(); } } }))));
+    for (const idi of D.idiomas)
+      caja.append(...campo(`Lo que dice Mateo (${idi.toUpperCase()})`, area(o.texto[idi], v => o.texto[idi] = v, { rows: 2 })));
+    caja.append(...campo("Acotación", entrada(o.acotacion, v => o.acotacion = v)));
+    caja.append(...campo("Animación / acción al elegirla", campoAnimacion(o, "mateo")));
+    caja.append(...campo("Lleva a", selector(opcionesSiguiente(n.id), o.siguiente, v => o.siguiente = v || null)));
+    caja.append(el("div", { class: "botones" }, el("button", { text: "+ Crear línea nueva para esta opción", onclick: () => {
+      const t = $(`.nodo[data-id="${CSS.escape(n.id)}"]`);
+      const nuevo = crearNodo("linea", { x: n.pos.x + i * (ANCHO_NODO + SEP_X), y: n.pos.y + (t?.offsetHeight || 150) + SEP_Y }, { tipo: "linea", personaje: "mateo" });
+      nuevo.siguiente = o.siguiente || null;
+      o.siguiente = nuevo.id;
+      sel = nuevo.id; marcarSucio(); renderArbol(); renderInspector();
+    } })));
+    caja.append(cajaDoblaje(o));
+    I.append(caja);
+  });
+  I.append(el("div", { class: "botones" }, el("button", { text: "+ Agregar opción", onclick: () => {
+    n.opciones.push({ id: nuevoIdOpcion(n), texto: llenarIdiomas({}) }); marcarSucio(); renderArbol(); renderInspector();
+  } })));
+}
+
+function inspectorConversacion(I) {
+  I.append(el("h2", { text: C.titulo || C.id }), el("div", { class: "sub", text: `${C.nodos.length} nodos · id: ${C.id}` }));
+  I.append(...campo("Título", entrada(C.titulo, v => { C.titulo = v; renderLista(); })));
+  I.append(...campo("Escena", entrada(C.escena, v => C.escena = v, { onchange: () => renderLista() })));
+  I.append(...campo("Disparador (cuándo empieza)", entrada(C.disparador, v => C.disparador = v,
+    { placeholder: "al_entrar · interactuar:objeto · zona:nombre · evento:nombre" })));
+  I.append(...campo("Cámara durante la conversación", selector(Object.entries(CAMARAS), C.camara, v => C.camara = v)));
+  I.append(...campo("Descripción", area(C.descripcion, v => C.descripcion = v, { rows: 4 })));
+  I.append(...campo("Empieza en", selector(opcionesSiguiente(null).slice(1), C.inicio, v => C.inicio = v)));
+  I.append(el("p", { class: "sub", style: "margin-top:14px", text: "Hacé clic en un nodo del árbol para editarlo." }));
+  I.append(el("div", { class: "botones" },
+    el("button", { text: "+ Línea suelta", onclick: () => {
+      const n = crearNodo("linea", { x: -cam.x / cam.s + 40, y: -cam.y / cam.s + 40 });
+      if (!C.inicio) C.inicio = n.id;
+      sel = n.id; renderArbol(); renderInspector();
+    } }),
+    el("button", { class: "peligro", text: "Borrar conversación", onclick: () => {
+      if (!confirm(`¿Borrar la conversación "${C.titulo}" con sus ${C.nodos.length} nodos?`)) return;
+      D.conversaciones = D.conversaciones.filter(c => c !== C);
+      C = D.conversaciones[0] || null; sel = null; marcarSucio(); renderTodo(); centrar();
+    } })));
+}
+
+// ----------------------------------------------------------
+//  Vista guion (lectura)
+// ----------------------------------------------------------
+function ordenLectura(c) {
+  const porId = Object.fromEntries(c.nodos.map(n => [n.id, n]));
+  const visto = new Set(), orden = [];
+  const pila = [c.inicio];
+  while (pila.length) {
+    const id = pila.pop();
+    if (!id || visto.has(id) || !porId[id]) continue;
+    visto.add(id);
+    const n = porId[id];
+    orden.push(n);
+    const sal = [n.siguiente, ...(n.opciones || []).map(o => o.siguiente)].filter(Boolean);
+    for (let i = sal.length - 1; i >= 0; i--) pila.push(sal[i]);
+  }
+  for (const n of c.nodos) if (!visto.has(n.id)) orden.push(n);   // sueltos al final
+  return orden;
+}
+function irANodo(convId, nodoId) {
+  C = D.conversaciones.find(c => c.id === convId) || C;
+  sel = nodoId;
+  vista = "arbol";
+  $$("#grupo-vista button").forEach(b => b.classList.toggle("activo", b.dataset.vista === "arbol"));
+  if (C.nodos.some(x => !x.pos)) ordenar(C);
+  renderTodo();
+  const n = nodo(nodoId);
+  if (n) { const w = $("#centro").clientWidth, h = $("#centro").clientHeight;
+    cam.x = w / 2 - (n.pos.x + ANCHO_NODO / 2) * cam.s; cam.y = h / 3 - n.pos.y * cam.s; aplicarCamara(); }
+}
+function htmlId(c, id) { return `<span class="g-id" data-conv="${esc(c.id)}" data-nodo="${esc(id)}">${esc(id)}</span>`; }
+function chipsGuion(n) {
+  let s = "";
+  if (n.animacion) s += ` <span class="chip anim">🎬 ${esc(n.animacion.replace("CharacterArmature|", ""))}</span>`;
+  for (const e of n.eventos || []) {
+    const p = Object.entries(e.parametros || {}).map(([k, v]) => `${k}=${v}`).join(", ");
+    s += ` <span class="chip ev">⚡ ${esc(e.nombre)}${p ? " (" + esc(p) + ")" : ""}</span>`;
+  }
+  return s;
+}
+function guionDe(c) {
+  let h = `<h2>${esc(c.titulo || c.id)}</h2><div class="meta">${esc(c.escena)} · empieza: ${esc(c.disparador || "—")} · cámara: ${esc(CAMARAS[c.camara] || c.camara)}${c.descripcion ? "<br>" + esc(c.descripcion) : ""}</div>`;
+  const orden = ordenLectura(c);
+  orden.forEach((n, i) => {
+    const prox = orden[i + 1]?.id;
+    const salto = (n.siguiente && n.siguiente !== prox) ? `<span class="g-salto">→ sigue en ${htmlId(c, n.siguiente)}</span>` : "";
+    const fin = (n.tipo !== "opciones" && !n.siguiente) ? `<div class="g-fin">— fin de la conversación —</div>` : "";
+    const pista = n.pista ? `<div class="g-pista">🔎 ${esc(n.pista)}</div>` : "";
+    if (n.tipo === "linea") {
+      const p = per(n.personaje), t = textoDe(n.texto);
+      h += `<div class="g-item">${htmlId(c, n.id)}<span class="g-per" style="color:${p.color}">${esc(p.nombre)}:</span> ${t ? "“" + esc(t) + "”" : `<span class="falta">(sin texto en ${idioma.toUpperCase()})</span>`}
+        ${n.acotacion ? ` <span class="g-acot">[${esc(n.acotacion)}]</span>` : ""}${chipsGuion(n)}${salto}
+        ${n.nota ? `<div class="g-nota">* ${esc(n.nota)} *</div>` : ""}${pista}</div>${fin}`;
+    } else if (n.tipo === "opciones") {
+      h += `<div class="g-item g-opciones">${htmlId(c, n.id)}<b>El jugador elige${n.tiempo_limite > 0 ? ` (⏱ ${n.tiempo_limite}s)` : ""}:</b>${chipsGuion(n)}<ul>` +
+        n.opciones.map(o => `<li>▸ “${esc(textoDe(o.texto) || "(sin texto)")}”${o.acotacion ? ` <span class="g-acot">[${esc(o.acotacion)}]</span>` : ""}${o.animacion ? ` <span class="chip anim">🎬 ${esc(o.animacion)}</span>` : ""} → ${o.siguiente ? htmlId(c, o.siguiente) : "<i>fin</i>"}</li>`).join("") +
+        `</ul>${n.nota ? `<div class="g-nota">* ${esc(n.nota)} *</div>` : ""}${pista}</div>`;
+    } else {
+      h += `<div class="g-item">${htmlId(c, n.id)}<span class="g-nota">* ${esc(n.nota || "evento")} *</span>${chipsGuion(n)}${salto}${pista}</div>${fin}`;
+    }
+  });
+  return h;
+}
+function renderGuion() {
+  const hoja = $("#guion .hoja");
+  if (!D) { hoja.innerHTML = ""; return; }
+  hoja.innerHTML = vista === "todo" ? conversacionesOrdenadas().map(guionDe).join("") : (C ? guionDe(C) : "");
+}
+$("#guion").addEventListener("click", e => {
+  const g = e.target.closest(".g-id");
+  if (g) irANodo(g.dataset.conv, g.dataset.nodo);
+});
+
+// ----------------------------------------------------------
+//  Revisión de problemas
+// ----------------------------------------------------------
+function buscarProblemas() {
+  const p = [];
+  if (!D) return p;
+  const vistos = new Map();
+  for (const c of D.conversaciones) {
+    const ids = new Set(c.nodos.map(n => n.id));
+    if (!ids.has(c.inicio)) p.push({ g: "error", c, msg: `${c.titulo}: no tiene nodo de inicio válido` });
+    const alcanzables = new Set();
+    const pila = [c.inicio];
+    while (pila.length) { const id = pila.pop(); if (!id || alcanzables.has(id) || !ids.has(id)) continue; alcanzables.add(id);
+      const n = c.nodos.find(x => x.id === id); pila.push(n.siguiente, ...(n.opciones || []).map(o => o.siguiente)); }
+    for (const n of c.nodos) {
+      if (vistos.has(n.id)) p.push({ g: "error", c, n, msg: `ID repetido ${n.id} (también en ${vistos.get(n.id)})` });
+      vistos.set(n.id, c.id);
+      const salidas = n.tipo === "opciones" ? n.opciones.map(o => o.siguiente) : [n.siguiente];
+      for (const s of salidas) if (s && !ids.has(s)) p.push({ g: "error", c, n, msg: `${n.id} apunta a ${s}, que no existe en esta conversación` });
+      if (!alcanzables.has(n.id)) p.push({ g: "aviso", c, n, msg: `${n.id} no se alcanza desde el inicio` });
+      if (n.tipo === "opciones" && !n.opciones.length) p.push({ g: "error", c, n, msg: `${n.id} no tiene opciones` });
+      const conTexto = n.tipo === "linea" ? [n] : n.tipo === "opciones" ? n.opciones : [];
+      for (const o of conTexto) {
+        if (!textoDe(o.texto, "es")) p.push({ g: "error", c, n, msg: `${o.id} no tiene texto en español` });
+        for (const idi of D.idiomas) if (o.grabado?.[idi] !== undefined && estadoAudio(o, idi) === "desactualizado")
+          p.push({ g: "aviso", c, n, msg: `${o.id}: el audio ${idi.toUpperCase()} quedó desactualizado (cambió el texto)` });
+      }
+    }
+  }
+  return p;
+}
+function contarFaltantes(idi) {
+  let n = 0;
+  for (const c of D.conversaciones) for (const x of c.nodos) {
+    if (x.tipo === "linea" && textoDe(x.texto, "es") && !textoDe(x.texto, idi)) n++;
+    for (const o of x.opciones || []) if (textoDe(o.texto, "es") && !textoDe(o.texto, idi)) n++;
+  }
+  return n;
+}
+function actualizarProblemas() {
+  const p = buscarProblemas();
+  $("#n-problemas").textContent = p.filter(x => x.g === "error").length + p.filter(x => x.g === "aviso").length;
+  const P = $("#problemas");
+  if (P.style.display !== "block") return;
+  P.innerHTML = "";
+  P.append(el("h4", { style: "margin:0 0 6px", text: p.length ? `${p.length} problemas` : "Sin problemas 🎉" }));
+  for (const idi of D.idiomas.filter(i => i !== "es")) {
+    const f = contarFaltantes(idi);
+    if (f) P.append(el("div", { class: "sub", text: `Falta traducir al ${idi.toUpperCase()}: ${f} textos (no cuenta como problema).` }));
+  }
+  for (const x of p) P.append(el("div", { class: "p " + x.g, text: x.msg, onclick: () => x.n ? irANodo(x.c.id, x.n.id) : elegirConversacion(x.c) }));
+}
+
+// ----------------------------------------------------------
+//  Eventos globales
+// ----------------------------------------------------------
+$("#btn-abrir").onclick = abrir;
+$("#btn-abrir2").onclick = abrir;
+$("#btn-guardar").onclick = guardar;
+$("#btn-descargar").onclick = () => descargar();
+$("#btn-ordenar").onclick = () => { if (C) { ordenar(C); marcarSucio(); renderArbol(); centrar(); } };
+$("#btn-centrar").onclick = centrar;
+$("#btn-problemas").onclick = () => {
+  const P = $("#problemas");
+  P.style.display = P.style.display === "block" ? "none" : "block";
+  actualizarProblemas();
+};
+$("#input-archivo").onchange = async e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  handle = null; nombreArchivo = f.name;
+  cargarTexto(await f.text());
+  e.target.value = "";
+};
+$$("#grupo-vista button").forEach(b => b.onclick = () => {
+  vista = b.dataset.vista;
+  $$("#grupo-vista button").forEach(x => x.classList.toggle("activo", x === b));
+  renderVista();
+  if (vista === "arbol") centrar();
+});
+$$("#grupo-idioma button").forEach(b => b.onclick = () => {
+  idioma = b.dataset.idioma;
+  $$("#grupo-idioma button").forEach(x => x.classList.toggle("activo", x === b));
+  renderVista();
+});
+window.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); guardar(); return; }
+  const escribiendo = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName);
+  if (escribiendo) return;
+  if ((e.key === "Delete" || e.key === "Supr") && sel && vista === "arbol") borrarNodo(sel);
+  if (e.key === "Escape") { sel = null; marcarSeleccion(); renderInspector(); }
+});
+window.addEventListener("beforeunload", e => { if (sucio) { e.preventDefault(); e.returnValue = ""; } });
+window.addEventListener("resize", () => dibujarCables());
+
+// Al abrir la página: ofrecer reabrir el último archivo o recuperar un borrador
+(async () => {
+  if (window.showOpenFilePicker) {
+    const h = await leerHandle();
+    if (h) {
+      const b = $("#btn-reabrir");
+      b.style.display = "";
+      b.textContent = `Reabrir ${h.name}`;
+      b.onclick = async () => {
+        try {
+          if ((await h.queryPermission({ mode: "readwrite" })) !== "granted" &&
+              (await h.requestPermission({ mode: "readwrite" })) !== "granted") return;
+          await cargarHandle(h);
+        } catch (err) { alert("No se pudo reabrir: " + err.message); }
+      };
+    }
+  }
+  try {
+    const b = JSON.parse(localStorage.getItem("rencor-borrador") || "null");
+    if (b?.datos) {
+      const btn = $("#btn-borrador");
+      btn.style.display = "";
+      btn.textContent = `Recuperar borrador sin guardar (${new Date(b.fecha).toLocaleString()})`;
+      btn.onclick = () => { nombreArchivo = b.archivo || "guion.json"; cargarDatos(JSON.parse(b.datos), true); };
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

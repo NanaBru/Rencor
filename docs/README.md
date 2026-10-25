@@ -6,6 +6,7 @@ Documentación viva del proyecto. Su objetivo es no perder contexto: qué es el 
 |---|---|
 | [arquitectura.md](arquitectura.md) | Cómo funciona el proyecto en Godot: escenas, flujo, scripts, sistemas, input. |
 | [narrativa.md](narrativa.md) | Resumen del guion por escena y estado de implementación de cada una. El guion completo sigue en [`../guion.md`](../guion.md). |
+| [dialogos.md](dialogos.md) | Sistema de diálogos: formato de `dialogos/guion.json`, editor visual, doblaje y decisiones de diseño. |
 | [estado-tecnico.md](estado-tecnico.md) | Migración a Godot 4.7, errores y warnings de consola, bugs conocidos y deuda técnica. |
 | [changelog.md](changelog.md) | Registro de cambios, con fecha. |
 

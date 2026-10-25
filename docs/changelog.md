@@ -2,6 +2,11 @@
 
 Formato: la fecha y, debajo, qué cambió y por qué. Lo más nuevo va arriba.
 
+## 2026-10-25
+
+- **Diálogos**: se creó `dialogos/guion.json` con todo el guion pasado a conversaciones con nodos (líneas, opciones y eventos), IDs fijos para el doblaje, ES y EN (EN vacío por ahora). También se creó el editor visual `tools/editor_dialogos/index.html`: árbol, edición, conexiones, vista de guion, revisión y estado del doblaje. Ver [dialogos.md](dialogos.md).
+- **Decisiones de diseño de diálogos**: no se pueden saltar, opciones sin tiempo límite salvo algunas puntuales, cámara "pesada" mientras hablan, animación por línea y por opción, doblaje ES + EN.
+
 ## 2026-10-24
 
 - **Lucas en la casa** ahora reproduce `Waiting_Idle` en loop. Lo hace `scripts/levels/casa.gd`, con `animar_lucas(nombre)`, que activa el loop por código porque el `.glb` trae las animaciones sin loop. Es provisorio, para ver cómo se mueve.
