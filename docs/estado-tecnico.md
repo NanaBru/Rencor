@@ -27,7 +27,12 @@ Las escenas se re-guardaron en el editor y la escena de prueba se corrigió con 
   - **Opción B**: un script que reemplace en cada `.tscn` el UID viejo por el del `.import` correspondiente.
 - Los "GDScript backtrace" que aparecen junto a estos warnings **no son errores aparte**: solo indican que la carga se disparó desde `Puerta Casa.gd` o `puerta del tren.gd` → `fade_out`, al cambiar de escena.
 
-### 2. `AnimationMixer (at: estacion_de_tren.tscn): 'Take 001', couldn't resolve track: …Skeleton3D:Female…/Male…`
+### 2. `AnimationMixer (at: estacion_de_tren.tscn): 'Take 001', couldn't resolve track: …Skeleton3D:Female…/Male…` — ✅ resuelto el 2026-10-24
+
+- **Causa real**: el modelo `people_at_restaurant_street.glb` está dos veces en la escena. En el tren (`Sketchfab_Scene2`) están los 10 NPCs. En el andén (`Sketchfab_Scene`) se borraron 4 (`Object_1217`, `1251`, `1183`, `1115`), pero la animación `Take 001` del andén (`Animation_3kknu`) seguía teniendo sus 102 pistas.
+- **Arreglo**: se eliminaron esas 102 pistas y se renumeraron las demás. Quedan 165. Los NPCs que quedan se siguen moviendo igual y ya no sale ningún warning.
+
+Diagnóstico original (era incorrecto):
 
 - **Causa**: las animaciones de los NPCs de Sketchfab en la estación apuntan a huesos con nombres que el esqueleto importado ya no tiene. Probablemente el importador de 4.7 los renombró o reimportó el modelo de otra manera.
 - **Efecto**: esos huesos no se animan, así que los NPCs pueden quedar rígidos o en T-pose parcial.
