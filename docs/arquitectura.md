@@ -42,6 +42,24 @@ Todos los cambios de escena pasan por la pantalla de carga (`Cargador`).
 | `textures/`, `materials/`, `audio/sfx/`, `videos/` | Assets. |
 | `juego html/` | Export web (no forma parte del proyecto Godot). |
 
+## Personajes (modelos)
+
+`models/characters/protas/amigo con animaciones y textura/amigo.glb` (Lucas) es el único modelo con animaciones. Está en `casa.tscn` como nodo `amigo`, pero su AnimationPlayer no tiene autoplay, así que hoy queda quieto. Animaciones que trae:
+
+| Animación | Duración | Uso posible |
+|---|---|---|
+| `CharacterArmature\|Idle_Pose` | 0.03 s (pose fija) | Parado |
+| `CharacterArmature\|Waiting_Idle` | 14.35 s | Esperando |
+| `CharacterArmature\|Walking` | 1.03 s | Caminar / acompañar |
+| `CharacterArmature\|Thoughtful_Head_Nod` | 2.93 s | Asentir mientras habla |
+| `CharacterArmature\|Pointing_Forward` | 4.7 s | Señalar (por ejemplo, la escuela) |
+| `CharacterArmature\|Dismissing_Gesture` | 2.23 s | Gesto de "dejalo" |
+| `CharacterArmature\|Angry_Gesture` | 3.27 s | Enojo (confesión) |
+| `CharacterArmature\|Closing` | 6.18 s | ¿Cierre o despedida? |
+
+- Ninguna tiene loop activado. `Walking` y `Waiting_Idle` necesitan loop: se activa en el import (Advanced Import → Animation → Loop Mode) o por código.
+- `amigo/amigo.glb`, `amigo/amigaso.glb` y `admigo con animaciones prueba mixamo/Untitled.fbx` **no tienen animaciones**.
+
 ## Autoload
 
 `GameManager` (`scripts/ui/GameManager.gd`) guarda el estado global:
