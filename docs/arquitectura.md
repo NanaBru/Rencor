@@ -17,16 +17,14 @@
 menu_principal.tscn
    │  Jugar / Continuar  (ESCENA_INICIO en menu_principal.gd)
    ▼
-estacion_de_tren.tscn ──(puerta del tren)──▶ patio_escuela.tscn ──(Puerta Casa.gd)──▶ escuela_por_dentro.tscn
-
-casa.tscn ──(Puerta Casa.gd)──▶ estacion_de_tren.tscn
-
-oficina.tscn   (escena 0, todavía sin conexiones)
+oficina.tscn ──(PuertaSalida)──▶ casa.tscn ──(Puerta Casa.gd)──▶ estacion_de_tren.tscn
+   ──(puerta del tren)──▶ patio_escuela.tscn ──(Puerta Casa.gd)──▶ escuela_por_dentro.tscn  (ahí ocurre el final)
 ```
 
 Todos los cambios de escena pasan por la pantalla de carga (`Cargador`).
 
-- Hoy el menú arranca directamente en la **estación**, así que `casa.tscn` no se ve desde el menú. Según el guion, el orden es oficina → casa → ciudad → estación → tren → escuela.
+- Orden confirmado con el equipo (2026-10-24): **oficina → casa → estación → escuela por fuera → escuela por dentro**. El final pasa en la escuela por dentro.
+- En `oficina.tscn`, `PuertaSalida` es un StaticBody3D (capa 4, grupo `door`, script `Puerta Casa.gd`) con solo una caja de colisión. Hay que moverlo encima de la puerta real de la oficina.
 - `scenes/ui/preuva del jugador.tscn` es una escena de pruebas.
 
 ## Carpetas

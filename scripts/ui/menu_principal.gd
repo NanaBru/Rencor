@@ -18,7 +18,7 @@ extends Control
 @onready var btn_cerrar_op  : Button  = $PanelOpciones/VBox/BtnCerrar
 
 # Escena inicial (primera vez) o de continuación
-const ESCENA_INICIO    := "res://scenes/levels/estacion_de_tren.tscn"
+const ESCENA_INICIO    := "res://scenes/levels/oficina.tscn"
 
 var parpadeo_visible := true
 

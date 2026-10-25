@@ -52,7 +52,7 @@ Diagnóstico original:
 
 ## Bugs y detalles encontrados al leer el código
 
-1. **El menú arranca en la estación** (`ESCENA_INICIO` en `menu_principal.gd`), salteándose `casa.tscn`. ¿Es a propósito para testear?
+1. ~~El menú arrancaba en la estación.~~ ✅ Desde el 2026-10-24 arranca en `oficina.tscn`.
 2. **ESC no cierra la pausa**: con el árbol pausado, `_unhandled_input` del jugador no corre, así que solo se puede salir con el botón Reanudar.
 3. **"Continuar" hace lo mismo que "Jugar"**: no hay sistema de guardado.
 4. `menu_principal.gd` → `_fade_out()` devuelve `tw.finished` después de haberlo esperado. Funciona, pero no tiene sentido; puede devolver `void`.

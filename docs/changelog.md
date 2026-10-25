@@ -4,6 +4,9 @@ Formato: la fecha y, debajo, qué cambió y por qué. Lo más nuevo va arriba.
 
 ## 2026-10-24
 
+- **Flujo completo**: el menú (Jugar) arranca en la oficina, y la `PuertaSalida` de la oficina lleva a la casa. Orden: oficina → casa → estación → escuela por fuera → escuela por dentro (final). El equipo ya colocó la oficina (`Sala del del director`) en `oficina.tscn`.
+- **Personaje en `casa.tscn`**: es el nodo `amigo`, una instancia de `models/characters/protas/amigo con animaciones y textura/amigo.glb`.
+
 - **Escena nueva `scenes/levels/oficina.tscn`** (escena 0 del guion). Tiene al jugador, una luz de luna, un ambiente oscuro con niebla normal y un `PisoTemporal` para que el jugador no se caiga. Falta copiar la oficina desde `escuela_por_dentro` y borrar el piso temporal.
 - **Pantalla de carga** (`scripts/ui/cargador_escenas.gd`, autoload `Cargador`): fondo negro, "Cargando..." y una barra roja fina. La escena se carga en segundo plano. Todos los cambios de escena (puertas, menús, menú debug) pasan ahora por `Cargador.cambiar_escena(ruta)`.
 
