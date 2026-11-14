@@ -47,6 +47,12 @@ func _ready() -> void:
 	_techo()
 	_luz()
 	_cuerpo = CuerpoTendido.crear(self, lugar_cuerpo, giro_cuerpo, alto_cuerpo)
+	# la oficina del principio es la de la escuela: el mismo ambiente (sin pasos lejanos)
+	var ambiente := AmbienteEscuela.new()
+	ambiente.name = "Ambiente"
+	ambiente.jugador = jugador
+	ambiente.pasos_lejanos = false
+	add_child(ambiente)
 	_respiracion = Respiracion.new()
 	_respiracion.name = "Respiracion"
 	add_child(_respiracion)

@@ -63,6 +63,7 @@ var _inspeccion: Inspeccion
 var _foto_heladera: StaticBody3D
 var _foto_material: StandardMaterial3D
 var _foto: Texture2D
+var _ambiente: AmbienteEscuela
 
 
 func _ready() -> void:
@@ -176,6 +177,17 @@ func _al_evento(nombre: String, parametros: Dictionary) -> void:
 			_inspeccionar(str(parametros.get("objeto", "")))
 		"silencio":
 			_silencio(float(parametros.get("segundos", 1.0)))
+		"ambiente":
+			match str(parametros.get("nombre", "")):
+				"cuarto_noche":
+					_ambiente = AmbienteEscuela.new()
+					_ambiente.jugador = jugador
+					_ambiente.volumen_viento = -24.0
+					_ambiente.pasos_lejanos = false
+					add_child(_ambiente)
+				"calle_noche":
+					if _ambiente:
+						_ambiente.callar(1.5)
 		# llamada_celular / cortar_llamada: por ahora no se ven (no hay animación de manos)
 
 

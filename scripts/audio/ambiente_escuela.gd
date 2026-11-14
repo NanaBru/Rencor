@@ -2,7 +2,8 @@ class_name AmbienteEscuela
 extends Node3D
 
 # ============================================================
-#  AMBIENTE DE LA ESCUELA POR DENTRO (escena 6) — generado.
+#  AMBIENTE DE INTERIOR — generado. Lo usan la escuela por dentro
+#  (escena 6), la oficina del principio (escena 0) y la casa (escena 1).
 #  "El viento entra por ventanas rotas. Maderas que crujen bajo los
 #  pies. El eco amplifica cada paso. A veces, muy lejos, algo que
 #  suena como pasos pero puede ser el edificio. Nunca se confirma."
@@ -21,6 +22,10 @@ const MUESTRAS := 22050
 const VIENTO := preload("res://scripts/audio/viento.gd")
 
 var jugador: Node3D
+## dB del viento de afuera (en la casa se oye menos que en la escuela)
+var volumen_viento := -17.0
+## pasos lejanos de vez en cuando (en la casa no: ahí el que llega es Lucas)
+var pasos_lejanos := true
 
 var _crujidos: Array[AudioStreamWAV] = []
 var _paso: AudioStreamWAV
@@ -40,10 +45,12 @@ var _golpe_fuerte: AudioStreamWAV
 func _ready() -> void:
 	_azar.randomize()
 	_preparar_bus()
+	# el bus es global: si otra escena lo dejó callado, arranca de nuevo con volumen
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Ambiente"), 0.0)
 	_viento = AudioStreamPlayer.new()
 	_viento.set_script(VIENTO)
 	_viento.set("intensidad", 0.7)
-	_viento.volume_db = -17.0
+	_viento.volume_db = volumen_viento
 	_viento.bus = "Ambiente"
 	add_child(_viento)
 	_viento.call("arrancar")
@@ -113,7 +120,7 @@ func _process(delta: float) -> void:
 		_sonar(_crujidos[_azar.randi() % _crujidos.size()], lugar, _azar.randf_range(-12.0, -4.0), _azar.randf_range(0.85, 1.15))
 	# pasos lejanos: casi nunca, y nunca se confirman
 	_proximos_pasos -= delta
-	if _proximos_pasos <= 0.0 and _pasos_que_faltan == 0:
+	if pasos_lejanos and _proximos_pasos <= 0.0 and _pasos_que_faltan == 0:
 		_proximos_pasos = _azar.randf_range(70.0, 140.0)
 		_pasos_que_faltan = _azar.randi_range(3, 4)
 		var a := _azar.randf() * TAU
