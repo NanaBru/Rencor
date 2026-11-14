@@ -1,0 +1,63 @@
+RENCOR — CRÉDITOS Y LICENCIAS
+==============================
+
+Este archivo va junto al ejecutable. La misma lista se ve en el juego,
+después del título (pantalla de créditos).
+
+
+MÚSICA Y SONIDO
+---------------
+Piano de la carta: hecho para el juego (sintetizado por el propio juego).
+Viento, respiración, tren, pasos, madera, reja y ambientes: generados
+por el juego en tiempo real.
+
+
+CAPTURA DE MOVIMIENTO
+---------------------
+The 100STYLE Dataset — Ian Mason (ianxmason.com/100style)
+Licencia: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+Modificado: recortado, en el lugar y adaptado a los esqueletos del juego.
+
+
+PERSONAJES
+----------
+Mateo, Valeria y Lucas: hechos con MakeHuman (makehumancommunity.org) y
+MPFB para Blender. Cuerpos, pieles, ojos, pelo y ropa: recursos CC0.
+
+
+MODELOS 3D (sketchfab.com) — CC BY 4.0
+--------------------------------------
+Licencia: https://creativecommons.org/licenses/by/4.0/
+Todos fueron modificados para el juego (recortados, re-iluminados,
+con colisiones o materiales nuevos).
+
+"[Horror game] Flashlight" — Oskar "K1TT3N" Adamczyk
+"Japanese Shop 3" — Christian Camelo
+"Japanese Shop 2" — Christian Camelo
+"Low Poly Shop" — Samad.Ahmed
+"Chicago buildings" — 99.Miles
+"Old soviet police fence" — Mikhail Maksimov
+"Containment Fence" — mateusaraujoon
+"Street Lamp" — Krayton Gaming
+"High School" — SINNIK
+"Toilet 2" — Pasha
+"Locker room" — Pasha
+"Room 2" — Pasha
+"Subway station" — Pasha
+"Building Lobby after hours" — jimbogies
+"Worn Steel Door" — Maycho
+"Old abandoned classroom" — Rixael
+"abandoned school" — JxTan
+"Metro" — Elbolillo
+
+
+TIPOGRAFÍAS
+-----------
+Cormorant Garamond — SIL Open Font License 1.1 (ui/fuentes/OFL-CormorantGaramond.txt)
+Source Sans 3 — SIL Open Font License 1.1 (ui/fuentes/OFL-SourceSans3.txt)
+Permanent Marker — Apache License 2.0 (ui/fuentes/LICENSE-PermanentMarker.txt)
+
+
+MOTOR
+-----
+Hecho con Godot Engine (godotengine.org) — licencia MIT.
