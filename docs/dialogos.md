@@ -25,7 +25,7 @@
   - `libre`: movimiento normal.
   - `pesada`: el jugador puede mirar, pero con un movimiento de cabeza muy duro o lento. Es la que se usa por defecto mientras hablan.
   - `fija`: momentos clave (Valeria se da vuelta, la carta).
-- **Animaciones**: cada línea y cada opción puede indicar qué animación hace el personaje (`animacion`). Así, según lo que elija el jugador, el personaje reacciona con una acción distinta.
+- **Animaciones**: cada línea y cada opción puede indicar qué animación hace el personaje (`animacion`). Así, según lo que elija el jugador, el personaje reacciona con una acción distinta. Desde el 2026-11-14 son los gestos por código de `scripts/characters/gestos.gd` (`gestos/asentir`, `gestos/desestimar`, `gestos/senalar`, `gestos/enojo`, `gestos/mirar_suelo`, `gestos/mirar_costado`, `gestos/hombros`, `gestos/suspiro`, `gestos/mano_cara`) y sirven para cualquier personaje que tenga `Gestos.preparar` (Lucas en todas las escenas, Valeria). El reposo es `Gestos.REPOSO` (`loco/reposo`).
 - **Idiomas**: español e inglés. El texto en inglés todavía está vacío; el editor muestra cuántos faltan.
 - **Doblaje** (es el corazón del juego): ver abajo.
 
@@ -47,7 +47,7 @@
 {
   "idiomas": ["es", "en"],
   "ruta_audio": "res://audio/voces/{idioma}/{id}.ogg",
-  "personajes": { "lucas": { "nombre": "Lucas", "color": "#ff8a65", "con_voz": true, "animaciones": ["CharacterArmature|Walking", ...] } },
+  "personajes": { "lucas": { "nombre": "Lucas", "color": "#ff8a65", "con_voz": true, "animaciones": ["gestos/asentir", "gestos/hombros", ...] } },
   "eventos": [ { "nombre": "vista_nublada", "descripcion": "...", "parametros": ["segundos"] } ],
   "conversaciones": [
     {
@@ -57,7 +57,7 @@
       "nodos": [
         { "id": "ca_230", "tipo": "linea", "personaje": "lucas",
           "texto": { "es": "...", "en": "..." }, "acotacion": "cómo se dice",
-          "animacion": "CharacterArmature|Thoughtful_Head_Nod",
+          "animacion": "gestos/asentir",
           "eventos": [ { "nombre": "vista_nublada", "parametros": { "segundos": 1 } } ],
           "nota": "qué pasa en escena", "pista": "lectura del final",
           "grabado": { "es": "texto exacto que se grabó" },
@@ -138,7 +138,8 @@ Lee `dialogos/guion.json` al arrancar el juego.
 
 ```gdscript
 func _ready():
-	Dialogos.registrar_personaje("lucas", $amigo, "CharacterArmature|Waiting_Idle")
+	Gestos.preparar($Lucas, preload("res://models/animaciones/locomocion_lucas.res"))
+	Dialogos.registrar_personaje("lucas", $Lucas, Gestos.REPOSO)
 	Dialogos.evento.connect(_al_evento)
 
 func _al_evento(nombre: String, parametros: Dictionary):
@@ -200,13 +201,17 @@ El evento `lucas_accion` hace caminar a Lucas 1,5 s con `retener()`/`soltar()`, 
 ### Dónde se usa
 
 - **Oficina (escena 0)**: nodo `DialogoMonologo` (`oficina_monologo`, `al_entrar`). La `PuertaSalida` arranca con `bloqueada = true`: al apretar E muestra "No abre". El último nodo del monólogo la desbloquea.
-- **Casa (escena 1)**: `casa.gd` registra a Lucas (con `Waiting_Idle` de reposo) y lo oculta hasta que entra. Después del despertar vibra el celular en la mesa de noche; al atenderlo, `casa.gd` llama a `Dialogos.avisar("lucas_llega")` y arranca `casa_llega_lucas`. La llamada (`ca_201`, `ca_203`, `ca_204` y las opciones `ca_202`) va con `camara: libre`: se puede caminar mientras habla por teléfono. Como Lucas está oculto, sus líneas por teléfono no mueven la vista. En `lucas_accion: entrar_cuarto` (`ca_210` / `ca_220`), `casa.gd` retiene la charla, abre la puerta del cuarto, hace entrar a Lucas caminando, lo enfoca con `enfocar("lucas")` y la suelta. El 2026-11-03 se cambió, sin renumerar, la notificación "Ya estoy afuera" por la llamada: `ca_201` pasó a `llamada_celular` y se agregaron `ca_203` y `ca_204` (Lucas pregunta si puede pasar); `ca_210` y `ca_220` suman `cortar_llamada`. Todavía faltan `casa_despertar` (Valeria en la puerta), los objetos y `valeria_fuera_de_foco`. Ver [arquitectura.md](arquitectura.md#casa-casatscn).
+- **Casa (escena 1)**: `casa.gd` registra a Lucas (con `Gestos.REPOSO`) y lo oculta hasta que entra. Después del despertar vibra el celular en la mesa de noche; al atenderlo, `casa.gd` llama a `Dialogos.avisar("lucas_llega")` y arranca `casa_llega_lucas`. La llamada (`ca_201`, `ca_203`, `ca_204` y las opciones `ca_202`) va con `camara: libre`: se puede caminar mientras habla por teléfono. Como Lucas está oculto, sus líneas por teléfono no mueven la vista. En `lucas_accion: entrar_cuarto` (`ca_210` / `ca_220`), `casa.gd` retiene la charla, abre la puerta del cuarto, hace entrar a Lucas caminando, lo enfoca con `enfocar("lucas")` y la suelta. El 2026-11-03 se cambió, sin renumerar, la notificación "Ya estoy afuera" por la llamada: `ca_201` pasó a `llamada_celular` y se agregaron `ca_203` y `ca_204` (Lucas pregunta si puede pasar); `ca_210` y `ca_220` suman `cortar_llamada`. Todavía faltan `casa_despertar` (Valeria en la puerta), los objetos y `valeria_fuera_de_foco`. Ver [arquitectura.md](arquitectura.md#casa-casatscn).
 - **Calle (escena 2)**: `DialogoInterseccion` (`ciudad_camino`, zona en la esquina de la T). Lucas se queda parado en la esquina mirando la escuela mientras dura la charla y después sigue hacia el subte (`calle.gd`). `ciudad_pared` no está enchufada a propósito: la pared con los nombres se ve en el mundo, sin ninguna interacción ni cartel (las pistas nunca se señalan). Ver [arquitectura.md](arquitectura.md#calle-calletscn).
-- **Tren (escena 4)**: `DialogoTren` (`tren_charla`, `al_entrar`). `tren.gd` maneja `valeria_aparece`, `valeria_desaparece`, `sonido: tren_frena` (con `retener()` hasta que el tren para) y `silencio`. El 2026-11-03 se agregaron a la charla, sin cambiar IDs, los eventos de Valeria: `tr_202` (aparece en `ventana_tren`), `tr_204` (pasa a `fondo_vagon`) y `tr_208` (desaparece al frenar). Ver [arquitectura.md](arquitectura.md#escena-del-tren-trentscn).
+- **Estación (escena 3)**: `estacion.gd` arranca `estacion_anden` y avisa `tren_rapido`, `esperando_tren` y `tren_llega` en orden (ver arquitectura.md). Maneja `valeria_aparece: final_anden`, `valeria_desaparece`, `inspeccionar: celular_lucas_foto`, `lucas_accion: subir_tren` y `silencio`.
+- **Tren (escena 4)**: `DialogoTren` (`tren_charla`, `al_entrar`). `tren.gd` maneja `valeria_aparece`, `valeria_desaparece`, `sonido: tren_frena` (con `retener()` hasta que el tren para) y `silencio`. El 2026-11-03 se agregaron a la charla, sin cambiar IDs, los eventos de Valeria: `tr_202` (aparece en `ventana_tren`), `tr_204` (pasa a `fondo_vagon`) y `tr_208` (desaparece al frenar). Ver [arquitectura.md](arquitectura.md#escena-del-tren-trentscn). También `tren_campera` (con E en la campera) y `tren_figura` (al acercarse al fondo).
+- **Patio (escena 5)**: `escuela_entrada` y `escuela_patio`, más `lucas_accion: irse_por_el_patio`.
+- **Escuela por dentro (escenas 6 y 7)**: `escuela_banco`, `escuela_banos` (al mirar el espejo), `escuela_conserje`, `escuela_pasillo` (al tocar la manija), `oficina_carta`, `oficina_confesion`. Maneja `musica`, `silencio`, `ambiente`, `inspeccionar`, `valeria_aparece` (`reflejo_espejo`, `marco_puerta_oficina`), `valeria_desaparece`, `lucas_accion: ir_a_ventana` y `camara: caer_al_suelo`. Al terminar la confesión, créditos.
+- **Casa, objetos y Valeria (2026-11-14)**: `casa_despertar` (al terminar el despertar), `casa_telefono`, `casa_foto`, `casa_cuchillo` (con E) y `casa_cocina_valeria` (`evento:linterna_recogida`). `valeria_fuera_de_foco` hace la regla de la mirada.
 
 ## Pendiente
 
-- Enchufar las conversaciones del resto de las escenas, con sus disparadores y los eventos de cada escena (Valeria, Lucas, objetos, sonidos).
+- `ciudad_pared` sigue sin enchufar a propósito (la pared se ve sin que el juego la señale). `postcreditos` no usa la charla: lo arma `tren.gd`.
 - **Voces**: todavía no hay ningún `.ogg` en `audio/voces/`; todo usa el tiempo calculado.
 - **Menú de opciones**: elegir idioma y activar o desactivar subtítulos.
 - **Carta de Valeria**: hoy se muestra como subtítulo. El guion pide letra manuscrita en pantalla.

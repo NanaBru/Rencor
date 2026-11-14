@@ -34,9 +34,9 @@ Todos los cambios de escena pasan por la pantalla de carga (`Cargador`).
 |---|---|
 | `scenes/levels/` | Niveles: `oficina`, `casa`, `estacion_de_tren`, `tren`, `patio_escuela`, `escuela_por_dentro`. Casi todos son muy pesados (4–29 MB) porque tienen los modelos importados embebidos. `tren.tscn` no: instancia `metro.glb`. |
 | `scenes/characters/` | `jugador.tscn` (con el cuerpo de Mateo) y `valeria.tscn`. |
-| `scripts/characters/` | `valeria.gd` y `npc_caminante.gd` (la raíz de un personaje que camina con el mismo cuerpo que el jugador: Lucas en la calle). |
-| `models/characters/protas/mateo/`, `.../valeria/` | `mateo.glb` (el jugador) y `valeria.glb`. Los genera `tools/personajes/crear_personaje.py` en Blender (ver [Personajes](#personajes-modelos)). |
-| `models/animaciones/` | Animaciones de caminar, trotar, agacharse y estar parado, sacadas de captura de movimiento real: `locomocion_mateo.res` y `locomocion_amigo.res` (una `AnimationLibrary` por esqueleto). Las genera `tools/mocap/importar_mocap.gd`. |
+| `scripts/characters/` | `valeria.gd`, `npc_caminante.gd` (la raíz de un personaje que camina con el mismo cuerpo que el jugador), `acompanante.gd` (Lucas o Valeria caminando por un recorrido), `gestos.gd` (los gestos de los diálogos) y `cuerpo_tendido.gd` (Mateo muerto). |
+| `models/characters/protas/mateo/`, `.../valeria/`, `.../lucas/` | `mateo.glb` (el jugador), `valeria.glb` y `lucas.glb`. Los genera `tools/personajes/crear_personaje.py` en Blender (ver [Personajes](#personajes-modelos)). |
+| `models/animaciones/` | Animaciones de caminar, trotar, agacharse y estar parado, sacadas de captura de movimiento real: `locomocion_mateo.res`, `locomocion_valeria.res` y `locomocion_lucas.res` (una `AnimationLibrary` por esqueleto). Las genera `tools/mocap/importar_mocap.gd`. |
 | `tools/mocap/` | El importador de captura de movimiento y los BVH del dataset 100STYLE (`bvh/`, con `.gdignore` y su licencia). No es parte del juego. |
 | `tools/personajes/` | `crear_personaje.py`: arma a Mateo y a Valeria con MPFB (MakeHuman para Blender) y los exporta. No es parte del juego. |
 | `tools/props/` | `crear_llave.py`: la llave del depósito (Blender), en `models/props/llave_deposito.glb`. No es parte del juego. |
@@ -60,35 +60,41 @@ Todos los cambios de escena pasan por la pantalla de carga (`Cargador`).
 
 ## Personajes (modelos)
 
-`models/characters/protas/amigo con animaciones y textura/amigo.glb` (Lucas) es el único modelo con animaciones. Está en `casa.tscn` como nodo `amigo`. Al arrancar la escena, `casa.gd` lo registra en el sistema de diálogos con `Dialogos.registrar_personaje("lucas", lucas, "CharacterArmature|Waiting_Idle")`: queda en `Waiting_Idle` en loop y vuelve a esa animación después de cada gesto que pida un diálogo. Arranca oculto y entra al cuarto después de la llamada (ver [Casa](#casa-casatscn)). Animaciones que trae:
+Los tres (Mateo, Valeria y Lucas) se generan con **MPFB** (MakeHuman para Blender) desde `tools/personajes/crear_personaje.py`, con recursos CC0. Desde el 2026-11-14 ya no se usa `amigo.glb` (el Lucas viejo, de origen desconocido, con animaciones propias): se borró.
 
-| Animación | Duración | Uso posible |
-|---|---|---|
-| `CharacterArmature\|Idle_Pose` | 0.03 s (pose fija) | Parado |
-| `CharacterArmature\|Waiting_Idle` | 14.35 s | Esperando |
-| `CharacterArmature\|Walking` | 1.03 s | Caminar / acompañar |
-| `CharacterArmature\|Thoughtful_Head_Nod` | 2.93 s | Asentir mientras habla |
-| `CharacterArmature\|Pointing_Forward` | 4.7 s | Señalar (por ejemplo, la escuela) |
-| `CharacterArmature\|Dismissing_Gesture` | 2.23 s | Gesto de "dejalo" |
-| `CharacterArmature\|Angry_Gesture` | 3.27 s | Enojo (confesión) |
-| `CharacterArmature\|Closing` | 6.18 s | ¿Cierre o despedida? |
+- **Esqueleto**: el rig `mixamo` de MPFB (52 huesos `mixamorig_*`, con los cinco dedos). En reposo, pose A y mirando a +Z. Para que un modelo mire hacia una dirección `d`: `rotation.y = atan2(d.x, d.z)`.
+- **Animaciones**: no traen. Caminan y están parados con la captura de movimiento (`models/animaciones/locomocion_<personaje>.res`, ver [Cuerpo](#cuerpo-procedural)), y los gestos de los diálogos se arman por código encima del reposo ([Gestos](#gestos)).
+- **Fotos de control**: `godot --path . -s res://tools/personajes/foto_personajes.gd -- <carpeta> [gesto] [segundo]` saca a los tres de frente, de espaldas, de costado y de tres cuartos, en el motor, con el reposo (o un gesto) puesto. Necesita ventana (no `--headless`).
 
-- Ninguna tiene loop activado. `Walking` y `Waiting_Idle` necesitan loop: se activa en el import (Advanced Import → Animation → Loop Mode) o por código (`registrar_personaje` se lo pone a la animación de reposo).
-- **Como NPC, el modelo mira hacia +Z** (el frente estándar de glTF). Se comprobó el 2026-11-03 en la escena de prueba de diálogos: con la rotación pensada para +X, Lucas quedaba de perfil. Para que mire hacia una dirección `d`: `rotation.y = atan2(d.x, d.z)`.
-- `amigo/amigo.glb`, `amigo/amigaso.glb` y `admigo con animaciones prueba mixamo/Untitled.fbx` **no tienen animaciones**.
-- Datos del modelo (medidos en Godot): rig de Mixamo de 38 huesos (`mixamorig_*`, manos con un solo dedo), hecho con un rig automático (Tripo): **tiene errores**, como la articulación de la cadera derecha unos 4 cm más atrás que la izquierda. En reposo mira hacia +X (sus animaciones lo giran a +Z) y mide unas 19.4 unidades. `CharacterMesh` es la placa de la cara (la que en la casa lleva el shader de cara censurada) y `tripo_node_*` es el cuerpo (61.000 vértices, una sola textura).
-- Hasta el 2026-11-04 el jugador usaba este mismo modelo. Desde entonces usa a Mateo (abajo).
+| Personaje | Alto | Cuerpo | Ropa (MakeHuman) |
+|---|---|---|---|
+| Mateo (`mateo/mateo.glb`) | 1,84 m | flaco y cansado: menos hombro y menos espalda | camisa de jean oscura y jean (`male_casualsuit01`, apagado), zapatillas `shoes02`, pelo `short02` |
+| Valeria (`valeria/valeria.glb`) | 1,62 m | silueta femenina: hombros angostos y caídos, cintura, cadera, cuello y manos finas, poco músculo | pulóver rojo apagado (`toigo_fisherman_sweater`), jean ajustado de `female_casualsuit01` (se recorta la remera de arriba) teñido de gris oscuro, botinetas teñidas de marrón, pelo `long01` |
+| Lucas (`lucas/lucas.glb`) | 1,76 m | más ancho y pesado que Mateo, piel más morena | camisa rayada bordó (`male_casualsuit03`), jean, zapatillas `shoes06` grises, pelo `short04` oscurecido |
 
-### Mateo (`models/characters/protas/mateo/mateo.glb`)
+**El script** (`crear_personaje.py`), por personaje: `phenotype` (sexo, edad, músculo, peso, proporciones, altura), `targets` (modificadores de MPFB por nombre: `measure-shoulder-dist-decr`, `measure-waist-circ-decr`, `hip-scale-horiz-incr`, etc.), `clothes`, `inflar` (una prenda unos milímetros, para que tape a la de abajo), `recortar_arriba` (borra la parte de una prenda por encima de una altura) y `tenir` (multiplica y desatura las texturas de color de una prenda o del cuerpo).
 
-El modelo del jugador. Hecho el 2026-11-04 con **MPFB** (MakeHuman para Blender): un hombre de unos 21 años, delgado, de 1,84 m, con campera oscura sobre camisa a cuadros, jean y zapatillas gastadas (`male_casualsuit05`, `shoes02`), pelo corto (`short02`), ojos marrones, cejas y pestañas. Todos los recursos de MakeHuman usados son **CC0**.
+**Cómo regenerarlos**: hace falta Blender 5.2 con la extensión MPFB (desde el sitio de extensiones de Blender) y el paquete `makehuman_system_assets` (CC0, de makehumancommunity.org; el espejo `files.makehumancommunity.org` es el rápido) descomprimido en `%APPDATA%\Blender Foundation\Blender\5.2\extensions\.user\blender_org\mpfb\data`. Después:
 
-- **Esqueleto**: el rig `mixamo` de MPFB, con pesos hechos por MakeHuman: 52 huesos `mixamorig_*`, con los cinco dedos de cada mano. Es el mismo formato que esperan el cuerpo y los diálogos. En reposo está en pose A y mira hacia +Z.
-- **Mallas**: cuerpo (8.000 vértices; lo que tapa la ropa se borró al exportar), ojos, cejas, pestañas, pelo, ropa y zapatillas. Unos 16.000 vértices en total. Pesa 23 MB con las texturas.
-- **En el jugador** (`jugador.tscn` → `Cuerpo/Modelo`): girado 180° (para que mire a -Z) y escalado a 1,016, así los ojos (a 1,73 m) quedan a la altura de la cámara. Está 10 cm detrás del centro del jugador, para que los ojos queden apenas delante de la cámara.
-- **Cómo regenerarlo**: hace falta Blender 5.2 con la extensión MPFB (se instala desde el sitio de extensiones de Blender) y el paquete `makehuman_system_assets` (CC0, de makehumancommunity.org; el espejo `files.makehumancommunity.org` es el rápido) descomprimido en la carpeta de datos de MPFB (`%APPDATA%\Blender Foundation\Blender\5.2\extensions\.user\blender_org\mpfb\data`). Después:
-  `blender --background --python tools/personajes/crear_personaje.py -- mateo models/characters/protas/mateo/mateo.glb`
-  Para cambiarle la cara, el cuerpo o la ropa, se edita el diccionario `MATEO` del script (edad, peso, altura, mezcla de rasgos, ropa, pelo). Después hay que volver a correr el importador de animaciones (`tools/mocap/importar_mocap.gd`), porque las animaciones se hacen para cada esqueleto.
+```
+blender --background --python tools/personajes/crear_personaje.py -- mateo models/characters/protas/mateo/mateo.glb
+blender --background --python tools/personajes/crear_personaje.py -- valeria models/characters/protas/valeria/valeria.glb
+blender --background --python tools/personajes/crear_personaje.py -- lucas models/characters/protas/lucas/lucas.glb
+```
+
+y volver a correr el importador de animaciones (`tools/mocap/importar_mocap.gd`), porque las animaciones se hacen para cada esqueleto. Con `SIN_ROPA=1` en el entorno se exporta sin ropa (para revisar el cuerpo).
+
+**En el jugador** (`jugador.tscn` → `Cuerpo/Modelo`): Mateo, girado 180° (mira a -Z) y escalado a 1,016, así los ojos (a 1,73 m) quedan a la altura de la cámara. En la oficina del principio el jugador es Lucas (`otro_modelo`, escala 1,04 por la misma razón).
+
+### Gestos
+
+`scripts/characters/gestos.gd` (clase `Gestos`). `Gestos.preparar(modelo, locomocion)` crea el `AnimationPlayer` del modelo con dos bibliotecas, `loco/...` (la captura) y `gestos/...`, y deja el reposo (`Gestos.REPOSO` = `loco/reposo`) en loop. Cada gesto toma el clip de reposo (o el de su `base`) cuadro a cuadro y le suma giros a algunos huesos, escritos en grados y en los ejes del personaje (X = su izquierda, Y = arriba, Z = adelante); así sirve igual para los tres esqueletos. `_cadera` corre la cadera (para sentarse o arrodillarse) y `loop` lo repite.
+
+Gestos: `asentir`, `desestimar`, `senalar`, `enojo`, `mirar_suelo`, `mirar_costado`, `hombros`, `suspiro`, `mano_cara`, `tomar_mano` (arrodillada, se queda así) y `sentado` (manos sobre las rodillas, temblando; loop). Los pide una línea de `dialogos/guion.json` con `"animacion": "gestos/..."`, o la escena con `ap.play("gestos/...")`.
+
+### Cuerpo tendido
+
+`scripts/characters/cuerpo_tendido.gd` (clase `CuerpoTendido`): `CuerpoTendido.crear(padre, lugar, giro_grados)` pone a Mateo muerto, boca abajo, con la llave del depósito cayéndosele de la mano derecha y un charco de sangre. Lo usan la oficina del principio y el final en la escuela: es el mismo cuerpo, porque la escena 0 es el final.
 
 ## Autoload
 
@@ -169,6 +175,8 @@ Para el reposo busca un tramo quieto de 3 a 5 s. Después:
 
 **El paso de esqueleto** copia en cada hueso el giro "en el mundo" del hueso equivalente de la captura, medido desde la pose de reposo. Antes, alinea brazos, manos y piernas con su dirección en la captura, así sirve tanto para modelos en pose A (Mateo) como en pose T (Lucas). La columna, la cabeza y los pies conservan la postura del modelo.
 
+**Las clavículas no se alinean** (2026-11-14). En la captura (XSens) la clavícula arranca en el medio del pecho y sube hasta el hombro; en MakeHuman arranca en la base del cuello y va casi horizontal. Alinearlas subía los hombros hasta las orejas: era lo que hacía ver "espaldudos" a Mateo y Valeria. Además, cada objetivo puede llevar `abrir_brazos` y `adelantar_brazos` (grados): a Valeria (hombros angostos, más cadera) los brazos de la captura le quedaban metidos en la cadera.
+
 Cada clip guarda metadatos:
 - `velocidad`: en m/s.
 - `direccion`: x a la derecha, y adelante.
@@ -177,9 +185,7 @@ Cada clip guarda metadatos:
 
 Todos arrancan con el pie izquierdo, así se pueden mezclar en fase.
 
-Salen dos bibliotecas, y las animaciones miran a +Z:
-- `models/animaciones/locomocion_mateo.res`, para el esqueleto de Mateo.
-- `models/animaciones/locomocion_amigo.res`, para el de Lucas, que es el que usan los NPC.
+Sale una biblioteca por personaje, y las animaciones miran a +Z: `locomocion_mateo.res`, `locomocion_valeria.res` y `locomocion_lucas.res`.
 
 ### Qué hace cada frame
 
@@ -265,13 +271,26 @@ Las tomas están en `_despertar()` con coordenadas del mundo: si se mueve la cam
 **Lucas entra** (evento `lucas_accion: entrar_cuarto`, conteste lo que conteste):
 
 1. Lucas arranca oculto (estaba afuera). Aparece detrás de la puerta del cuarto y la abre hacia adentro (82° en 1,4 s, con el sonido de puerta).
-2. Entra caminando con `Walking` a 1,3 m/s; la animación va a la misma velocidad, así los pies no patinan, y frena de a poco.
+2. Entra caminando con la captura de movimiento (`acompanante.gd`, sin esperar al jugador) por la puerta, hasta el lugar de la charla.
 3. Se para a 1,45 m de Mateo, del lado de la puerta, sin salir del cuarto ni meterse en la cama.
 4. Se da vuelta para mirarlo, y la charla sigue con la vista en él (`Dialogos.enfocar`).
 
 La charla espera con `retener()`/`soltar()`.
 
 **La puerta del cuarto**: la casa es un solo modelo, y las tres puertas de la malla `Puerta_Aula1/Material331` son una sola pieza. Al cargar, `_separar_hoja_puerta()` pasa los triángulos de la hoja del cuarto y sus picaportes (los que caen en `CAJA_HOJA`) a una malla aparte (`HojaPuertaCuarto`), que gira sobre la bisagra. Solo cambia esa instancia: la otra puerta que usa la misma malla queda igual. La puerta sigue siendo la de teletransporte de siempre (E para pasar).
+
+**Valeria en la casa** (2026-11-14):
+
+- **Al despertar** (`casa_despertar`, apenas termina la cinemática): de espaldas, junto a la puerta del cuarto (`VALERIA_PUERTA`). Se va cuando el jugador deja de mirarla.
+- **La regla de la mirada** (`valeria_fuera_de_foco`, durante `casa_llega_lucas`): si el jugador aparta la vista de Lucas (producto con la dirección a su cabeza < 0,5), Valeria aparece a 2,2 m en la dirección en que mira, adentro de `CUARTO`. Si ahí no entra, prueba ±20° y ±35°. Cuando vuelve a mirar a Lucas (> 0,85), desaparece.
+- **En la cocina** (`casa_cocina_valeria`, al agarrar la linterna): en el marco de la puerta de la cocina (`VALERIA_COCINA`). Desaparece cuando el jugador da un paso hacia ella.
+
+**Objetos** (`_preparar_objetos()`, con `Inspeccion`):
+
+- **El celular**: antes de que suene se puede mirar (`celular.gd` llama a `mirar_celular()` de la escena). Muestra cuatro llamadas perdidas de Val, del 20/9, hace tres años.
+- **La foto de la heladera** (`FOTO_HELADERA`, con un imán): la misma foto de la escuela, dada vuelta. Quedan Mateo a la izquierda, Valeria en el medio y Lucas a la derecha, un paso afuera.
+- **El cuchillo**, sobre la mesada (`CUCHILLO`): una pista falsa. Antes hay 3 s de silencio.
+- **Ambiente**: con `ambiente: cuarto_noche` arranca el ambiente de interior (viento bajo, madera, sin pasos lejanos); con `calle_noche` se calla.
 
 **Ojo: la casa no tiene colisión en paredes ni muebles**, solo el piso (y las cajas de las puertas). Se puede atravesar las paredes y la cama.
 
@@ -293,8 +312,7 @@ Escena 2 del guion: del pasillo del edificio de Mateo al subte. Script: `scripts
 
 **Lucas** (`calle.gd`) va un paso adelante por `RecorridoLucas`, una serie de `Marker3D` en orden.
 
-- **Cuerpo**: desde el 2026-11-04 camina con el mismo sistema que el jugador ([Cuerpo](#cuerpo-procedural)). Al arrancar la escena, `_preparar_cuerpo_lucas()` mete el modelo (`Lucas`, el `amigo.glb`) adentro de un `CuerpoProcedural`, y el cuerpo adentro de una raíz con `npc_caminante.gd` (`LucasCaminando`). La escena solo mueve la raíz con `mover(posicion, hacia, rapidez_giro, delta)`; el cuerpo saca de ahí la velocidad y hacia dónde mira. Así Lucas camina con la captura de movimiento a la velocidad real (sin el efecto "a x2" de antes), gira dando pasitos (antes rotaba sobre su eje) y apoya los pies en los escalones. Parado usa lo que reproduzca su `AnimationPlayer` (`Waiting_Idle` y los gestos de los diálogos), con `usar_animacion_externa`.
-- **Ritmo**: camina a su paso (`PASO_LUCAS`, 1,35 m/s), no al del jugador. Si el jugador lo alcanza (le saca menos de `ADELANTE`, 1,8 m), apura hasta 2,3 m/s; si se le va muy adelante, trota. Si el jugador se frena, Lucas no se clava en el lugar: sigue hasta sacarle `ESPERA_DESDE` (4,5 m), frena de a poco (`ACELERACION`, 1,6 m/s²) y, a los 0,6 s, se da vuelta a mirarlo. Vuelve a caminar cuando el jugador se acerca a menos de 2,8 m o arranca hacia él. En las paradas frena a tiempo para quedar justo en el marcador.
+- **Cuerpo y ritmo**: desde el 2026-11-14 lo lleva `acompanante.gd`, igual que en las otras escenas (ver [Acompañante](#acompañante-scriptscharactersacompanantegd)). `_preparar_lucas()` traduce los metadatos de los marcadores: `dialogo` pasa a `dialogo:ciudad_camino`, y una parada con `accion` lleva `aviso` y `pausa` 0,8 s (abre la puerta de la calle en `_lucas_llego()`).
 - **Metadatos de los marcadores**:
   - `espera = "jugador"`: no sigue hasta que el jugador esté cerca. Lo usan el arranque y la boca del subte.
   - `espera = "dialogo"`: no sigue hasta que termina la charla. Lo usa la esquina.
@@ -334,13 +352,16 @@ Escena 4 del guion. Script: `scripts/levels/tren.gd`.
   - `sonido: tren_frena`: frena en 6 s. La charla espera con `retener()` hasta que para, así "Ya llegamos" se dice con el tren quieto. El andén (piso, pared clara y dos luces) arranca 32 m adelante y llega con el tren hasta quedar frente a la puerta.
   - `silencio`: baja el traqueteo un momento.
 - **Bajar**: al terminar la charla se abre la puerta del medio (las mallas `Door_024*` y `Door_025*` se corren 0,66 m). Al acercarse a la puerta abierta, fundido y pasa a `patio_escuela.tscn`. Se baja al llegar al marco, sin cruzarlo, porque la colisión del jugador mide 2 m y la puerta 1,98 m.
-- **Lucas** acá está a escala 0,094 (1,82 m, parecido a Mateo). En la casa está a 0,115 (2,2 m).
+- **Lucas**: `lucas.glb` a escala 1, con `Gestos.preparar` (reposo y gestos).
+- **La campera de Valeria** (`_poner_campera()`): colgada en el respaldo del banco de la izquierda. Con E arranca `tren_campera` (silencio: baja el traqueteo).
+- **La figura del fondo** (`_poner_figura()`): un pasajero oscuro sentado en el último asiento del extremo +Z (el modelo de Lucas teñido de negro, con el gesto `sentado`). Al pasar z 4,4, Lucas pregunta "¿A dónde vas?" (`tren_figura`). Si el jugador se acerca a menos de 2 m, las luces fallan y ya no está.
+- **Post-créditos** (`_postcreditos()`, si `creditos.gd` dejó el meta `rencor_postcreditos`): sin jugador, con la cámara fija desde el pasillo. Lucas sentado solo en el banco de la izquierda, con las manos temblando (gesto `sentado`). A los 9 s el tren frena en una estación, abre, espera, cierra y sigue. Después, fundido y menú.
 
 ## Valeria (`valeria.tscn`)
 
-`scripts/characters/valeria.gd`. Arranca oculta. `aparecer(marker)` la pone en ese punto y `desaparecer()` la saca. Siempre está quieta (`Idle_Pose`) y gira muy despacio para mirar al jugador. Tiene una luz muy tenue en la cara (`LuzCara`), para que se distinga en la oscuridad.
+`scripts/characters/valeria.gd`. Arranca oculta. `aparecer(marker)` la pone en ese punto y `desaparecer()` la saca. Parada usa el reposo de su captura de movimiento y puede hacer gestos (`Gestos.preparar`). Con `mirar_al_jugador` gira muy despacio para mirarlo; si no, queda como la pusieron (de espaldas, en las apariciones que lo piden). Tiene una luz muy tenue en la cara (`LuzCara`), para que se distinga en la oscuridad.
 
-**Modelo** (2026-11-04): `models/characters/protas/valeria/valeria.glb`, hecho con MPFB como Mateo (`tools/personajes/crear_personaje.py -- valeria`). Mide 1,62 m (una cabeza menos que Mateo) y tiene unos 18 años. Lleva pulóver rojo apagado (se infla 7 mm al exportar para que tape la cintura del pantalón), pantalón gris oscuro, botinetas y pelo largo oscuro. Esqueleto Mixamo. Mira a +Z. Como no trae `AnimationPlayer`, `valeria.gd` crea uno con `animaciones` (`locomocion_valeria.res`) y reproduce `loco/reposo`. `silueta = true` la pinta toda de gris casi negro (era el provisorio; queda por si sirve).
+**Modelo**: `models/characters/protas/valeria/valeria.glb` (ver [Personajes](#personajes-modelos)). Rehecho el 2026-11-14 con cuerpo de mujer. Mira a +Z.
 
 ## Oficina (`oficina.tscn`)
 
@@ -349,11 +370,13 @@ Escena 0. Todo lo nuevo lo arma `scripts/levels/oficina.gd` al cargar, sin tocar
 - **Colisiones**: `create_trimesh_collision()` en cada malla de la sala y de la puerta. Antes solo había un piso.
 - **Techo**: una caja de 9,4 × 8,3 m a 4,16 m de alto (la sala no tenía).
 - **Luz**: `LuzLuna` entra baja desde las ventanas de la pared oeste (x ≈ -7,5), con sombras; ambiente casi negro y un rebote tenue sobre el cuerpo.
-- **Cuerpo de Mateo** (`CuerpoMateo`): `mateo.glb` acostado boca abajo en `lugar_cuerpo` (en el pasillo, unos 2,5 m delante de donde aparece el jugador), posado por código en `_posar()` (direcciones de huesos en el espacio del modelo parado). La cara mira al piso. Tiene una caja de colisión para no pisarlo.
+- **Cuerpo de Mateo**: `CuerpoTendido.crear(self, lugar_cuerpo, giro_cuerpo, alto_cuerpo)` (`scripts/characters/cuerpo_tendido.gd`, el mismo que usa el final de la escuela). Boca abajo, posado por código, con la cara contra el piso.
 - **Sangre**: un plano con `materials/sangre.gdshader` (borde irregular con ruido, más oscura y brillante donde es más espesa, gotas alrededor) bajo la cabeza y el pecho.
 - **La llave del depósito** (`models/props/llave_deposito.glb`): en el piso, saliendo de entre los dedos de la mano derecha, con la etiqueta "DEPÓSITO" (`Label3D`).
-- **El jugador es Lucas**: en `_enter_tree()`, antes de que arranque el cuerpo del jugador, se le pone `otro_modelo` = `amigo.glb` (escala 0,0964) y sus animaciones.
+- **El jugador es Lucas**: en `_enter_tree()`, antes de que arranque el cuerpo del jugador, se le pone `otro_modelo` = `lucas.glb` (escala 1,04, para que los ojos queden a la altura de la cámara) y `locomocion_lucas.res`.
 - **Respiración**: un `Respiracion` (`scripts/audio/respiracion.gd`, generada) que arranca con el evento `ambiente: respiracion_agitada` del monólogo y sube de `agitacion` en `of_006` ("Cállate").
+- **Ambiente**: el de interior (`AmbienteEscuela`, sin pasos lejanos): es la oficina de la escuela.
+- **Salida**: `PuertaSalida` tiene `fundido_blanco`. Al cruzar hay fundido a blanco, 2 s de silencio absoluto y después la casa.
 
 
 ## Sistema de interacción
@@ -453,19 +476,95 @@ Grupos globales: `flashlight`, `door`, `interactable`.
 
 Escena 5. Script: `scripts/levels/patio_escuela.gd`.
 
-- **Lucas** se crea por código (`amigo.glb`, escala 0,094) y lo lleva `scripts/characters/acompanante.gd` por `RECORRIDO` (x, z; la altura sale de un rayo al piso): de la vereda a la reja, el costado de la valla policial vieja (atravesada en el medio de la entrada, x -28 a -24) y el camino del patio.
+- **Lucas** se crea por código (`lucas.glb`, escala 1) y lo lleva `scripts/characters/acompanante.gd` por `RECORRIDO` (x, z; la altura sale de un rayo al piso): de la vereda a la reja, el costado de la valla policial vieja, el camino del patio y, al separarse, por el costado del edificio hasta la niebla.
 - **Charlas**: `escuela_entrada` cuando Lucas llega a la reja (`PARADA_REJA`; mira el edificio). `escuela_patio` cuando los dos llegan a `PARADA_PATIO`. El evento `lucas_accion: irse_por_el_patio` le cambia el recorrido a `SALIDA_LUCAS` (sin esperar al jugador) y al terminar se oculta.
 - **Sonido**: `viento.gd` con intensidad 1,6 y la reja (`_chirrido_metal()`, un `AudioStreamWAV` generado: fricción a los tirones que excita tres resonancias). Suena con `sonido: reja_chirria` y sola cada 9–22 s.
+- **La pared con los nombres** (`_pared_nombres()`): sobre la tapia baja que da a la vereda (z -4,03, entre x -17 y -15), antes de la reja. MATEO, VALERIA y LUCAS en aerosol gastado, y LUCAS tachado en rojo, más reciente.
 
 ## Acompañante (`scripts/characters/acompanante.gd`)
 
-Lucas caminando con el jugador por una lista de puntos, con el cuerpo de captura de movimiento (`CuerpoProcedural` + `npc_caminante.gd`). `preparar(modelo, jugador, puntos, datos)`. En `datos[i]`: `espera` = `"jugador"` (con `distancia`), `"dialogo:<id>"` o `"orden"` (hasta `seguir()`), y `mira`. Emite `llego(indice)`. `guiar = false` lo hace caminar sin esperar al jugador; `cambiar_recorrido()` le da otro camino desde donde está. La calle (`calle.gd`) todavía usa su propia versión.
+Un personaje (Lucas, o Valeria al final) caminando con el jugador por una lista de puntos, con el cuerpo de captura de movimiento (`CuerpoProcedural` + `npc_caminante.gd`). `preparar(modelo, jugador, puntos, datos)`. En `datos[i]`: `espera` = `"jugador"` (con `distancia`), `"dialogo:<id>"` o `"orden"` (hasta `seguir()`), y `mira`. Emite `llego(indice)`. `guiar = false` lo hace caminar sin esperar al jugador; `cambiar_recorrido()` le da otro camino desde donde está. La calle (`calle.gd`) todavía usa su propia versión.
 
-## Interior de la escuela: la oficina (`escuela_por_dentro.tscn`)
+Desde el 2026-11-14: `preparar(modelo, jugador, puntos, datos, locomocion)` (la locomoción es opcional, por defecto la de Lucas). Le arma al modelo los gestos (`Gestos.preparar`) y los pasos (`Pasos`). En `datos[i]`, `pausa` (s) lo deja quieto ese rato al llegar y `aviso` hace que una parada sin espera igual emita `llego`. Lo usan la casa, la calle, la estación, el patio y la escuela.
 
-Script: `scripts/levels/escuela_por_dentro.gd`. La sala del director es el mismo modelo que la oficina de la escena 0, corrida (-25,8, 0, +35,0). Al cargar le pone colisiones (y espera dos cuadros de física antes de usar rayos).
+## Interior de la escuela (`escuela_por_dentro.tscn`)
 
-- **Llave**: `LlaveDeposito` (`interactuable.gd`, capa 4), colgada de un clavo en la pared del fondo, al lado del corcho (un rayo desde `GANCHO` hacia -Z). Con E se agarra (`tiene_llave`).
-- **Carta**: `Carta`, una hoja doblada sobre el escritorio en `ESCRITORIO`. Se activa al agarrar la llave; con E arranca `oficina_carta`.
-- **Llega Lucas**: al terminar `oficina_carta` suena la puerta; Lucas aparece adentro de la sala, junto a la puerta del pasillo (`PUERTA_SALA`), camina hasta quedar a 1,6 m de Mateo, lo mira y `Dialogos.avisar("carta_leida")` arranca `oficina_confesion`.
-- **Sin manejar todavía**: el evento `musica` (el piano) y los `lucas_accion` de la confesión.
+Escenas 6 y 7. Script: `scripts/levels/escuela_por_dentro.gd`. El nivel está armado a mano: el pasillo, las aulas, los baños (al norte, z > 42), el cuarto del conserje (`Despensa ponele2`, x -13,7..-11,3) y la sala del director (el mismo modelo que la oficina de la escena 0, corrido). Las puertas teletransportan (`doors/StaticBody3DSalon*`). **Las paredes y los muebles del nivel no tienen colisión** (solo el piso y la sala del director, que se la pone el script): las cosas se ubican con coordenadas, no con rayos.
+
+**Escena 6**:
+
+- **El banco** (`BANCO`, un pupitre del aula): M + V + L y 17/9 rayados sobre la tapa (`Label3D`). Con E, `escuela_banco` → inspección.
+- **El espejo roto** (`ESPEJO`, sobre los mingitorios de los baños; `scripts/props/espejo_roto.gd`). Cuando el jugador lo mira de cerca, arranca `escuela_banos`:
+  - Valeria aparece detrás de él, en la capa 20, que solo ve la cámara del espejo. Dura 1,3 s y su luz de cara la ilumina solo a ella.
+  - Un segundo de silencio.
+  - Donde estaba parada queda un papel mojado. Con E se levanta y se lee "MATEO".
+- **La mochila** (`MOCHILA`, colgada en la pared del fondo del cuarto del conserje): con E, `escuela_conserje`. Muestra la foto de los tres, que se saca al cargar con `FotoVieja` ([abajo](#foto-vieja)).
+- **El pasillo**: cuando el jugador dobla hacia la dirección, Valeria aparece de espaldas junto a la puerta (`VALERIA_PASILLO`), mirándola.
+  - La manija de esa puerta pasa a ser de la escena (`manija_oficina`).
+  - La primera vez calla el ambiente y arranca `escuela_pasillo` (cámara fija, enfocada en Valeria), y ella se da vuelta en 1,1 s.
+  - Después de 2,4 s, `desbloquear: puerta_oficina` (un nodo con ese nombre que crea la escena) abre la puerta: suena, vuelve el ambiente y el jugador pasa a la sala.
+
+**Escena 7, la sala del director**:
+
+- **Llave**: cuelga de un tablero de madera clara con tres ganchos vacíos, más abajo que antes (`GANCHO`). El bronce brilla con la linterna. Con E se agarra.
+- **Carta**: se activa con la llave. `oficina_carta` hace entrar el piano (`PianoCarta`) y termina con la fecha, 17/9.
+- **Lucas**: entra por la puerta del pasillo y camina hasta quedar a 1,6 m de Mateo (`carta_leida` → `oficina_confesion`). Parado, gira para mirar a Mateo, o a `_lucas_mira`:
+  - con `lucas_accion: ir_a_ventana` camina hasta `VENTANA` y mira afuera;
+  - en `cl_029` ("La mataste") se da vuelta;
+  - en `cl_036` da un paso hacia Mateo.
+  - Los gestos de cada línea están en el JSON.
+- **La caída** (`camara: caer_al_suelo`, `_caer()`):
+  - El jugador entra en cinemática y se apaga su linterna.
+  - `CuerpoTendido` pone el cuerpo en el piso, con la cabeza hacia la dirección más despejada a ras del piso, la más cercana a la puerta (`_direccion_despejada()`).
+  - La cámara cae en medio segundo hasta quedar al lado de la cabeza, de costado (48°), mirando el piso y el brazo estirado con la llave.
+  - La linterna rueda hasta quedar quieta, alumbrando las patas de los muebles, y suena un golpe seco.
+  - Lucas queda detrás de la cámara: se lo oye y no se lo ve.
+- **Valeria** (`valeria_aparece: marco_puerta_oficina`, `_valeria_final()`):
+  - Aparece quieta 2,5 s en la puerta, de frente.
+  - Camina (`Acompanante` con `locomocion_valeria`) hasta el lado de la mano de Mateo y gira hacia ella.
+  - Se arrodilla y le toma la mano (gesto `tomar_mano`). Silencio total.
+  - Después `cl_060` hace volver el piano, más suave, y siguen el fundido a negro, RENCOR y los créditos (`scenes/ui/creditos.tscn`).
+- **Ambiente**: `AmbienteEscuela` en toda la escena; `silencio` lo corta.
+
+## Estación de tren (`estacion_de_tren.tscn`)
+
+Escena 3. Script: `scripts/levels/estacion.gd` (2026-11-14). Dos niveles: el hall con molinetes arriba (y ≈ 0,7) y el andén abajo (y = -3,52, x de 4 a 50, las vías del lado de z < 4), unidos por una rampa entre x 1 y 7,5.
+
+- **El tren** (`Tren`, `scripts/ui/subway_car_001.gd`): la escena le pone el meta `manual` en `_enter_tree()` para que no arranque solo. Tiene `pasar_rapido()` (emite `paso_rapido`) y `llegar()` (abre y emite `llego`). Hasta que llega el lento no se puede subir: se le saca la capa 4 al cuerpo.
+- **El orden**:
+  1. `estacion_anden`: Lucas baja adelante (`Acompanante`) y habla.
+  2. Pasa el tren rápido → `tren_rapido`. Valeria aparece al final del andén (`FINAL_ANDEN`), de espaldas. Mientras el jugador camina hacia ella, ella se corre para quedar siempre igual de lejos (el andén "se estira"). La charla espera hasta que camina 7 m o pasan 12 s.
+  3. "Ey. El tren ya viene." Valeria desaparece cuando el jugador deja de mirarla.
+  4. Lucas va a esperar cerca de donde para la puerta (`ESPERA_TREN`). Cuando el jugador se acerca, `esperando_tren`: un pedazo de la foto en el celular (inspección).
+  5. Llega el tren lento. `tren_llega`: Lucas sube primero y se da vuelta desde adentro: "¿Venís?". Al final del andén aparece una figura oscura sentada en un banco (`_figura_sentada()`).
+- Para subir, E sobre el tren (`puerta del tren.gd` → `tren.tscn`).
+
+## Sonido generado
+
+Todo esto se sintetiza al cargar o en tiempo real: no hay archivos de audio.
+
+- **Pasos** (`scripts/audio/pasos.gd`, clase `Pasos`): escucha la señal `paso` de un `CuerpoProcedural` y toca una de cuatro variantes del piso, con tono y volumen al azar. Los pisos son `baldosa`, `madera`, `pasto`, `metal` y `asfalto`. El piso sale de la escena (`SUPERFICIES`) y, en el patio y la escuela, de la zona (`_superficie_en`): pasto adentro de la reja, madera en el aula y en la sala del director. El jugador lo crea en `_ready()`; los acompañantes también llevan uno.
+- **Ambiente de interior** (`scripts/audio/ambiente_escuela.gd`, clase `AmbienteEscuela`): viento de afuera (`viento.gd`, `volumen_viento`), madera que cruje en puntos al azar cerca del jugador y, cada 70 a 140 s, tres o cuatro pasos sordos lejanos que se cortan (`pasos_lejanos`). Va por el bus `Ambiente`, con reverb de pasillo. `silenciar(s)` corta un rato, `callar()` y `volver()` lo cortan hasta nuevo aviso y `golpe(lugar)` hace el golpe de la caída. Lo usan la escuela, la oficina y la casa.
+- **Piano** (`scripts/audio/piano.gd`, clase `PianoCarta`): sintetiza una sola nota (La 3, parciales inarmónicos con caída por parcial y golpe de martillo) y toca las demás cambiándole el tono, con 10 voces. La pieza es en La menor, muy lenta, con pocas notas. Va por el bus `Musica`, con reverb de cuarto chico. `entrar(volumen)`, `subir(volumen)`, `cortar()`, `apagar(segundos)`.
+
+## Inspección de objetos
+
+`scripts/ui/inspeccion.gd` (clase `Inspeccion`, un `CanvasLayer`). `await insp.mostrar(textura, texto, detalle)` oscurece la pantalla y muestra la imagen (opcional) y el texto, sobrio, en Cormorant Garamond. Se cierra con E, Esc o clic y, mientras está abierta, bloquea al jugador. Lo usan las escenas para el evento `inspeccionar`.
+
+## Espejo roto
+
+`scripts/props/espejo_roto.gd` (clase `EspejoRoto`) y `materials/espejo.gdshader`. Una segunda cámara, reflejada en el plano del espejo, dibuja en un `SubViewport` mientras el jugador está cerca y mirando. Los vidrios (un abanico de triángulos desde el golpe, con tres huecos) muestran esa imagen en su posición de pantalla, espejada en X; cada uno la corre un poco, como si estuviera apenas torcido, y la oscurece con manchas y polvo.
+
+- **Plano de recorte**: es la distancia a las esquinas del espejo, así la pared de atrás no tapa el reflejo.
+- **Capas**:
+  - los vidrios, el marco y la placa del fondo van en la capa 19: el espejo no se ve a sí mismo;
+  - el cuerpo del jugador va en la 18: no se refleja, porque en primera persona no tiene cabeza;
+  - lo que esté en la capa 20 solo se ve en el espejo (la cámara del jugador la excluye).
+
+## Foto vieja
+
+`scripts/props/foto_vieja.gd` (clase `FotoVieja`): `await FotoVieja.sacar(nodo)` arma en un `SubViewport` con su propio mundo un patio de día. Pone a los tres modelos con su reposo: Lucas un paso afuera, mirando a Valeria (gesto `mirar_costado`), y Mateo y Valeria juntos. Saca la foto y la gasta: colores lavados y amarillentos, viñeta, grano, rayas, el doblez del medio y los bordes comidos. Sin pantalla (headless) devuelve `null`. La usan la escuela (la mochila), la estación (un recorte, en el celular de Lucas) y la casa (dada vuelta, en la heladera).
+
+## Créditos y post-créditos
+
+`scenes/ui/creditos.tscn` + `scripts/ui/creditos.gd`: fondo negro, piano bajito y la lista que sube (la misma que `CREDITOS.txt`, en la raíz). Con E, Esc o clic se adelanta. Al terminar, 3,5 s de negro y `tren.tscn` en modo post-créditos (meta `rencor_postcreditos`, ver [Tren](#escena-del-tren-trentscn)).

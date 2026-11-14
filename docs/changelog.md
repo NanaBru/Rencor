@@ -2,6 +2,46 @@
 
 Formato: la fecha y, debajo, qué cambió y por qué. Lo más nuevo va arriba.
 
+## 2026-11-14
+
+- **Modelos nuevos de los tres** (`tools/personajes/crear_personaje.py`, ahora con modificadores de MPFB por personaje, recorte y teñido de prendas):
+  - **Valeria**: cuerpo de mujer de verdad. Hombros más angostos y caídos, cintura, cadera, cuello y manos más finas, poco músculo. El pantalón de lana era de hombre: ahora usa el jean ajustado de `female_casualsuit01` (la remera de ese conjunto se recorta: la tapa el pulóver). El jean está teñido de gris oscuro y las botinetas de marrón.
+  - **Mateo**: más flaco y sin la campera rígida (era lo que lo hacía ver espaldudo). Ahora lleva camisa de jean oscura y jean (`male_casualsuit01`).
+  - **Lucas**: modelo nuevo con MPFB (`models/characters/protas/lucas/lucas.glb`). Mide 1,76 m, es más ancho y de piel más morena, con pelo corto oscuro peinado para atrás y camisa rayada bordó. Reemplaza a `amigo.glb` (origen desconocido) en todas las escenas, que se borró junto con sus animaciones.
+- **El "espaldudo" venía del importador de captura de movimiento** (`tools/mocap/importar_mocap.gd`). En la captura (XSens), la clavícula arranca en el medio del pecho y sube; en MakeHuman arranca en la base del cuello. Al alinearlas, los hombros quedaban subidos. Ahora las clavículas no se alinean. Además, cada modelo puede abrir o adelantar los brazos (`abrir_brazos`, `adelantar_brazos`): a Valeria se le metían las manos en la cadera.
+- **Gestos por código** (`scripts/characters/gestos.gd`): asentir, desestimar, señalar, enojo, mirar el piso, mirar a un costado, hombros, suspiro, mano a la cara, tomar la mano (arrodillada) y sentado (manos que tiemblan). Se arman sobre el reposo de cada personaje y sirven para los tres. Se usan desde `dialogos/guion.json` con `"animacion": "gestos/..."`; 25 líneas de Lucas ya tienen el suyo.
+- **Lucas camina con captura de movimiento en todas las escenas**: en la casa y en el tren también, y la calle usa `acompanante.gd` (que ahora admite `pausa` en una parada y otra locomoción).
+- **Escuela por dentro (escena 6) completa** (`escuela_por_dentro.gd`):
+  - el banco del aula con M + V + L y la fecha (17/9);
+  - el espejo roto de los baños, con reflejo real (`scripts/props/espejo_roto.gd`). Al mirarlo, Valeria aparece detrás de Mateo **solo en el reflejo**; al darse vuelta no hay nadie y queda un papel mojado que dice MATEO;
+  - la mochila del conserje con la foto de los tres. La foto se saca de verdad: los tres modelos en un patio de día, renderizados aparte y después gastados (`scripts/props/foto_vieja.gd`);
+  - Valeria de espaldas junto a la puerta de la dirección: al tocar la manija se da vuelta y lo mira dos segundos, en silencio absoluto;
+  - la llave cuelga de un tablero claro y brilla con la linterna.
+- **El clímax (escena 7)**: el piano entra con la carta (sintetizado: `scripts/audio/piano.gd`). En la confesión, Lucas va a la ventana, se da vuelta en "La mataste" y da un paso hacia Mateo. Después viene la muerte: la cámara cae al piso, la linterna rueda y el cuerpo queda igual que en la escena 0 (`scripts/characters/cuerpo_tendido.gd`, compartido con la oficina). Valeria entra por la puerta, se arrodilla y le toma la mano. Fundido, RENCOR, créditos (`scenes/ui/creditos.tscn`) y **post-créditos**: Lucas sentado solo en el tren, con las manos temblando; frena, abren las puertas, no baja.
+- **Estación (escena 3)** (`scripts/levels/estacion.gd`, nuevo): la escena ya sigue el guion.
+  - Lucas camina adelante y habla.
+  - Pasa el tren rápido y Valeria aparece al final del andén. Si el jugador camina hacia ella, el andén "se estira"; al volver a mirar, ya no está.
+  - Lucas muestra la foto en el celular sin dársela.
+  - Llega el tren lento, Lucas sube primero y pregunta "¿Venís?". Al final del andén hay una figura oscura sentada.
+- **Casa (escena 1)**:
+  - Valeria de espaldas en la puerta al despertar ("Buenos días. ¿Otra vez estás acá?").
+  - La **regla de la mirada** (`valeria_fuera_de_foco`): si el jugador deja de mirar a Lucas, ella aparece donde mira.
+  - El celular se puede mirar antes de que suene: llamadas perdidas de Val.
+  - La foto en la heladera, el cuchillo de la mesada y Valeria en el marco de la cocina al agarrar la linterna.
+- **Tren (escena 4)**: la campera de Valeria colgada en un respaldo y la figura sentada al fondo del vagón (si el jugador se acerca, las luces fallan y ya no está).
+- **Patio**: la pared con MATEO, VALERIA y LUCAS (tachado) sobre la tapia, antes de la reja.
+- **Sonido**:
+  - Pasos según el piso, generados (`scripts/audio/pasos.gd`): baldosa, madera, pasto, metal del tren y asfalto.
+  - Ambiente de interior generado (`scripts/audio/ambiente_escuela.gd`): viento, madera que cruje y pasos lejanos. Suena en la escuela, la oficina y la casa.
+  - La oficina sale con fundido a blanco y 2 s de silencio.
+- **Inspección de objetos** (`scripts/ui/inspeccion.gd`): el evento `inspeccionar` muestra el objeto de cerca, con su texto.
+- **Licencias**:
+  - Se borraron `maduro.glb`, `casa 13mb NO LO USO/` (y la escena de prueba vieja que la usaba), `amigo.glb` y dos modelos de prueba.
+  - Nuevo `CREDITOS.txt` y pantalla de créditos.
+  - Confirmado que el patio usa "Haunted house scene" (CC BY-NC).
+- **Arreglos**: en `cuerpo_procedural.gd`, la normal del piso se interpolaba con `slerp` y fallaba con normales casi iguales (errores de "axis must be normalized").
+- **Herramienta**: `tools/personajes/foto_personajes.gd` saca fotos de los tres personajes en el motor, con la animación o un gesto puesto.
+
 ## 2026-11-05
 
 - **Hoja de ruta nueva** ([pendientes.md](pendientes.md)). La historia ya se juega entera; ahora toca darle vida. Quedaron anotados, en orden:

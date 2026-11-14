@@ -565,6 +565,7 @@ collision_mask = 0
 script = ExtResource("11_puerta")
 scene_to_load = "res://scenes/levels/casa.tscn"
 bloqueada = true
+fundido_blanco = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PuertaSalida" unique_id=1429592324]
 shape = SubResource("BoxShape3D_puerta")
