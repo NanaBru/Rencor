@@ -36,6 +36,8 @@ Hoy, cuando hablan, los personajes están tiesos: quietos, mirando al frente, co
 - [~] **Respiración y micro-movimientos** en reposo, para que nadie quede congelado. (El reposo de captura ya respira y se mueve; falta variar el peso entre piernas.)
 - [ ] **Cara**: parpadeo y movimiento de boca al hablar. Los modelos MPFB pueden llevar shape keys de expresiones si se exportan con ellas.
 
+- [ ] **Animaciones que transmitan emoción** (pedido del 2026-11-14). El final es el primer caso: que se vea a Mateo muriéndose (no que caiga y quede quieto) y a Lucas desesperado, con la respiración agitada, las manos en la cabeza, yendo y viniendo. En general, que el cuerpo acompañe lo que se dice en cada momento.
+
 ## 3. Mejores modelos de los personajes
 
 Mateo y Valeria salieron del mismo script (`tools/personajes/crear_personaje.py`) y del mismo cuerpo base de MakeHuman. De uno a otro solo cambian el sexo, la edad, la altura, la ropa y el pelo, así que comparten proporciones y se parecen demasiado. Además los dos se ven "espaldudos". Las causas posibles, a confirmar:
@@ -58,6 +60,7 @@ Tareas:
 - [~] Sonido ambiente en todas las escenas: casa, calle, estación, escuela por dentro. Hoy solo el tren y el patio tienen capas propias. (2026-11-14: ambiente de interior generado en la casa, la oficina y la escuela; pasos según el piso en todas las escenas.)
 - [x] Música: el piano de la carta y temas para los momentos clave, con licencia clara o hechos por nosotros.
 - [ ] Niebla, polvo en el aire, objetos fuera de lugar, desgaste.
+- [ ] **Más NPC para dar ambiente** (pedido del 2026-11-14): gente en la calle, en el andén y en el tren, que caminen con la misma captura de movimiento y no llamen la atención.
 
 ## 5. Créditos y licencias
 
