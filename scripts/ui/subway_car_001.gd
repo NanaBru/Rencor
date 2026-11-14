@@ -25,9 +25,19 @@ func _ready():
 		sonido.stop()
 	
 	await get_tree().create_timer(4.0).timeout
+	# la escena (estacion.gd) puede manejar el tren a mano: pasar_rapido() y llegar()
+	if get_meta("manual", false):
+		return
 	iniciar_secuencia()
 
+signal paso_rapido      # el tren rápido está pasando frente al andén
+signal llego            # el tren lento paró y abrió las puertas
+
 func iniciar_secuencia():
+	await pasar_rapido()
+	await llegar()
+
+func pasar_rapido():
 	# FASE 1: PASADA RÁPIDA
 	esta_vibrando = true
 	if sonido: 
@@ -36,6 +46,7 @@ func iniciar_secuencia():
 	var t1 = create_tween().set_trans(Tween.TRANS_LINEAR)
 	# Usando tu velocidad_pasada original
 	t1.tween_property(self, "global_position", POS_FUERA, velocidad_pasada)
+	get_tree().create_timer(velocidad_pasada * 0.3).timeout.connect(func(): paso_rapido.emit())
 	await t1.finished
 	
 	# RESET INVISIBLE
@@ -48,7 +59,8 @@ func iniciar_secuencia():
 	
 	global_position = POS_INICIAL
 	global_position.y = 0
-	
+
+func llegar():
 	# FASE 2: LLEGADA LENTA
 	if sonido: 
 		sonido.play()
@@ -75,6 +87,7 @@ func abrir_puertas():
 		await t.finished
 		
 	encender_boton()
+	llego.emit()
 
 func apagar_boton():
 	interactuable = false

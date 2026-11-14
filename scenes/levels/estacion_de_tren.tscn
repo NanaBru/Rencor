@@ -42,6 +42,7 @@
 [ext_resource type="Texture2D" uid="uid://b62j0j8ysf2pd" path="res://models/modelos organizados/personas/people_at_restaurant_street_15.jpg" id="46_sotq4"]
 [ext_resource type="Texture2D" uid="uid://cv8omr6hh1e41" path="res://models/modelos organizados/personas/people_at_restaurant_street_16.jpg" id="47_2lm2a"]
 [ext_resource type="Texture2D" uid="uid://k4adttqxst5" path="res://models/modelos organizados/personas/people_at_restaurant_street_17.jpg" id="48_v4fa8"]
+[ext_resource type="Script" path="res://scripts/levels/estacion.gd" id="900_estacion"]
 
 [sub_resource type="Environment" id="Environment_p31l3"]
 background_mode = 3
@@ -10241,6 +10242,7 @@ _data = {
 }
 
 [node name="estacion de tren" type="Node3D" unique_id=615223136]
+script = ExtResource("900_estacion")
 
 [node name="CharacterBody3D" parent="." unique_id=1743776720 instance=ExtResource("1_em6q6")]
 transform = Transform3D(0.45399052, 0, 0.8910065, 0, 1, 0, -0.8910065, 0, 0.45399052, -1.3485348, 1.8620057, 8.712262)
