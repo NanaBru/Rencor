@@ -39,6 +39,7 @@ const EfectosCamara = preload("res://scripts/player/efectos_camara.gd")
 @onready var fade_rect = $CanvasLayer/FadeRect
 @onready var colision = $CollisionShape3D
 @onready var cuerpo = $Cuerpo            # cuerpo con animación procedural (cuerpo_procedural.gd)
+var pasos: Pasos                         # el sonido de las pisadas
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 var mouse_captured := true
@@ -78,6 +79,12 @@ func _ready():
 
 	efectos = EfectosCamara.new()
 	add_child(efectos)
+	# los pasos suenan según el piso (scripts/audio/pasos.gd)
+	pasos = Pasos.new()
+	pasos.name = "Pasos"
+	add_child(pasos)
+	pasos.position = Vector3(0, -0.9, 0)
+	pasos.escuchar(cuerpo)
 	efectos.preparar($CanvasLayer, fade_rect)
 
 	# En la casa arranca con el despertar (casa.gd), que maneja su propia entrada

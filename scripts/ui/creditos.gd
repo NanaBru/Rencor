@@ -67,6 +67,7 @@ func _ready() -> void:
 	fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(fondo)
 	_lista = VBoxContainer.new()
+	_lista.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	_lista.add_theme_constant_override("separation", 10)
 	add_child(_lista)
 	for l in LINEAS:
@@ -82,11 +83,10 @@ func _ready() -> void:
 		var claro := 0.82 if l[0] >= 26 else 0.6
 		e.add_theme_color_override("font_color", Color(claro, claro * 0.98, claro * 0.95))
 		e.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		e.size_flags_horizontal = Control.SIZE_FILL
 		_lista.add_child(e)
 	await get_tree().process_frame
-	var ancho := get_viewport_rect().size.x
-	_lista.size.x = ancho
-	_lista.position = Vector2(0, get_viewport_rect().size.y + 40)
+	_lista.position.y = get_viewport_rect().size.y + 40
 	Dialogos.quitar_fundido(0.0)
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	_piano = PianoCarta.new()

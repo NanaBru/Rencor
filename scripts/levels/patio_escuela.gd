@@ -48,6 +48,7 @@ var _proximo_golpe_reja := 6.0
 
 
 func _ready() -> void:
+	_pared_nombres()
 	_lucas = MODELO_LUCAS.instantiate()
 	_lucas.name = "Lucas"
 	_lucas.scale = Vector3.ONE * ESCALA_LUCAS
@@ -182,3 +183,51 @@ func _chirrido_metal() -> AudioStreamWAV:
 	wav.mix_rate = frecuencia
 	wav.data = datos
 	return wav
+
+
+# ----------------------------------------------------------
+#  La pared con los tres nombres (guion, escena 5): en la tapia de la
+#  escuela, sobre la vereda, antes de la reja. Pintados con aerosol hace
+#  años y gastados. La línea que tacha a LUCAS sigue ahí: otro color,
+#  más reciente. El juego no explica quién la hizo.
+# ----------------------------------------------------------
+const PARED_NOMBRES_Z := -4.03       # la cara de la tapia que da a la vereda (mira a +Z)
+
+func _pared_nombres() -> void:
+	var fuente := load("res://ui/fuentes/PermanentMarker.ttf")
+	var nodo := Node3D.new()
+	nodo.name = "ParedNombres"
+	add_child(nodo)
+	# mirando la tapia desde la vereda, -X queda a la izquierda: MATEO, VALERIA, LUCAS
+	var nombres := [["MATEO", Vector3(-16.95, 0.12, PARED_NOMBRES_Z), -3.0, Color(0.07, 0.08, 0.13, 0.6)],
+		["VALERIA", Vector3(-16.1, 0.17, PARED_NOMBRES_Z), 2.0, Color(0.07, 0.08, 0.13, 0.64)],
+		["LUCAS", Vector3(-15.2, 0.1, PARED_NOMBRES_Z), -2.0, Color(0.07, 0.08, 0.13, 0.58)]]
+	for n in nombres:
+		var l := Label3D.new()
+		l.name = "Nombre" + String(n[0]).capitalize()
+		l.text = n[0]
+		l.font = fuente
+		l.font_size = 96
+		l.pixel_size = 0.0016
+		l.modulate = n[3]
+		l.outline_size = 14
+		l.outline_modulate = Color(n[3].r, n[3].g, n[3].b, 0.18)   # el rocío del aerosol
+		l.shaded = true
+		l.double_sided = false
+		l.position = n[1]
+		l.rotation = Vector3(0, 0, deg_to_rad(n[2]))
+		nodo.add_child(l)
+	var tachado := Label3D.new()
+	tachado.name = "Tachado"
+	tachado.text = "————"
+	tachado.font = fuente
+	tachado.font_size = 110
+	tachado.pixel_size = 0.0016
+	tachado.modulate = Color(0.45, 0.06, 0.05, 0.92)
+	tachado.outline_size = 10
+	tachado.outline_modulate = Color(0.45, 0.06, 0.05, 0.2)
+	tachado.shaded = true
+	tachado.double_sided = false
+	tachado.position = Vector3(-15.2, 0.12, PARED_NOMBRES_Z + 0.004)
+	tachado.rotation = Vector3(0, 0, deg_to_rad(5))
+	nodo.add_child(tachado)

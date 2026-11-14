@@ -54,6 +54,7 @@ var _v_jugador := 0.0
 var _esperando := false
 var _quieto := 0.0
 var _ordenes := {}
+var _pausa := 0.0                 # segundos que se queda quieto al llegar a una parada ("pausa")
 
 
 func preparar(modelo: Node3D, el_jugador: Node3D, puntos: Array, datos: Array = [], locomocion: AnimationLibrary = null) -> void:
@@ -78,6 +79,10 @@ func preparar(modelo: Node3D, el_jugador: Node3D, puntos: Array, datos: Array = 
 	modelo.transform = Transform3D(Basis(Vector3.UP, PI).scaled(Vector3.ONE * escala), Vector3.ZERO)
 	# parado usa el AnimationPlayer del modelo: el reposo y los gestos de los diálogos
 	Gestos.preparar(modelo, locomocion)
+	var pasos := Pasos.new()
+	pasos.volumen = -13.0
+	cuerpo.add_child(pasos)
+	pasos.escuchar(cuerpo)
 	raiz.add_child(cuerpo)
 	get_parent().add_child(raiz)
 	cambiar_recorrido(puntos, datos)
@@ -123,6 +128,7 @@ func _process(delta: float) -> void:
 		var d: Dictionary = _datos[parada]
 		if not _avisadas.has(parada):
 			_avisadas[parada] = true
+			_pausa = float(d.get("pausa", 0.0))
 			llego.emit(parada)
 		var espera: String = d.get("espera", "")
 		var sigue := true
@@ -152,7 +158,9 @@ func _process(delta: float) -> void:
 		_esperando = false
 
 	var deseada := 0.0
-	if not _esperando:
+	if _pausa > 0.0:
+		_pausa -= delta
+	elif not _esperando:
 		deseada = PASO
 		if guiar:
 			if ventaja < -2.0:

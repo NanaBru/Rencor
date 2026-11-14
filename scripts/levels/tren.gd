@@ -138,7 +138,7 @@ func _postcreditos() -> void:
 	var ap := lucas.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
 	ap.play("gestos/sentado")
 	var cam: Camera3D = jugador.camera
-	cam.global_transform = Transform3D(Basis.looking_at(Vector3(-0.9, 0.85, -2.6) - Vector3(0.35, 1.4, 1.9)), Vector3(0.35, 1.4, 1.9))
+	cam.global_transform = Transform3D(Basis.looking_at(Vector3(-0.95, 0.72, -2.6) - Vector3(0.6, 1.3, -0.8)), Vector3(0.6, 1.3, -0.8))
 	cam.fov = 55.0
 	Dialogos.quitar_fundido(3.0)
 	jugador.fade_rect.modulate.a = 0.0
