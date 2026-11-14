@@ -1039,7 +1039,7 @@ func _poner_piernas(dt: float) -> void:
 		var suelo := _suelo(tob)
 		var rapido := 25.0 if suelo.pos.y > pie.suelo else 12.0
 		pie.suelo = lerpf(pie.suelo, suelo.pos.y, 1.0 - exp(-rapido * dt))
-		pie.normal = pie.normal.slerp(suelo.normal, 1.0 - exp(-15.0 * dt)).normalized()
+		pie.normal = pie.normal.lerp(suelo.normal, 1.0 - exp(-15.0 * dt)).normalized()   # slerp falla con normales casi iguales
 		pie.libre = Vector3(tob.x, pie.suelo + alto, tob.z)
 
 	# 2. Parado: los pies quedan clavados y, si quedaron lejos o torcidos, dan un pasito

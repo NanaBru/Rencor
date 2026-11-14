@@ -131,16 +131,16 @@
         { "id": "ca_222", "tipo": "linea", "personaje": "mateo", "texto": { "es": "Siempre fuiste así." }, "acotacion": "Con el cansancio afectuoso de alguien que conoce a otro desde siempre. Es una amistad real.", "siguiente": "ca_223" },
         { "id": "ca_223", "tipo": "evento", "eventos": [{ "nombre": "vista_nublada", "parametros": { "segundos": 1 } }, { "nombre": "valeria_fuera_de_foco", "parametros": { "activo": true } }], "siguiente": "ca_230" },
         { "id": "ca_230", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Sabés que quiero respuestas. No quiero creer lo que dijeron los policías hace tres años." }, "siguiente": "ca_231" },
-        { "id": "ca_231", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Todo fue muy raro. ¿Cómo es posible que ella estuviera en la escuela a esa hora? ¿Qué hacía ahí?" }, "pista": "Lucas menciona el horario de esa noche, un detalle que la policía nunca hizo público.", "siguiente": "ca_232" },
+        { "id": "ca_231", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Todo fue muy raro. ¿Cómo es posible que ella estuviera en la escuela a esa hora? ¿Qué hacía ahí?" }, "animacion": "gestos/hombros", "pista": "Lucas menciona el horario de esa noche, un detalle que la policía nunca hizo público.", "siguiente": "ca_232" },
         { "id": "ca_232", "tipo": "evento", "eventos": [{ "nombre": "esperar", "parametros": { "segundos": 1.5 } }], "nota": "Pausa. Lucas mira el suelo un segundo.", "siguiente": "ca_233" },
-        { "id": "ca_233", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Los ladrones quitaron a la única testigo. Eso dicen. Pero algo no cierra." }, "acotacion": "Con la convicción de alguien que busca justicia. O con la actuación perfecta de alguien que sabe exactamente qué pasó.", "siguiente": "ca_234" },
+        { "id": "ca_233", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Los ladrones quitaron a la única testigo. Eso dicen. Pero algo no cierra." }, "animacion": "gestos/mirar_suelo", "acotacion": "Con la convicción de alguien que busca justicia. O con la actuación perfecta de alguien que sabe exactamente qué pasó.", "siguiente": "ca_234" },
         { "id": "ca_234", "tipo": "linea", "personaje": "mateo", "texto": { "es": "Basta. No quiero volver a recordar eso. Ella ya no está. Eso no importa más." }, "acotacion": "La voz sube un poco, más de lo esperado. Hay algo debajo de ese enojo.", "siguiente": "ca_235" },
         { "id": "ca_235", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Calmate, Mateo. Vamos a buscar la cápsula del tiempo y volvemos. Solo eso." }, "animacion": "gestos/desestimar", "siguiente": "ca_236" },
         { "id": "ca_236", "tipo": "opciones", "tiempo_limite": 0, "opciones": [
           { "id": "ca_236_a", "texto": { "es": "Bueno. Vamos." }, "siguiente": "ca_240" },
           { "id": "ca_236_b", "texto": { "es": "¿Para qué querés la cápsula? ¿Qué esperás encontrar?" }, "siguiente": "ca_240" }
         ] },
-        { "id": "ca_240", "tipo": "linea", "personaje": "lucas", "texto": { "es": "..." }, "acotacion": "Pausa larga (para las dos respuestas).", "siguiente": "ca_241" },
+        { "id": "ca_240", "tipo": "linea", "personaje": "lucas", "texto": { "es": "..." }, "animacion": "gestos/mirar_costado", "acotacion": "Pausa larga (para las dos respuestas).", "siguiente": "ca_241" },
         { "id": "ca_241", "tipo": "linea", "personaje": "lucas", "texto": { "es": "¿Sabés lo que ella escribió?" }, "acotacion": "Muy suave, casi para él mismo.", "siguiente": "ca_242" },
         { "id": "ca_242", "tipo": "evento", "eventos": [{ "nombre": "esperar", "parametros": { "segundos": 1.5 } }], "nota": "Lucas no espera respuesta. Mira el celular.", "siguiente": "ca_243" },
         { "id": "ca_243", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Cargá el celular. O agarrá la linterna." }, "nota": "Objetivo: ir a la cocina a buscar la linterna." }
@@ -169,7 +169,7 @@
       "inicio": "ci_001",
       "nodos": [
         { "id": "ci_001", "tipo": "evento", "eventos": [{ "nombre": "bloquear_jugador", "parametros": { "activo": true } }, { "nombre": "esperar", "parametros": { "segundos": 1 } }, { "nombre": "bloquear_jugador", "parametros": { "activo": false } }], "nota": "Mateo se detiene un segundo. Una pausa involuntaria que el jugador no controla.", "siguiente": "ci_002" },
-        { "id": "ci_002", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Tres años." }, "acotacion": "Mirando la escuela desde lejos.", "siguiente": "ci_003" },
+        { "id": "ci_002", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Tres años." }, "animacion": "gestos/suspiro", "acotacion": "Mirando la escuela desde lejos.", "siguiente": "ci_003" },
         { "id": "ci_003", "tipo": "linea", "personaje": "mateo", "texto": { "es": "Sí." }, "siguiente": "ci_004" },
         { "id": "ci_004", "tipo": "linea", "personaje": "lucas", "texto": { "es": "¿Cuántas veces pensaste en volver?" }, "siguiente": "ci_005" },
         { "id": "ci_005", "tipo": "opciones", "tiempo_limite": 0, "opciones": [
@@ -178,7 +178,7 @@
         ] },
         { "id": "ci_006", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Yo vine una vez. Seis meses después." }, "animacion": "gestos/asentir", "pista": "Mentira: volvió varias veces, la segunda para esconder la carta de Valeria en la oficina.", "siguiente": "ci_007" },
         { "id": "ci_007", "tipo": "linea", "personaje": "mateo", "texto": { "es": "¿Para qué?" }, "siguiente": "ci_008" },
-        { "id": "ci_008", "tipo": "linea", "personaje": "lucas", "texto": { "es": "No sé. Necesitaba ver si el lugar era igual." }, "siguiente": "ci_009" },
+        { "id": "ci_008", "tipo": "linea", "personaje": "lucas", "texto": { "es": "No sé. Necesitaba ver si el lugar era igual." }, "animacion": "gestos/hombros", "siguiente": "ci_009" },
         { "id": "ci_009", "tipo": "evento", "eventos": [{ "nombre": "esperar", "parametros": { "segundos": 4 } }], "nota": "Silencio en el diálogo. Solo viento. Dura dos segundos más de lo cómodo." }
       ]
     },
@@ -205,11 +205,11 @@
       "nodos": [
         { "id": "es_001", "tipo": "linea", "personaje": "lucas", "texto": { "es": "¿Te acordás cuando veníamos acá a los catorce?" }, "siguiente": "es_002" },
         { "id": "es_002", "tipo": "linea", "personaje": "mateo", "texto": { "es": "Algo." }, "siguiente": "es_003" },
-        { "id": "es_003", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Valeria siempre se asustaba cuando pasaba el tren rápido." }, "acotacion": "Sonríe un poco.", "siguiente": "es_004" },
+        { "id": "es_003", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Valeria siempre se asustaba cuando pasaba el tren rápido." }, "animacion": "gestos/mirar_costado", "acotacion": "Sonríe un poco.", "siguiente": "es_004" },
         { "id": "es_004", "tipo": "evento", "eventos": [{ "nombre": "esperar", "parametros": { "segundos": 1.5 } }], "siguiente": "es_005" },
         { "id": "es_005", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Siempre se agarraba del brazo del que tenía más cerca." }, "acotacion": "Mirando el andén.", "siguiente": "es_006" },
         { "id": "es_006", "tipo": "evento", "eventos": [{ "nombre": "esperar", "parametros": { "segundos": 1.5 } }], "siguiente": "es_007" },
-        { "id": "es_007", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Generalmente eras vos." }, "acotacion": "Como una observación. Sin acusación. Pero algo hay debajo.", "pista": "Celos guardados diez años disfrazados de memoria." }
+        { "id": "es_007", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Generalmente eras vos." }, "animacion": "gestos/mirar_suelo", "acotacion": "Como una observación. Sin acusación. Pero algo hay debajo.", "pista": "Celos guardados diez años disfrazados de memoria." }
       ]
     },
     {
@@ -237,17 +237,17 @@
       "inicio": "es_201",
       "nodos": [
         { "id": "es_201", "tipo": "evento", "eventos": [{ "nombre": "inspeccionar", "parametros": { "objeto": "celular_lucas_foto" } }], "nota": "Fragmento de la pantalla: una foto impresa y escaneada. Tres chicos, una escuela. No se ve completa.", "siguiente": "es_202" },
-        { "id": "es_202", "tipo": "linea", "personaje": "lucas", "texto": { "es": "La encontré la semana pasada limpiando. No sé cómo llegó a mi casa." }, "pista": "Mentira: Lucas tomó esa foto de la habitación de Valeria el día que la mató.", "siguiente": "es_203" },
+        { "id": "es_202", "tipo": "linea", "personaje": "lucas", "texto": { "es": "La encontré la semana pasada limpiando. No sé cómo llegó a mi casa." }, "animacion": "gestos/hombros", "pista": "Mentira: Lucas tomó esa foto de la habitación de Valeria el día que la mató.", "siguiente": "es_203" },
         { "id": "es_203", "tipo": "linea", "personaje": "mateo", "texto": { "es": "¿Por qué la tenías vos?" }, "siguiente": "es_204" },
-        { "id": "es_204", "tipo": "linea", "personaje": "lucas", "texto": { "es": "No sé." }, "acotacion": "Guarda el celular. Demasiado rápido.", "siguiente": "es_205" },
+        { "id": "es_204", "tipo": "linea", "personaje": "lucas", "texto": { "es": "No sé." }, "animacion": "gestos/mirar_suelo", "acotacion": "Guarda el celular. Demasiado rápido.", "siguiente": "es_205" },
         { "id": "es_205", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Por eso quiero ir. Quiero devolver las cosas a donde pertenecen." }, "siguiente": "es_206" },
         { "id": "es_206", "tipo": "opciones", "tiempo_limite": 0, "opciones": [
           { "id": "es_206_a", "texto": { "es": "Hace tres años que no voy ahí." }, "siguiente": "es_210" },
           { "id": "es_206_b", "texto": { "es": "¿Encontraste algo más de ella?" }, "siguiente": "es_215" }
         ] },
         { "id": "es_210", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Yo sí fui. Una vez. No pude quedarme mucho." }, "siguiente": "es_211" },
-        { "id": "es_211", "tipo": "linea", "personaje": "lucas", "texto": { "es": "El lugar te hace algo." }, "siguiente": "es_220" },
-        { "id": "es_215", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Algunas cosas." }, "acotacion": "No continúa. Cambia el tema.", "siguiente": "es_220" },
+        { "id": "es_211", "tipo": "linea", "personaje": "lucas", "texto": { "es": "El lugar te hace algo." }, "animacion": "gestos/suspiro", "siguiente": "es_220" },
+        { "id": "es_215", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Algunas cosas." }, "animacion": "gestos/mirar_costado", "acotacion": "No continúa. Cambia el tema.", "siguiente": "es_220" },
         { "id": "es_220", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Ya viene el tren." } }
       ]
     },
@@ -299,14 +299,14 @@
       "nodos": [
         { "id": "tr_201", "tipo": "linea", "personaje": "lucas", "texto": { "es": "¿Vos alguna vez le dijiste algo? A ella, digo." }, "acotacion": "Sin mirar a Mateo.", "siguiente": "tr_202" },
         { "id": "tr_202", "tipo": "evento", "eventos": [{ "nombre": "valeria_aparece", "parametros": { "lugar": "ventana_tren" } }, { "nombre": "esperar", "parametros": { "segundos": 2 } }], "nota": "Silencio. Detrás de Lucas, del otro lado del vidrio, está Valeria en el túnel, mirándolos. Se queda a la par del tren mientras las luces pasan por detrás de ella.", "siguiente": "tr_203" },
-        { "id": "tr_203", "tipo": "linea", "personaje": "lucas", "texto": { "es": "A mí me parece que ella lo sabía igual." }, "acotacion": "Casi para él mismo.", "nota": "El jugador no puede responder esta línea.", "siguiente": "tr_204" },
+        { "id": "tr_203", "tipo": "linea", "personaje": "lucas", "texto": { "es": "A mí me parece que ella lo sabía igual." }, "animacion": "gestos/mirar_costado", "acotacion": "Casi para él mismo.", "nota": "El jugador no puede responder esta línea.", "siguiente": "tr_204" },
         { "id": "tr_204", "tipo": "evento", "eventos": [{ "nombre": "valeria_aparece", "parametros": { "lugar": "fondo_vagon" } }, { "nombre": "esperar", "parametros": { "segundos": 6 } }], "nota": "Casi llegando. Las luces del vagón parpadean: Valeria ya no está en la ventana. Está parada al fondo del vagón, quieta, mirándolos.", "siguiente": "tr_205" },
-        { "id": "tr_205", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Cuando termine esto, creo que me voy de la ciudad." }, "pista": "Es un plan de escape. Lucas ya sabe cómo termina esta noche.", "siguiente": "tr_206" },
+        { "id": "tr_205", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Cuando termine esto, creo que me voy de la ciudad." }, "animacion": "gestos/suspiro", "pista": "Es un plan de escape. Lucas ya sabe cómo termina esta noche.", "siguiente": "tr_206" },
         { "id": "tr_206", "tipo": "opciones", "tiempo_limite": 0, "opciones": [
           { "id": "tr_206_a", "texto": { "es": "¿A dónde?" }, "siguiente": "tr_207" },
           { "id": "tr_206_b", "texto": { "es": "Bien." }, "acotacion": "Sin crueldad, solo cansancio.", "siguiente": "tr_207" }
         ] },
-        { "id": "tr_207", "tipo": "linea", "personaje": "lucas", "texto": { "es": "No importa. Solo... lejos." }, "siguiente": "tr_208" },
+        { "id": "tr_207", "tipo": "linea", "personaje": "lucas", "texto": { "es": "No importa. Solo... lejos." }, "animacion": "gestos/hombros", "siguiente": "tr_208" },
         { "id": "tr_208", "tipo": "evento", "eventos": [{ "nombre": "sonido", "parametros": { "nombre": "tren_frena" } }, { "nombre": "valeria_desaparece", "parametros": {} }], "nota": "Pausa. El tren frena. Con el sacudón las luces parpadean y Valeria ya no está.", "siguiente": "tr_209" },
         { "id": "tr_209", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Ya llegamos." } }
       ]
@@ -339,14 +339,14 @@
           { "id": "ex_102_a", "texto": { "es": "Vagamente." }, "siguiente": "ex_110" },
           { "id": "ex_102_b", "texto": { "es": "Vos la enterraste. Yo solo miraba." }, "siguiente": "ex_115" }
         ] },
-        { "id": "ex_110", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Yo tampoco recuerdo bien. Necesitamos la llave del depósito para cruzar." }, "siguiente": "ex_120" },
-        { "id": "ex_115", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Siempre dejabas que yo hiciera las cosas." }, "acotacion": "Sonríe un poco.", "siguiente": "ex_116" },
+        { "id": "ex_110", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Yo tampoco recuerdo bien. Necesitamos la llave del depósito para cruzar." }, "animacion": "gestos/hombros", "siguiente": "ex_120" },
+        { "id": "ex_115", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Siempre dejabas que yo hiciera las cosas." }, "animacion": "gestos/asentir", "acotacion": "Sonríe un poco.", "siguiente": "ex_116" },
         { "id": "ex_116", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Necesitamos la llave del depósito para cruzar." }, "siguiente": "ex_120" },
         { "id": "ex_120", "tipo": "evento", "eventos": [{ "nombre": "esperar", "parametros": { "segundos": 1 } }], "nota": "Lucas mira el edificio.", "siguiente": "ex_121" },
         { "id": "ex_121", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Yo voy al salón del club de jardinería. Creo que ahí había una copia de la llave del depósito." }, "siguiente": "ex_122" },
         { "id": "ex_122", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Vos fijate en la oficina de dirección. En el escritorio siempre había llaves colgadas." }, "animacion": "gestos/senalar", "siguiente": "ex_123" },
         { "id": "ex_123", "tipo": "linea", "personaje": "mateo", "texto": { "es": "¿Cómo sabés eso?" }, "siguiente": "ex_124" },
-        { "id": "ex_124", "tipo": "linea", "personaje": "lucas", "texto": { "es": "¿No te acordás? Cuando el director nos retó por entrar sin permiso. Nos hizo esperar ahí adentro una hora." }, "acotacion": "Sonríe, como recordando algo chistoso.", "pista": "Lucas no va al club de jardinería: va directo a la oficina, donde ya dejó la carta de Valeria.", "siguiente": "ex_125" },
+        { "id": "ex_124", "tipo": "linea", "personaje": "lucas", "texto": { "es": "¿No te acordás? Cuando el director nos retó por entrar sin permiso. Nos hizo esperar ahí adentro una hora." }, "animacion": "gestos/asentir", "acotacion": "Sonríe, como recordando algo chistoso.", "pista": "Lucas no va al club de jardinería: va directo a la oficina, donde ya dejó la carta de Valeria.", "siguiente": "ex_125" },
         { "id": "ex_125", "tipo": "evento", "eventos": [{ "nombre": "lucas_accion", "parametros": { "accion": "irse_por_el_patio" } }], "nota": "Respuesta perfecta. El jugador la acepta y se separan." }
       ]
     },
@@ -396,7 +396,7 @@
       "descripcion": "Esta vez Valeria no desaparece cuando el jugador se acerca. Es la única vez que mira de frente.",
       "inicio": "in_301",
       "nodos": [
-        { "id": "in_301", "tipo": "evento", "eventos": [{ "nombre": "silencio", "parametros": { "segundos": 2 } }], "nota": "Cuando el jugador pone la mano en la manija, Valeria se da vuelta y lo mira. Silencio absoluto: ni viento, ni madera, ni eco.", "siguiente": "in_302" },
+        { "id": "in_301", "tipo": "evento", "eventos": [{ "nombre": "silencio", "parametros": { "segundos": 2 } }, { "nombre": "esperar", "parametros": { "segundos": 2.4 } }], "nota": "Cuando el jugador pone la mano en la manija, Valeria se da vuelta y lo mira. Silencio absoluto: ni viento, ni madera, ni eco.", "siguiente": "in_302" },
         { "id": "in_302", "tipo": "evento", "eventos": [{ "nombre": "desbloquear", "parametros": { "objeto": "puerta_oficina" } }, { "nombre": "valeria_desaparece", "parametros": {} }], "nota": "La puerta se abre sola. Valeria desaparece. Vuelve el ambiente. El juego no explica este momento." }
       ]
     },
@@ -412,7 +412,8 @@
         { "id": "cl_001", "tipo": "evento", "eventos": [{ "nombre": "musica", "parametros": { "accion": "entrar_piano", "volumen": 0.3 } }], "nota": "Primera música del juego: piano solo, simple. No consuela, acompaña.", "siguiente": "cl_002" },
         { "id": "cl_002", "tipo": "linea", "personaje": "carta", "texto": { "es": "Siempre supe que Mateo me quería, aunque nunca lo dijo. A veces no hace falta que te lo digan. Lo sentía en cómo me miraba, en cómo se quedaba un poco más cuando ya era hora de irse. Era suficiente. O eso creía." }, "siguiente": "cl_003" },
         { "id": "cl_003", "tipo": "linea", "personaje": "carta", "texto": { "es": "Lo que me rompió no fue él. Fue enterarme de que todo ese tiempo, lo que yo sentía y lo que él sentía, alguien lo sabía y eligió callarlo. O peor: usarlo." }, "pista": "Valeria no sabía exactamente quién. Lucas sí.", "siguiente": "cl_004" },
-        { "id": "cl_004", "tipo": "linea", "personaje": "carta", "texto": { "es": "Ya no sé qué es real. Ya no sé quién era yo para cada uno de ellos. Voy a volver una última vez al lugar donde éramos tres." }, "nota": "La fecha al pie de la carta es la misma que la grabada en el banco." }
+        { "id": "cl_004", "tipo": "linea", "personaje": "carta", "texto": { "es": "Ya no sé qué es real. Ya no sé quién era yo para cada uno de ellos. Voy a volver una última vez al lugar donde éramos tres." }, "nota": "La fecha al pie de la carta es la misma que la grabada en el banco.", "siguiente": "cl_005" },
+        { "id": "cl_005", "tipo": "linea", "personaje": "carta", "texto": { "es": "17/9" }, "nota": "La fecha al pie de la carta: la misma que la grabada en el banco del aula (escuela_banco)." }
       ]
     },
     {
@@ -427,31 +428,31 @@
         { "id": "cl_010", "tipo": "evento", "eventos": [{ "nombre": "lucas_accion", "parametros": { "accion": "entrar_oficina" } }], "nota": "Pasos. Lucas entra.", "siguiente": "cl_011" },
         { "id": "cl_011", "tipo": "linea", "personaje": "lucas", "texto": { "es": "¿La encontraste?" }, "acotacion": "No pregunta qué es. Ya sabe.", "siguiente": "cl_012" },
         { "id": "cl_012", "tipo": "linea", "personaje": "mateo", "texto": { "es": "¿Por qué está acá esto?" }, "siguiente": "cl_013" },
-        { "id": "cl_013", "tipo": "linea", "personaje": "lucas", "texto": { "es": "No sé. Supongo que ella lo dejó." }, "acotacion": "Demasiado rápido.", "siguiente": "cl_014" },
+        { "id": "cl_013", "tipo": "linea", "personaje": "lucas", "texto": { "es": "No sé. Supongo que ella lo dejó." }, "animacion": "gestos/hombros", "acotacion": "Demasiado rápido.", "siguiente": "cl_014" },
         { "id": "cl_014", "tipo": "linea", "personaje": "mateo", "texto": { "es": "Lucas. Ella murió hace tres años. Esta carta no tiene polvo." }, "siguiente": "cl_015" },
         { "id": "cl_015", "tipo": "evento", "eventos": [{ "nombre": "esperar", "parametros": { "segundos": 2 } }], "siguiente": "cl_016" },
-        { "id": "cl_016", "tipo": "linea", "personaje": "lucas", "texto": { "es": "¿Importa?" }, "acotacion": "No es indiferencia: ya decidió cómo termina esta conversación.", "siguiente": "cl_017" },
+        { "id": "cl_016", "tipo": "linea", "personaje": "lucas", "texto": { "es": "¿Importa?" }, "animacion": "gestos/mirar_costado", "acotacion": "No es indiferencia: ya decidió cómo termina esta conversación.", "siguiente": "cl_017" },
         { "id": "cl_017", "tipo": "linea", "personaje": "mateo", "texto": { "es": "¿Qué le dijiste? Esa noche, ¿qué le dijiste?" }, "siguiente": "cl_018" },
         { "id": "cl_018", "tipo": "evento", "eventos": [{ "nombre": "lucas_accion", "parametros": { "accion": "ir_a_ventana" } }], "nota": "Lucas no responde. Camina hacia la ventana y mira afuera.", "siguiente": "cl_020" },
         { "id": "cl_020", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Ella te quería a vos." }, "acotacion": "Como un hecho. Sin drama.", "siguiente": "cl_021" },
         { "id": "cl_021", "tipo": "evento", "eventos": [{ "nombre": "esperar", "parametros": { "segundos": 3 } }], "siguiente": "cl_022" },
-        { "id": "cl_022", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Tres años esperando. Tres años siendo el mejor amigo, el que siempre estaba, el que nunca fallaba. Y ella te quería a vos. Que ni siquiera sabías lo que tenías." }, "siguiente": "cl_023" },
+        { "id": "cl_022", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Tres años esperando. Tres años siendo el mejor amigo, el que siempre estaba, el que nunca fallaba. Y ella te quería a vos. Que ni siquiera sabías lo que tenías." }, "animacion": "gestos/suspiro", "siguiente": "cl_023" },
         { "id": "cl_023", "tipo": "linea", "personaje": "mateo", "texto": { "es": "Lucas—" }, "siguiente": "cl_024" },
         { "id": "cl_024", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Le dije que vos estabas con otra. Que hacía meses. Que me lo habías contado a mí y me pediste que no le dijera nada para no lastimarla." }, "siguiente": "cl_025" },
         { "id": "cl_025", "tipo": "evento", "eventos": [{ "nombre": "esperar", "parametros": { "segundos": 1.5 } }], "siguiente": "cl_026" },
-        { "id": "cl_026", "tipo": "linea", "personaje": "lucas", "texto": { "es": "No era verdad. Pero ella me creyó. Siempre me creyó a mí." }, "nota": "El jugador entiende todo: la carta, la fecha. Una mentira quirúrgica.", "siguiente": "cl_027" },
+        { "id": "cl_026", "tipo": "linea", "personaje": "lucas", "texto": { "es": "No era verdad. Pero ella me creyó. Siempre me creyó a mí." }, "animacion": "gestos/mirar_suelo", "nota": "El jugador entiende todo: la carta, la fecha. Una mentira quirúrgica.", "siguiente": "cl_027" },
         { "id": "cl_027", "tipo": "linea", "personaje": "mateo", "texto": { "es": "Ella se mató por eso." }, "siguiente": "cl_028" },
-        { "id": "cl_028", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Ella tomó una decisión." }, "acotacion": "La frase que lleva tres años repitiéndose para poder dormir.", "siguiente": "cl_029" },
+        { "id": "cl_028", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Ella tomó una decisión." }, "animacion": "gestos/mirar_suelo", "acotacion": "La frase que lleva tres años repitiéndose para poder dormir.", "siguiente": "cl_029" },
         { "id": "cl_029", "tipo": "linea", "personaje": "mateo", "texto": { "es": "La mataste." }, "siguiente": "cl_030" },
-        { "id": "cl_030", "tipo": "linea", "personaje": "lucas", "texto": { "es": "..." }, "siguiente": "cl_031" },
+        { "id": "cl_030", "tipo": "linea", "personaje": "lucas", "texto": { "es": "..." }, "animacion": "gestos/mirar_suelo", "siguiente": "cl_031" },
         { "id": "cl_031", "tipo": "linea", "personaje": "mateo", "texto": { "es": "La mataste y después lloraste en su funeral. Y me abrazaste. Y me dijiste que íbamos a estar bien." }, "acotacion": "La voz no sube. Eso es peor que los gritos.", "siguiente": "cl_032" },
         { "id": "cl_032", "tipo": "linea", "personaje": "lucas", "texto": { "es": "¿Y vos? ¿Vos qué hiciste? ¿Cuántas veces te llamó y no atendiste?" }, "siguiente": "cl_033" },
-        { "id": "cl_033", "tipo": "linea", "personaje": "lucas", "texto": { "es": "¿Cuántas veces estuvo frente a vos esperando que dijeras algo y vos miraste para otro lado?" }, "siguiente": "cl_034" },
+        { "id": "cl_033", "tipo": "linea", "personaje": "lucas", "texto": { "es": "¿Cuántas veces estuvo frente a vos esperando que dijeras algo y vos miraste para otro lado?" }, "animacion": "gestos/senalar", "siguiente": "cl_034" },
         { "id": "cl_034", "tipo": "evento", "eventos": [{ "nombre": "esperar", "parametros": { "segundos": 1.5 } }], "siguiente": "cl_035" },
         { "id": "cl_035", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Yo la amaba. Vos la dejabas esperar." }, "eventos": [{ "nombre": "musica", "parametros": { "accion": "subir", "volumen": 0.5 } }], "nota": "La línea más injusta y difícil del juego. Tiene una parte de verdad, y Lucas la usa.", "siguiente": "cl_036" },
         { "id": "cl_036", "tipo": "linea", "personaje": "mateo", "texto": { "es": "Eso no te da derecho—" }, "siguiente": "cl_037" },
         { "id": "cl_037", "tipo": "linea", "personaje": "lucas", "texto": { "es": "¡Ella no te eligió a vos! ¡Ella no eligió nada porque vos nunca le diste la oportunidad de elegir!" }, "acotacion": "La voz finalmente se rompe. Tres años de rencor salen juntos.", "animacion": "gestos/enojo", "siguiente": "cl_038" },
-        { "id": "cl_038", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Todo esto es tu culpa. Si vos hubieras dicho algo, si vos hubieras estado— ella estaría acá." }, "siguiente": "cl_039" },
+        { "id": "cl_038", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Todo esto es tu culpa. Si vos hubieras dicho algo, si vos hubieras estado— ella estaría acá." }, "animacion": "gestos/desestimar", "siguiente": "cl_039" },
         { "id": "cl_039", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Y ahora estás acá con su carta preguntándome qué le dije, como si vos no supieras lo que sos." }, "nota": "El jugador no puede responder. No hay opciones. Mateo no dice nada.", "siguiente": "cl_050" },
         { "id": "cl_050", "tipo": "evento", "eventos": [{ "nombre": "musica", "parametros": { "accion": "cortar" } }, { "nombre": "camara", "parametros": { "accion": "caer_al_suelo" } }], "nota": "Rápido. Sin música. Sin aviso. La cámara cae; la linterna rueda iluminando las patas de los muebles.", "siguiente": "cl_051" },
         { "id": "cl_051", "tipo": "linea", "personaje": "lucas", "texto": { "es": "No. No, no, no—" }, "acotacion": "Desde arriba, agitado. Es el mismo monólogo de la escena 0.", "siguiente": "cl_052" },
@@ -459,7 +460,8 @@
         { "id": "cl_053", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Vos me obligaste." }, "acotacion": "Entre dientes.", "siguiente": "cl_054" },
         { "id": "cl_054", "tipo": "evento", "eventos": [{ "nombre": "esperar", "parametros": { "segundos": 4 } }], "nota": "Silencio largo.", "siguiente": "cl_055" },
         { "id": "cl_055", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Vos te lo buscaste." }, "siguiente": "cl_056" },
-        { "id": "cl_056", "tipo": "evento", "eventos": [{ "nombre": "valeria_aparece", "parametros": { "lugar": "marco_puerta_oficina" } }, { "nombre": "silencio", "parametros": { "segundos": 3 } }, { "nombre": "musica", "parametros": { "accion": "entrar_piano", "volumen": 0.15 } }], "nota": "Desde el suelo: Valeria en el marco de la puerta, de frente. Camina hacia Mateo, se arrodilla y le toma la mano. No dice nada. Es el único contacto real entre ellos.", "siguiente": "cl_057" },
+        { "id": "cl_056", "tipo": "evento", "eventos": [{ "nombre": "valeria_aparece", "parametros": { "lugar": "marco_puerta_oficina" } }, { "nombre": "silencio", "parametros": { "segundos": 3 } }], "nota": "Desde el suelo: Valeria en el marco de la puerta, de frente. Camina hacia Mateo, se arrodilla y le toma la mano. No dice nada. Es el único contacto real entre ellos. La escena retiene la charla hasta que le toma la mano.", "siguiente": "cl_060" },
+        { "id": "cl_060", "tipo": "evento", "eventos": [{ "nombre": "musica", "parametros": { "accion": "entrar_piano", "volumen": 0.15 } }, { "nombre": "esperar", "parametros": { "segundos": 5 } }], "nota": "Silencio absoluto al tomarle la mano. Después vuelve el piano, más suave todavía: como algo que se está yendo.", "siguiente": "cl_057" },
         { "id": "cl_057", "tipo": "evento", "eventos": [{ "nombre": "fundido_negro", "parametros": { "segundos": 3 } }, { "nombre": "musica", "parametros": { "accion": "cortar" } }], "siguiente": "cl_058" },
         { "id": "cl_058", "tipo": "evento", "eventos": [{ "nombre": "mostrar_titulo", "parametros": { "texto": "RENCOR", "segundos": 5 } }, { "nombre": "musica", "parametros": { "accion": "entrar_piano", "volumen": 0.3 } }], "nota": "Tipografía simple. Cinco segundos sin música; después vuelve el piano. Luego, los créditos." }
       ]

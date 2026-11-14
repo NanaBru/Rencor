@@ -56,7 +56,9 @@ var _quieto := 0.0
 var _ordenes := {}
 
 
-func preparar(modelo: Node3D, el_jugador: Node3D, puntos: Array, datos: Array = []) -> void:
+func preparar(modelo: Node3D, el_jugador: Node3D, puntos: Array, datos: Array = [], locomocion: AnimationLibrary = null) -> void:
+	if locomocion == null:
+		locomocion = LOCOMOCION   # Lucas; Valeria pasa la suya
 	lucas = modelo
 	jugador = el_jugador
 	raiz = Node3D.new()
@@ -64,7 +66,7 @@ func preparar(modelo: Node3D, el_jugador: Node3D, puntos: Array, datos: Array = 
 	raiz.name = "LucasCaminando"
 	var cuerpo := CuerpoProcedural.new()
 	cuerpo.name = "Cuerpo"
-	cuerpo.animaciones = LOCOMOCION
+	cuerpo.animaciones = locomocion
 	cuerpo.primera_persona = false
 	cuerpo.con_linterna = false
 	cuerpo.usar_animacion_externa = true
@@ -75,7 +77,7 @@ func preparar(modelo: Node3D, el_jugador: Node3D, puntos: Array, datos: Array = 
 	cuerpo.add_child(modelo)
 	modelo.transform = Transform3D(Basis(Vector3.UP, PI).scaled(Vector3.ONE * escala), Vector3.ZERO)
 	# parado usa el AnimationPlayer del modelo: el reposo y los gestos de los diálogos
-	Gestos.preparar(modelo, LOCOMOCION)
+	Gestos.preparar(modelo, locomocion)
 	raiz.add_child(cuerpo)
 	get_parent().add_child(raiz)
 	cambiar_recorrido(puntos, datos)

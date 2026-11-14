@@ -97,6 +97,40 @@ const GESTOS := {
 		[0.6, {"Head": Vector3(4, 32, 0), "Neck": Vector3(0, 10, 0)}],
 		[2.0, {"Head": Vector3(5, 30, 0), "Neck": Vector3(0, 10, 0)}],
 		[2.8, {}]]},
+	# Valeria se arrodilla junto a Mateo y le toma la mano (y se queda así: no vuelve al reposo).
+	# Rodilla derecha en el piso, pierna izquierda adelante.
+	"tomar_mano": {"duracion": 3.4, "claves": [
+		[0.0, {}],
+		[1.4, {"_cadera": Vector3(0, -0.42, -0.08), "LeftUpLeg": Vector3(-82, 0, 0), "LeftLeg": Vector3(80, 0, 0),
+			"RightUpLeg": Vector3(-8, 0, 0), "RightLeg": Vector3(84, 0, 0), "RightFoot": Vector3(30, 0, 0),
+			"Spine": Vector3(14, 0, 0), "Spine1": Vector3(6, 0, 0), "Head": Vector3(22, 0, 0)}],
+		[2.6, {"_cadera": Vector3(0, -0.44, -0.08), "LeftUpLeg": Vector3(-84, 0, 0), "LeftLeg": Vector3(82, 0, 0),
+			"RightUpLeg": Vector3(-8, 0, 0), "RightLeg": Vector3(86, 0, 0), "RightFoot": Vector3(30, 0, 0),
+			"Spine": Vector3(20, 0, 0), "Spine1": Vector3(8, 0, 0), "Head": Vector3(26, 0, 0),
+			"RightArm": Vector3(-28, 0, 6), "RightForeArm": Vector3(-6, 0, 0), "RightHand": Vector3(14, 0, 0)}],
+		[3.4, {"_cadera": Vector3(0, -0.44, -0.08), "LeftUpLeg": Vector3(-84, 0, 0), "LeftLeg": Vector3(82, 0, 0),
+			"RightUpLeg": Vector3(-8, 0, 0), "RightLeg": Vector3(86, 0, 0), "RightFoot": Vector3(30, 0, 0),
+			"Spine": Vector3(22, 0, 0), "Spine1": Vector3(8, 0, 0), "Head": Vector3(28, 0, 0),
+			"RightArm": Vector3(-30, 0, 6), "RightForeArm": Vector3(-6, 0, 0), "RightHand": Vector3(16, 0, 0)}]]},
+	# Sentado (Lucas en el tren, después de los créditos): las manos sobre las rodillas,
+	# temblando apenas. Loop.
+	"sentado": {"duracion": 2.4, "loop": true, "claves": [
+		[0.0, {"_cadera": Vector3(0, -0.43, -0.06), "LeftUpLeg": Vector3(-88, 0, 0), "RightUpLeg": Vector3(-88, 0, 0),
+			"LeftLeg": Vector3(86, 0, 0), "RightLeg": Vector3(86, 0, 0), "Spine": Vector3(6, 0, 0), "Head": Vector3(8, 0, 0),
+			"LeftArm": Vector3(-24, 0, -4), "RightArm": Vector3(-24, 0, 4), "LeftForeArm": Vector3(-30, 0, 0), "RightForeArm": Vector3(-30, 0, 0),
+			"LeftHand": Vector3(2, 0, 0), "RightHand": Vector3(-2, 0, 0)}],
+		[0.6, {"_cadera": Vector3(0, -0.43, -0.06), "LeftUpLeg": Vector3(-88, 0, 0), "RightUpLeg": Vector3(-88, 0, 0),
+			"LeftLeg": Vector3(86, 0, 0), "RightLeg": Vector3(86, 0, 0), "Spine": Vector3(6, 0, 0), "Head": Vector3(8, 0, 0),
+			"LeftArm": Vector3(-24, 0, -4), "RightArm": Vector3(-24, 0, 4), "LeftForeArm": Vector3(-30, 0, 0), "RightForeArm": Vector3(-30, 0, 0),
+			"LeftHand": Vector3(-2, 0, 1), "RightHand": Vector3(3, 0, -1)}],
+		[1.3, {"_cadera": Vector3(0, -0.43, -0.06), "LeftUpLeg": Vector3(-88, 0, 0), "RightUpLeg": Vector3(-88, 0, 0),
+			"LeftLeg": Vector3(86, 0, 0), "RightLeg": Vector3(86, 0, 0), "Spine": Vector3(6, 0, 0), "Head": Vector3(9, 0, 0),
+			"LeftArm": Vector3(-24, 0, -4), "RightArm": Vector3(-24, 0, 4), "LeftForeArm": Vector3(-30, 0, 0), "RightForeArm": Vector3(-30, 0, 0),
+			"LeftHand": Vector3(3, 0, -1), "RightHand": Vector3(-2, 0, 1)}],
+		[2.4, {"_cadera": Vector3(0, -0.43, -0.06), "LeftUpLeg": Vector3(-88, 0, 0), "RightUpLeg": Vector3(-88, 0, 0),
+			"LeftLeg": Vector3(86, 0, 0), "RightLeg": Vector3(86, 0, 0), "Spine": Vector3(6, 0, 0), "Head": Vector3(8, 0, 0),
+			"LeftArm": Vector3(-24, 0, -4), "RightArm": Vector3(-24, 0, 4), "LeftForeArm": Vector3(-30, 0, 0), "RightForeArm": Vector3(-30, 0, 0),
+			"LeftHand": Vector3(2, 0, 0), "RightHand": Vector3(-2, 0, 0)}]]},
 	# Se pasa la mano por la cara (cansancio, angustia)
 	"mano_cara": {"duracion": 2.8, "claves": [
 		[0.0, {}],
@@ -125,28 +159,16 @@ static func preparar(modelo: Node3D, locomocion: AnimationLibrary) -> AnimationP
 	reposo.loop_mode = Animation.LOOP_LINEAR
 	var esqueletos := modelo.find_children("*", "Skeleton3D", true, false)
 	if not ap.has_animation_library("gestos") and not esqueletos.is_empty():
-		ap.add_animation_library("gestos", biblioteca(esqueletos[0], reposo))
+		ap.add_animation_library("gestos", biblioteca(esqueletos[0], locomocion))
 	ap.play(REPOSO)
 	return ap
 
 
-## Arma los gestos para ese esqueleto a partir de su clip de reposo.
-static func biblioteca(sk: Skeleton3D, reposo: Animation) -> AnimationLibrary:
+## Arma los gestos para ese esqueleto a partir de los clips de captura del personaje
+## (cada gesto parte del reposo, o del clip que diga su "base").
+static func biblioteca(sk: Skeleton3D, locomocion: AnimationLibrary) -> AnimationLibrary:
 	var lib := AnimationLibrary.new()
 	var n := sk.get_bone_count()
-	var pista := PackedInt32Array()
-	pista.resize(n)
-	pista.fill(-1)
-	var pista_pos := -1
-	for t in reposo.get_track_count():
-		var ruta := reposo.track_get_path(t)
-		var hueso := sk.find_bone(ruta.get_concatenated_subnames())
-		if hueso == -1:
-			continue
-		if reposo.track_get_type(t) == Animation.TYPE_ROTATION_3D:
-			pista[hueso] = t
-		elif reposo.track_get_type(t) == Animation.TYPE_POSITION_3D:
-			pista_pos = t
 	# orden: padres antes que hijos
 	var orden := PackedInt32Array()
 	var puesto := {}
@@ -168,10 +190,28 @@ static func biblioteca(sk: Skeleton3D, reposo: Animation) -> AnimationLibrary:
 
 	for nombre in GESTOS:
 		var def: Dictionary = GESTOS[nombre]
+		var base := locomocion.get_animation(def.get("base", "reposo"))
+		if base == null:
+			continue
+		var pista := PackedInt32Array()
+		pista.resize(n)
+		pista.fill(-1)
+		var pista_pos := -1
+		for t in base.get_track_count():
+			var hueso := sk.find_bone(base.track_get_path(t).get_concatenated_subnames())
+			if hueso == -1:
+				continue
+			if base.track_get_type(t) == Animation.TYPE_ROTATION_3D:
+				pista[hueso] = t
+			elif base.track_get_type(t) == Animation.TYPE_POSITION_3D:
+				pista_pos = t
 		var claves: Array = []
 		for c in def["claves"]:
 			var giros := {}
 			for h in c[1]:
+				if h == "_cadera":
+					giros[h] = a_esqueleto * (c[1][h] as Vector3)   # metros, en ejes del esqueleto
+					continue
 				var i := _hueso(sk, h)
 				if i != -1:
 					var g: Vector3 = c[1][h]
@@ -180,17 +220,17 @@ static func biblioteca(sk: Skeleton3D, reposo: Animation) -> AnimationLibrary:
 			claves.append([float(c[0]), giros])
 		var anim := Animation.new()
 		anim.length = def["duracion"]
-		anim.loop_mode = Animation.LOOP_NONE
+		anim.loop_mode = Animation.LOOP_LINEAR if def.get("loop", false) else Animation.LOOP_NONE
 		var nuevas := {}
 		for i in n:
 			if pista[i] != -1:
 				var t := anim.add_track(Animation.TYPE_ROTATION_3D)
-				anim.track_set_path(t, reposo.track_get_path(pista[i]))
+				anim.track_set_path(t, base.track_get_path(pista[i]))
 				nuevas[i] = t
 		var t_pos := -1
 		if pista_pos != -1:
 			t_pos = anim.add_track(Animation.TYPE_POSITION_3D)
-			anim.track_set_path(t_pos, reposo.track_get_path(pista_pos))
+			anim.track_set_path(t_pos, base.track_get_path(pista_pos))
 		var cuadros := int(ceil(anim.length * FPS))
 		var local: Array[Quaternion] = []
 		local.resize(n)
@@ -198,9 +238,9 @@ static func biblioteca(sk: Skeleton3D, reposo: Animation) -> AnimationLibrary:
 		glob.resize(n)
 		for k in cuadros + 1:
 			var tiempo := minf(k / FPS, anim.length)
-			var tr := fmod(tiempo, reposo.length)
+			var tr := fmod(tiempo, base.length)
 			for i in n:
-				local[i] = reposo.rotation_track_interpolate(pista[i], tr) if pista[i] != -1 \
+				local[i] = base.rotation_track_interpolate(pista[i], tr) if pista[i] != -1 \
 					else sk.get_bone_rest(i).basis.get_rotation_quaternion()
 			var giros := _giros_en(claves, tiempo)
 			for i in orden:
@@ -213,7 +253,10 @@ static func biblioteca(sk: Skeleton3D, reposo: Animation) -> AnimationLibrary:
 				if nuevas.has(i):
 					anim.rotation_track_insert_key(nuevas[i], tiempo, (padre_g.inverse() * g).normalized())
 			if t_pos != -1:
-				anim.position_track_insert_key(t_pos, tiempo, reposo.position_track_interpolate(pista_pos, tr))
+				var cadera: Vector3 = base.position_track_interpolate(pista_pos, tr)
+				if giros.has("_cadera"):
+					cadera += giros["_cadera"]
+				anim.position_track_insert_key(t_pos, tiempo, cadera)
 		lib.add_animation(nombre, anim)
 	return lib
 
@@ -233,6 +276,9 @@ static func _giros_en(claves: Array, tiempo: float) -> Dictionary:
 		for h in b[1]:
 			huesos[h] = true
 		for h in huesos:
+			if h is String:   # "_cadera": un corrimiento, no un giro
+				res[h] = (a[1].get(h, Vector3.ZERO) as Vector3).lerp(b[1].get(h, Vector3.ZERO), k)
+				continue
 			var qa: Quaternion = a[1].get(h, Quaternion.IDENTITY)
 			var qb: Quaternion = b[1].get(h, Quaternion.IDENTITY)
 			res[h] = qa.slerp(qb, k)

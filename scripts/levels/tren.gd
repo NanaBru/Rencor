@@ -20,6 +20,8 @@ extends Node3D
 # ============================================================
 
 const ESCENA_SIGUIENTE := "res://scenes/levels/patio_escuela.tscn"
+const ESCENA_MENU := "res://scenes/ui/menu_principal.tscn"
+const POSTCREDITOS := "rencor_postcreditos"   # Engine meta: la pone creditos.gd
 
 # Caja del vagón dentro de metro.glb (coordenadas del modelo, sin escalar).
 # Todo lo que queda afuera (la estación entera) se borra al cargar.
@@ -110,6 +112,63 @@ func _ready() -> void:
 	traqueteo.volume_db = volumen_traqueteo
 	traqueteo.play()
 	jugador.vibrar(vibracion_en_marcha)
+	if Engine.has_meta(POSTCREDITOS):
+		Engine.remove_meta(POSTCREDITOS)
+		_postcreditos()
+
+
+# ----------------------------------------------------------
+#  Post-créditos: Lucas en el tren
+#  "El tren en movimiento. Lucas sentado solo. Sus manos sobre sus
+#  rodillas. Las manos tiemblan levemente. No llora. El tren frena.
+#  Las puertas abren. Lucas no se mueve. Las puertas cierran. El tren
+#  sigue." Sin música. La pone creditos.gd (Engine meta POSTCREDITOS).
+# ----------------------------------------------------------
+func _postcreditos() -> void:
+	var charla := get_node_or_null("DialogoTren")
+	if charla:
+		charla.queue_free()
+	valeria.visible = false
+	jugador.iniciar_cinematica(false)
+	jugador.visible = false
+	jugador.bloquear_movimiento("postcreditos", true)
+	# solo, en el banco de la izquierda, mirando al pasillo
+	lucas.global_position = Vector3(-1.02, 0.0, -2.6)
+	lucas.rotation = Vector3(0.0, PI / 2.0, 0.0)
+	var ap := lucas.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+	ap.play("gestos/sentado")
+	var cam: Camera3D = jugador.camera
+	cam.global_transform = Transform3D(Basis.looking_at(Vector3(-0.9, 0.85, -2.6) - Vector3(0.35, 1.4, 1.9)), Vector3(0.35, 1.4, 1.9))
+	cam.fov = 55.0
+	Dialogos.quitar_fundido(3.0)
+	jugador.fade_rect.modulate.a = 0.0
+	await get_tree().create_timer(9.0, false).timeout
+	# frena en una estación; las puertas se abren; nadie baja
+	await _frenar()
+	await get_tree().create_timer(1.0, false).timeout
+	_abrir_puertas()
+	await get_tree().create_timer(6.0, false).timeout
+	puertas_abiertas = false
+	_ambiente.puertas()
+	var cierre := create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	for hoja: MeshInstance3D in _hojas_puerta:
+		cierre.tween_property(hoja, "global_position", hoja.global_position - _hojas_puerta[hoja] * APERTURA_PUERTA, 1.6)
+	await cierre.finished
+	await get_tree().create_timer(1.5, false).timeout
+	# y sigue: la estación queda atrás
+	_frenando = true
+	_avance_al_frenar = avance
+	_distancia_frenado = 0.0
+	traqueteo.volume_db = -30.0
+	traqueteo.play()
+	var arranque := create_tween().set_parallel()
+	arranque.tween_property(self, "velocidad_actual", velocidad, 8.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	arranque.tween_property(traqueteo, "volume_db", volumen_traqueteo, 6.0)
+	arranque.tween_property(_sonido_estacion, "volume_db", -40.0, 6.0)
+	await get_tree().create_timer(9.0, false).timeout
+	await jugador.fade_out(3.0)
+	await get_tree().create_timer(2.0, false).timeout
+	Cargador.cambiar_escena(ESCENA_MENU)
 
 
 func _process(delta: float) -> void:
