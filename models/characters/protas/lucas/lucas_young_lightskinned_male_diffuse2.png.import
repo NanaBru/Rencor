@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://qn4l4xqif8mm"
-path="res://.godot/imported/lucas_young_lightskinned_male_diffuse2.png-a077b3ca42377af3b544689775f92690.ctex"
+path.s3tc="res://.godot/imported/lucas_young_lightskinned_male_diffuse2.png-a077b3ca42377af3b544689775f92690.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a4c969cba0c96309882b8f3b3380e47c"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/characters/protas/lucas/lucas_young_lightskinned_male_diffuse2.png"
-dest_files=["res://.godot/imported/lucas_young_lightskinned_male_diffuse2.png-a077b3ca42377af3b544689775f92690.ctex"]
+dest_files=["res://.godot/imported/lucas_young_lightskinned_male_diffuse2.png-a077b3ca42377af3b544689775f92690.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0
