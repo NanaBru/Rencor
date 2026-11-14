@@ -15,6 +15,14 @@ extends Node3D
 const Cinematica = preload("res://scripts/player/cinematica_camara.gd")
 
 const Acompanante := preload("res://scripts/characters/acompanante.gd")
+const VALERIA := preload("res://scenes/characters/valeria.tscn")
+const INTERACTUABLE := preload("res://scripts/props/interactuable.gd")
+
+# Valeria y los objetos (piso del cuarto y la cocina: y ≈ 0)
+const VALERIA_PUERTA := Vector3(0.65, -0.01, 4.45)    # junto a la puerta del cuarto, adentro
+const VALERIA_COCINA := Vector3(-3.05, -0.02, -2.2)   # en el marco de la puerta de la cocina
+const FOTO_HELADERA := Vector3(-6.9, 1.45, -3.815)    # en la puerta de la heladera (mira a +Z)
+const CUCHILLO := Vector3(-6.7, 1.052, -2.5)          # sobre la mesada
 
 # Despertar: dónde queda parado el jugador y hacia dónde mira
 const PARADO := Vector3(2.38, 1.1, 5.5)
@@ -46,6 +54,15 @@ var hoja_puerta: Node3D
 var sonido_puerta: AudioStreamPlayer3D
 var _acompanante                        # Lucas caminando (scripts/characters/acompanante.gd)
 var _mirando_al_jugador := false
+var _valeria: Node3D
+var _fuera_de_foco := false
+var _espera_foco := 0.0
+var _linterna_avisada := false
+var _desde_cocina := Vector3.ZERO
+var _inspeccion: Inspeccion
+var _foto_heladera: StaticBody3D
+var _foto_material: StandardMaterial3D
+var _foto: Texture2D
 
 
 func _ready() -> void:
@@ -63,8 +80,13 @@ func _ready() -> void:
 func _empezar() -> void:
 	if jugador == null:
 		return
+	_preparar_objetos()
 	await _despertar()
+	# Valeria, junto a la puerta, de espaldas: "Buenos días. ¿Otra vez estás acá?"
+	Dialogos.iniciar("casa_despertar")
+	await Dialogos.conversacion_terminada
 	await get_tree().create_timer(segundos_hasta_llamada, false).timeout
+	_valeria_se_va_sin_que_la_vea()
 	if celular == null:
 		return
 	celular.sonar()
@@ -141,12 +163,224 @@ func _al_evento(nombre: String, parametros: Dictionary) -> void:
 		"lucas_accion":
 			if parametros.get("accion", "") == "entrar_cuarto":
 				_lucas_entra()
+		"valeria_aparece":
+			match str(parametros.get("lugar", "")):
+				"puerta_cuarto":
+					_poner_valeria(VALERIA_PUERTA, false, PI)          # de espaldas: mira a la puerta (-Z)
+				"marco_cocina":
+					_poner_valeria(VALERIA_COCINA, true, 0.0)
+					_desde_cocina = jugador.global_position
+		"valeria_fuera_de_foco":
+			_fuera_de_foco = bool(parametros.get("activo", true))
+		"inspeccionar":
+			_inspeccionar(str(parametros.get("objeto", "")))
+		"silencio":
+			_silencio(float(parametros.get("segundos", 1.0)))
 		# llamada_celular / cortar_llamada: por ahora no se ven (no hay animación de manos)
 
 
 func _al_terminar_conversacion(id: String) -> void:
 	if id == "casa_llega_lucas" and jugador:
 		jugador.bloquear_interaccion("casa_llamada", false)
+		_fuera_de_foco = false
+		if _valeria and _valeria.visible and _desde_cocina == Vector3.ZERO:
+			_valeria.call("desaparecer")
+
+
+# ----------------------------------------------------------
+#  Valeria en la casa
+#   - Al despertar, junto a la puerta del cuarto, de espaldas.
+#   - Durante la charla con Lucas (valeria_fuera_de_foco): si el jugador
+#     deja de mirar a Lucas, ella aparece donde mira; si vuelve a mirarlo,
+#     desaparece. "La culpa de Mateo vive en el espacio que Lucas no ocupa."
+#   - Con la linterna en la mano, en el marco de la puerta de la cocina.
+#     Cuando el jugador da un paso hacia ella, desaparece.
+# ----------------------------------------------------------
+func _poner_valeria(lugar: Vector3, mirar: bool, giro: float) -> void:
+	if _valeria == null:
+		_valeria = VALERIA.instantiate()
+		add_child(_valeria)
+	_valeria.set("mirar_al_jugador", mirar)
+	var marca := Marker3D.new()
+	add_child(marca)
+	marca.global_position = lugar
+	marca.rotation.y = giro
+	_valeria.call("aparecer", marca)
+	marca.queue_free()
+
+
+func _valeria_se_va_sin_que_la_vea() -> void:
+	if _valeria == null or not _valeria.visible:
+		return
+	while _valeria.visible and _jugador_la_ve(0.45):
+		await get_tree().process_frame
+	_valeria.call("desaparecer")
+
+
+func _jugador_la_ve(umbral: float) -> bool:
+	var cam: Camera3D = jugador.camera
+	var hacia := (_valeria.global_position + Vector3.UP * 1.3 - cam.global_position).normalized()
+	return (-cam.global_basis.z).dot(hacia) > umbral
+
+
+func _process(delta: float) -> void:
+	if _mirando_al_jugador and _acompanante and _acompanante.raiz:
+		var raiz: Node3D = _acompanante.raiz
+		raiz.mover(raiz.global_position, jugador.global_position - raiz.global_position, 3.0, delta)
+	_revisar_fuera_de_foco(delta)
+	# con la linterna en la mano: Valeria en la cocina (una vez)
+	if not _linterna_avisada and GameManager.has_flashlight:
+		_linterna_avisada = true
+		await get_tree().create_timer(1.2, false).timeout
+		Dialogos.avisar("linterna_recogida")
+	# en la cocina, al dar un paso hacia ella, ya no está
+	if _desde_cocina != Vector3.ZERO and _valeria and _valeria.visible:
+		var d0: float = _desde_cocina.distance_to(VALERIA_COCINA)
+		if jugador.global_position.distance_to(VALERIA_COCINA) < d0 - 0.6:
+			_valeria.call("desaparecer")
+			_desde_cocina = Vector3.ZERO
+
+
+func _revisar_fuera_de_foco(delta: float) -> void:
+	_espera_foco = maxf(_espera_foco - delta, 0.0)
+	if not _fuera_de_foco or not lucas.is_visible_in_tree():
+		return
+	var cam: Camera3D = jugador.camera
+	var adelante := -cam.global_basis.z
+	var a_lucas := (lucas.global_position + Vector3.UP * 1.5 - cam.global_position).normalized()
+	var mira_a_lucas := adelante.dot(a_lucas)
+	if _valeria and _valeria.visible:
+		if mira_a_lucas > 0.85:
+			_valeria.call("desaparecer")
+			_espera_foco = 2.5
+		return
+	if mira_a_lucas < 0.5 and _espera_foco <= 0.0:
+		# donde está mirando, a unos pasos, sin salir del cuarto (si ahí no entra,
+		# un poco más a un costado de la mirada)
+		var plano := Vector3(adelante.x, 0.0, adelante.z).normalized()
+		var pie := Vector3(jugador.global_position.x, -0.01, jugador.global_position.z)
+		for grados in [0, 20, -20, 35, -35]:
+			var dir := plano.rotated(Vector3.UP, deg_to_rad(grados))
+			var lugar: Vector3 = pie + dir * 2.2
+			lugar.x = clampf(lugar.x, CUARTO.position.x + 0.35, CUARTO.end.x - 0.35)
+			lugar.z = clampf(lugar.z, CUARTO.position.z + 0.35, CUARTO.end.z - 0.35)
+			lugar.y = -0.01
+			if lugar.distance_to(pie) > 1.3 and lugar.distance_to(lucas.global_position) > 1.0:
+				_poner_valeria(lugar, true, 0.0)
+				break
+
+
+# ----------------------------------------------------------
+#  Objetos: el celular (llamadas perdidas de Val), la foto de la
+#  heladera y el cuchillo de la mesada.
+# ----------------------------------------------------------
+func _preparar_objetos() -> void:
+	_inspeccion = Inspeccion.new()
+	add_child(_inspeccion)
+	# la foto, con un imán en la heladera (la misma de la escuela, del otro lado)
+	_foto_heladera = _interactuable("FotoHeladera", "Presiona E para mirar la foto", "mirar_foto", FOTO_HELADERA, Vector3(0.16, 0.14, 0.06))
+	var hoja := MeshInstance3D.new()
+	var plano := QuadMesh.new()
+	plano.size = Vector2(0.13, 0.095)
+	hoja.mesh = plano
+	_foto_material = StandardMaterial3D.new()
+	_foto_material.albedo_color = Color(0.82, 0.78, 0.7)
+	_foto_material.roughness = 0.7
+	hoja.material_override = _foto_material
+	_foto_heladera.add_child(hoja)
+	hoja.position = Vector3(0, 0, 0.002)
+	hoja.rotation.z = deg_to_rad(-4.0)
+	var iman := MeshInstance3D.new()
+	var cil := CylinderMesh.new()
+	cil.top_radius = 0.012
+	cil.bottom_radius = 0.012
+	cil.height = 0.008
+	iman.mesh = cil
+	var rojo := StandardMaterial3D.new()
+	rojo.albedo_color = Color(0.45, 0.12, 0.1)
+	iman.material_override = rojo
+	_foto_heladera.add_child(iman)
+	iman.position = Vector3(0, 0.04, 0.006)
+	iman.rotation.x = PI / 2.0
+	# el cuchillo, sobre la mesada
+	var cuchillo := _interactuable("Cuchillo", "Presiona E para mirar", "mirar_cuchillo", CUCHILLO, Vector3(0.32, 0.08, 0.12))
+	var acero := StandardMaterial3D.new()
+	acero.albedo_color = Color(0.62, 0.63, 0.65)
+	acero.metallic = 1.0
+	acero.roughness = 0.3
+	var mango := StandardMaterial3D.new()
+	mango.albedo_color = Color(0.1, 0.08, 0.07)
+	mango.roughness = 0.8
+	for parte in [[Vector3(0.2, 0.002, 0.032), Vector3(0.07, 0.001, 0.0), acero], [Vector3(0.11, 0.018, 0.024), Vector3(-0.085, 0.009, 0.0), mango]]:
+		var mi := MeshInstance3D.new()
+		var caja := BoxMesh.new()
+		caja.size = parte[0]
+		mi.mesh = caja
+		mi.material_override = parte[2]
+		cuchillo.add_child(mi)
+		mi.position = parte[1]
+	cuchillo.rotation.y = deg_to_rad(28.0)
+	# la foto se saca de antemano (render aparte) y se da vuelta: Mateo a la izquierda,
+	# Valeria en el medio y Lucas a la derecha, un paso afuera, mirando a Valeria
+	var foto := await FotoVieja.sacar(self)
+	if foto:
+		var img := foto.get_image()
+		img.flip_x()
+		_foto = ImageTexture.create_from_image(img)
+		_foto_material.albedo_texture = _foto
+		_foto_material.albedo_color = Color(1, 1, 1)
+
+
+func mirar_celular() -> void:
+	if not Dialogos.esta_activa():
+		Dialogos.iniciar("casa_telefono")
+
+
+func mirar_foto(_quien = null) -> void:
+	if not Dialogos.esta_activa():
+		Dialogos.iniciar("casa_foto")
+
+
+func mirar_cuchillo(_quien = null) -> void:
+	if not Dialogos.esta_activa():
+		Dialogos.iniciar("casa_cuchillo")
+
+
+func _inspeccionar(objeto: String) -> void:
+	match objeto:
+		"telefono":
+			_inspeccion.mostrar(null, "Llamadas perdidas",
+				"Val    23:41\nVal    23:52\nVal    00:07\nVal    00:19\n\n20/9. Hace tres años.")
+		"foto_heladera":
+			_inspeccion.mostrar(_foto, "Una foto en la heladera, sostenida con un imán.", "")
+		"cuchillo":
+			_inspeccion.mostrar(null, "Un cuchillo de cocina.", "Mateo lo agarra. Lo mira un segundo. Lo vuelve a dejar.")
+
+
+func _silencio(segundos: float) -> void:
+	var master := AudioServer.get_bus_index("Master")
+	var antes := AudioServer.get_bus_volume_db(master)
+	AudioServer.set_bus_volume_db(master, -40.0)
+	await get_tree().create_timer(segundos, false).timeout
+	create_tween().tween_method(func(v: float) -> void: AudioServer.set_bus_volume_db(master, v), -40.0, antes, 0.8)
+
+
+func _interactuable(nombre: String, texto: String, metodo: String, lugar: Vector3, tam: Vector3) -> StaticBody3D:
+	var cuerpo := StaticBody3D.new()
+	cuerpo.name = nombre
+	cuerpo.collision_layer = 4
+	cuerpo.collision_mask = 0
+	cuerpo.set_script(INTERACTUABLE)
+	cuerpo.set("texto", texto)
+	cuerpo.set("metodo", metodo)
+	add_child(cuerpo)
+	cuerpo.global_position = lugar
+	var forma := CollisionShape3D.new()
+	var caja := BoxShape3D.new()
+	caja.size = tam
+	forma.shape = caja
+	cuerpo.add_child(forma)
+	return cuerpo
 
 
 func _lucas_entra() -> void:
@@ -195,13 +429,6 @@ func _lugar_para_charlar(adentro: Vector3, y: float) -> Vector3:
 	lugar.z = clampf(lugar.z, CUARTO.position.z, CUARTO.end.z)
 	lugar.y = y
 	return lugar
-
-
-# Ya en el cuarto, se queda mirando a Mateo (gira despacio si él se mueve)
-func _process(delta: float) -> void:
-	if _mirando_al_jugador and _acompanante and _acompanante.raiz:
-		var raiz: Node3D = _acompanante.raiz
-		raiz.mover(raiz.global_position, jugador.global_position - raiz.global_position, 3.0, delta)
 
 
 # ----------------------------------------------------------

@@ -123,11 +123,20 @@ func sonar() -> void:
 
 # --- Interacción (la usa jugador.gd) ---
 func get_interaction_text() -> String:
-	return "Presiona E para atender" if sonando else ""
+	if sonando:
+		return "Presiona E para atender"
+	# antes de que suene se puede mirar (las llamadas perdidas de Val): lo maneja la escena
+	var escena := get_tree().current_scene
+	if _cuerpo.visible and escena and escena.has_method("mirar_celular"):
+		return "Presiona E para mirar el celular"
+	return ""
 
 
 func interact(_jugador) -> void:
 	if not sonando:
+		var escena := get_tree().current_scene
+		if _cuerpo.visible and escena and escena.has_method("mirar_celular"):
+			escena.call("mirar_celular")
 		return
 	sonando = false
 	_audio.stop()
