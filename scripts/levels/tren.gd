@@ -112,9 +112,93 @@ func _ready() -> void:
 	traqueteo.volume_db = volumen_traqueteo
 	traqueteo.play()
 	jugador.vibrar(vibracion_en_marcha)
+	_poner_campera()
 	if Engine.has_meta(POSTCREDITOS):
 		Engine.remove_meta(POSTCREDITOS)
 		_postcreditos()
+	else:
+		_poner_figura()
+
+
+# ----------------------------------------------------------
+#  La campera y la figura del fondo
+#  "Unos asientos adelante hay una campera colgada en el respaldo. El
+#  asiento está vacío. La campera es de Valeria." (tren_campera)
+#  "Alguien sentado de espaldas en el último asiento. El tren llega antes
+#  de que el jugador alcance el asiento." (tren_figura) Nunca se resuelve
+#  quién es: si el jugador llega cerca, las luces fallan y ya no está.
+# ----------------------------------------------------------
+const CAMPERA := Vector3(-1.33, 0.8, 3.4)       # sobre el respaldo del banco de la izquierda
+const FIGURA := Vector3(-0.98, 0.0, 7.35)       # el último asiento del otro extremo
+const INTERACTUABLE := preload("res://scripts/props/interactuable.gd")
+const MODELO_LUCAS := preload("res://models/characters/protas/lucas/lucas.glb")
+
+var _figura: Node3D
+var _figura_avisada := false
+
+
+func _poner_campera() -> void:
+	var cuerpo := StaticBody3D.new()
+	cuerpo.name = "Campera"
+	cuerpo.collision_layer = 4
+	cuerpo.collision_mask = 0
+	cuerpo.set_script(INTERACTUABLE)
+	cuerpo.set("texto", "Presiona E para tocar la campera")
+	cuerpo.set("metodo", "tocar_campera")
+	add_child(cuerpo)
+	cuerpo.global_position = CAMPERA
+	var forma := CollisionShape3D.new()
+	var caja := BoxShape3D.new()
+	caja.size = Vector3(0.3, 0.5, 0.5)
+	forma.shape = caja
+	cuerpo.add_child(forma)
+	var tela := StandardMaterial3D.new()
+	tela.albedo_color = Color(0.2, 0.09, 0.08)     # bordó apagado
+	tela.roughness = 0.95
+	# colgada: una mitad cae hacia el asiento y la otra hacia la pared, una manga suelta
+	for parte in [[Vector3(0.05, 0.42, 0.44), Vector3(0.07, -0.18, 0.0), -0.12],
+			[Vector3(0.05, 0.3, 0.42), Vector3(-0.06, -0.12, 0.0), 0.18],
+			[Vector3(0.12, 0.05, 0.46), Vector3(0.0, 0.03, 0.0), 0.0],
+			[Vector3(0.07, 0.36, 0.09), Vector3(0.1, -0.24, 0.24), -0.3]]:
+		var mi := MeshInstance3D.new()
+		var b := BoxMesh.new()
+		b.size = parte[0]
+		mi.mesh = b
+		mi.material_override = tela
+		cuerpo.add_child(mi)
+		mi.position = parte[1]
+		mi.rotation.z = parte[2]
+
+
+func tocar_campera(_quien = null) -> void:
+	if not Dialogos.esta_activa():
+		Dialogos.iniciar("tren_campera")
+
+
+func _poner_figura() -> void:
+	_figura = MODELO_LUCAS.instantiate()
+	_figura.name = "Figura"
+	add_child(_figura)
+	_figura.global_position = FIGURA
+	_figura.rotation.y = 0.45      # casi de espaldas al vagón
+	var oscuro := StandardMaterial3D.new()
+	oscuro.albedo_color = Color(0.045, 0.045, 0.05)
+	oscuro.roughness = 0.95
+	for m: MeshInstance3D in _figura.find_children("*", "MeshInstance3D", true, false):
+		m.material_override = oscuro
+	var ap := Gestos.preparar(_figura, LOCOMOCION_LUCAS)
+	ap.play("gestos/sentado")
+
+
+func _revisar_figura() -> void:
+	if _figura == null or not _figura.visible:
+		return
+	var p: Vector3 = jugador.global_position
+	if not _figura_avisada and p.z > 4.4 and not Dialogos.esta_activa():
+		_figura_avisada = true
+		Dialogos.iniciar("tren_figura")       # Lucas, desde su lugar: "¿A dónde vas?"
+	if p.distance_to(FIGURA + Vector3.UP) < 2.0:
+		_parpadear(func() -> void: _figura.visible = false)
 
 
 # ----------------------------------------------------------
@@ -172,6 +256,7 @@ func _postcreditos() -> void:
 
 
 func _process(delta: float) -> void:
+	_revisar_figura()
 	avance += velocidad_actual * delta
 	material_tunel.set_shader_parameter("avance", avance)
 	_mover_lamparas()
