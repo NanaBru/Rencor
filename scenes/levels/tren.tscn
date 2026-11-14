@@ -1,0 +1,222 @@
+[gd_scene format=3 uid="uid://cbqnmcvhc67l0"]
+
+[ext_resource type="Script" uid="uid://qimcvcxdiopc" path="res://scripts/levels/tren.gd" id="1_tren"]
+[ext_resource type="PackedScene" uid="uid://do0d81ybovc11" path="res://scenes/characters/jugador.tscn" id="2_jugador"]
+[ext_resource type="PackedScene" uid="uid://dgcarpdycefd1" path="res://models/characters/protas/amigo con animaciones y textura/amigo.glb" id="3_lucas"]
+[ext_resource type="PackedScene" path="res://scenes/characters/valeria.tscn" id="4_valeria"]
+[ext_resource type="PackedScene" uid="uid://b5qbgiv50g1qs" path="res://models/modelos organizados/via del tren/otra via del tren/metro.glb" id="5_metro"]
+[ext_resource type="Script" uid="uid://clhp5qujjr47d" path="res://scripts/dialogos/disparador_dialogo.gd" id="6_disparador"]
+[ext_resource type="AudioStream" uid="uid://b7a07cavjjjw6" path="res://audio/sfx/estacion de tren/tren 27s.mp3" id="7_traqueteo"]
+[ext_resource type="AudioStream" uid="uid://gorn04apfdra" path="res://audio/sfx/estacion de tren/frenadodeltren.mp3" id="8_frenado"]
+
+[sub_resource type="Environment" id="Environment_tren"]
+background_mode = 1
+ambient_light_source = 2
+ambient_light_color = Color(0.5, 0.55, 0.6, 1)
+ambient_light_energy = 0.06
+tonemap_mode = 2
+
+[sub_resource type="BoxMesh" id="BoxMesh_pared"]
+size = Vector3(0.2, 5.2, 120)
+
+[sub_resource type="Shader" id="Shader_tunel"]
+code = "shader_type spatial;
+
+// Paredes del túnel: concreto oscuro con juntas cada 1,5 m, cables y
+// manchas. El patrón avanza con 'avance' (los metros que hizo el tren),
+// así las paredes pasan a la misma velocidad que las lámparas.
+uniform float avance = 0.0;
+uniform vec3 color_base : source_color = vec3(0.075, 0.07, 0.066);
+// Donde está la estación de llegada (z del mundo) no hay pared derecha ni techo:
+// así se ve el andén. Sin estación, desde = hasta = 0.
+uniform float hueco_desde = 0.0;
+uniform float hueco_hasta = 0.0;
+
+varying vec3 pos_mundo;
+varying vec3 normal_mundo;
+
+void vertex() {
+	pos_mundo = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	normal_mundo = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+}
+
+float azar(vec2 p) {
+	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+float ruido(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(azar(i), azar(i + vec2(1.0, 0.0)), f.x),
+		mix(azar(i + vec2(0.0, 1.0)), azar(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+
+void fragment() {
+	if (pos_mundo.z > hueco_desde && pos_mundo.z < hueco_hasta && (pos_mundo.x > 0.5 || pos_mundo.y > 3.0)) {
+		discard;
+	}
+	float z = pos_mundo.z - avance;
+	bool pared = abs(normal_mundo.x) > 0.5;
+	vec2 p = pared ? vec2(z, pos_mundo.y) : vec2(z, pos_mundo.x);
+
+	float manchas = ruido(p * vec2(0.6, 1.4)) * 0.6 + ruido(p * 3.1) * 0.4;
+	float f = fract(z / 1.5);
+	float junta = 1.0 - smoothstep(0.0, 0.025, min(f, 1.0 - f));
+	float cables = 0.0;
+	if (pared) {
+		cables = max(1.0 - smoothstep(0.0, 0.018, abs(pos_mundo.y - 2.25)),
+			1.0 - smoothstep(0.0, 0.012, abs(pos_mundo.y - 2.38)));
+	}
+	vec3 color = color_base * (0.65 + 0.7 * manchas);
+	color *= 1.0 - 0.55 * junta;
+	color = mix(color, vec3(0.015), cables);
+	ALBEDO = color;
+	ROUGHNESS = 0.95;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tunel"]
+render_priority = 0
+shader = SubResource("Shader_tunel")
+shader_parameter/avance = 0.0
+shader_parameter/color_base = Color(0.075, 0.07, 0.066, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_techo"]
+size = Vector3(5.6, 0.2, 120)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_anden"]
+albedo_color = Color(0.42, 0.4, 0.37, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_anden"]
+material = SubResource("StandardMaterial3D_anden")
+size = Vector3(1.05, 0.2, 14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_anden"]
+size = Vector3(1.05, 0.2, 14)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pared_anden"]
+albedo_color = Color(0.56, 0.54, 0.5, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_pared_anden"]
+material = SubResource("StandardMaterial3D_pared_anden")
+size = Vector3(0.05, 3, 14)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lucas"]
+radius = 0.25
+height = 1.8
+
+[node name="Tren" type="Node3D" unique_id=389509597]
+script = ExtResource("1_tren")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1153973061]
+environment = SubResource("Environment_tren")
+
+[node name="Vagon" parent="." unique_id=636264485 instance=ExtResource("5_metro")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 6.384, 3.504, -29.28)
+
+[node name="LucesVagon" type="Node3D" parent="." unique_id=1281971066]
+
+[node name="Luz1" type="OmniLight3D" parent="LucesVagon" unique_id=41345600]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, -6)
+light_color = Color(0.88, 0.94, 1, 1)
+light_energy = 0.55
+omni_range = 7.0
+
+[node name="Luz2" type="OmniLight3D" parent="LucesVagon" unique_id=1034773460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+light_color = Color(0.88, 0.94, 1, 1)
+light_energy = 0.55
+shadow_enabled = true
+omni_range = 7.0
+
+[node name="Luz3" type="OmniLight3D" parent="LucesVagon" unique_id=2041882854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 6)
+light_color = Color(0.88, 0.94, 1, 1)
+light_energy = 0.55
+omni_range = 7.0
+
+[node name="Tunel" type="Node3D" parent="." unique_id=849949425]
+
+[node name="ParedDerecha" type="MeshInstance3D" parent="Tunel" unique_id=1749923849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 1.35, 0)
+mesh = SubResource("BoxMesh_pared")
+surface_material_override/0 = SubResource("ShaderMaterial_tunel")
+
+[node name="ParedIzquierda" type="MeshInstance3D" parent="Tunel" unique_id=1316570787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7, 1.35, 0)
+mesh = SubResource("BoxMesh_pared")
+surface_material_override/0 = SubResource("ShaderMaterial_tunel")
+
+[node name="Techo" type="MeshInstance3D" parent="Tunel" unique_id=1096983437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.95, 0)
+mesh = SubResource("BoxMesh_techo")
+surface_material_override/0 = SubResource("ShaderMaterial_tunel")
+
+[node name="Suelo" type="MeshInstance3D" parent="Tunel" unique_id=737386552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.25, 0)
+mesh = SubResource("BoxMesh_techo")
+surface_material_override/0 = SubResource("ShaderMaterial_tunel")
+
+[node name="Anden" type="Node3D" parent="." unique_id=293862134]
+
+[node name="Piso" type="StaticBody3D" parent="Anden" unique_id=1731319751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08, -0.1, 0)
+
+[node name="Malla" type="MeshInstance3D" parent="Anden/Piso" unique_id=1934333600]
+mesh = SubResource("BoxMesh_anden")
+
+[node name="Forma" type="CollisionShape3D" parent="Anden/Piso" unique_id=1949448730]
+shape = SubResource("BoxShape3D_anden")
+
+[node name="Pared" type="MeshInstance3D" parent="Anden" unique_id=832349697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.56, 1.5, 0)
+mesh = SubResource("BoxMesh_pared_anden")
+
+[node name="Luz1" type="OmniLight3D" parent="Anden" unique_id=1044304856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 2.5, -3.5)
+light_color = Color(1, 0.9, 0.76, 1)
+light_energy = 1.4
+omni_range = 6.0
+
+[node name="Luz2" type="OmniLight3D" parent="Anden" unique_id=365747085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 2.5, 3.5)
+light_color = Color(1, 0.9, 0.76, 1)
+light_energy = 1.4
+omni_range = 6.0
+
+[node name="Jugador" parent="." unique_id=666222649 instance=ExtResource("2_jugador")]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 0.5, 1.01, 0.5)
+
+[node name="Lucas" parent="." unique_id=661254981 instance=ExtResource("3_lucas")]
+transform = Transform3D(0, 0, 0.094, 0, 0.094, 0, -0.094, 0, 0, 0.8, 0, -0.42)
+
+[node name="ColisionLucas" type="StaticBody3D" parent="." unique_id=1563965509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.9, -0.42)
+
+[node name="Forma" type="CollisionShape3D" parent="ColisionLucas" unique_id=1908260533]
+shape = SubResource("CapsuleShape3D_lucas")
+
+[node name="Valeria" parent="." unique_id=1719892334 instance=ExtResource("4_valeria")]
+
+[node name="Lugares" type="Node3D" parent="." unique_id=262248897]
+
+[node name="ventana_tren" type="Marker3D" parent="Lugares" unique_id=143531743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95, 0, -0.87)
+
+[node name="fondo_vagon" type="Marker3D" parent="Lugares" unique_id=1833457849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0, -8.4)
+
+[node name="DialogoTren" type="Area3D" parent="." unique_id=1011597454]
+script = ExtResource("6_disparador")
+conversacion = "tren_charla"
+retraso = 4.0
+
+[node name="Traqueteo" type="AudioStreamPlayer" parent="." unique_id=506256919]
+stream = ExtResource("7_traqueteo")
+
+[node name="Frenado" type="AudioStreamPlayer" parent="." unique_id=1915008083]
+stream = ExtResource("8_frenado")
+volume_db = -4.0

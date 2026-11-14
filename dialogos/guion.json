@@ -112,18 +112,20 @@
       "titulo": "Escena 1 — Llega Lucas",
       "disparador": "evento:lucas_llega",
       "camara": "pesada",
-      "descripcion": "Conversación central de la escena 1. Las dos primeras opciones convergen.",
+      "descripcion": "Conversación central de la escena 1. Arranca cuando Mateo atiende el celular, que vibra en la mesa de noche: Lucas está afuera y pregunta si puede pasar. Las dos respuestas convergen (entra igual).",
       "inicio": "ca_201",
       "nodos": [
-        { "id": "ca_201", "tipo": "evento", "eventos": [{ "nombre": "notificacion_celular", "parametros": { "remitente": "Lucas", "texto": "Ya estoy afuera" } }], "siguiente": "ca_202" },
-        { "id": "ca_202", "tipo": "opciones", "tiempo_limite": 0, "opciones": [
+        { "id": "ca_201", "tipo": "evento", "camara": "libre", "eventos": [{ "nombre": "llamada_celular", "parametros": { "remitente": "Lucas" } }], "nota": "Mateo atiende. Es Lucas. Mientras habla por teléfono puede caminar por el cuarto.", "siguiente": "ca_203" },
+        { "id": "ca_203", "tipo": "linea", "personaje": "lucas", "camara": "libre", "texto": { "es": "¿Ya estás despierto? Estoy acá afuera." }, "acotacion": "Por teléfono. Tranquilo, casi divertido.", "siguiente": "ca_204" },
+        { "id": "ca_204", "tipo": "linea", "personaje": "lucas", "camara": "libre", "texto": { "es": "¿Puedo pasar?" }, "acotacion": "Por teléfono.", "siguiente": "ca_202" },
+        { "id": "ca_202", "tipo": "opciones", "camara": "libre", "tiempo_limite": 0, "opciones": [
           { "id": "ca_202_a", "texto": { "es": "Pasá, la puerta está abierta." }, "siguiente": "ca_210" },
           { "id": "ca_202_b", "texto": { "es": "No seas pesado, ya salgo." }, "siguiente": "ca_220" }
         ] },
-        { "id": "ca_210", "tipo": "evento", "eventos": [{ "nombre": "lucas_accion", "parametros": { "accion": "entrar_cuarto" } }], "nota": "Lucas entra. Tranquilo, sonriente, como si hubiera estado ahí mil veces.", "siguiente": "ca_211" },
+        { "id": "ca_210", "tipo": "evento", "camara": "libre", "eventos": [{ "nombre": "cortar_llamada", "parametros": {} }, { "nombre": "lucas_accion", "parametros": { "accion": "entrar_cuarto" } }], "nota": "Mateo corta. Lucas abre la puerta del cuarto y entra. Tranquilo, sonriente, como si hubiera estado ahí mil veces.", "siguiente": "ca_211" },
         { "id": "ca_211", "tipo": "linea", "personaje": "mateo", "texto": { "es": "¿Ya estás feliz? Hoy me dieron libre para salir. Más te vale que valga la pena." }, "eventos": [{ "nombre": "vista_nublada", "parametros": { "segundos": 1 } }], "siguiente": "ca_212" },
         { "id": "ca_212", "tipo": "evento", "eventos": [{ "nombre": "valeria_fuera_de_foco", "parametros": { "activo": true } }], "nota": "Si el jugador deja de mirar a Lucas, Valeria aparece detrás de él. Si vuelve a mirarlo, desaparece.", "siguiente": "ca_230" },
-        { "id": "ca_220", "tipo": "evento", "eventos": [{ "nombre": "lucas_accion", "parametros": { "accion": "entrar_cuarto" } }], "nota": "Lucas entra igual. Sonríe.", "siguiente": "ca_221" },
+        { "id": "ca_220", "tipo": "evento", "camara": "libre", "eventos": [{ "nombre": "cortar_llamada", "parametros": {} }, { "nombre": "lucas_accion", "parametros": { "accion": "entrar_cuarto" } }], "nota": "Mateo corta. Lucas entra igual. Sonríe.", "siguiente": "ca_221" },
         { "id": "ca_221", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Entrometido como siempre, ¿eh?" }, "siguiente": "ca_222" },
         { "id": "ca_222", "tipo": "linea", "personaje": "mateo", "texto": { "es": "Siempre fuiste así." }, "acotacion": "Con el cansancio afectuoso de alguien que conoce a otro desde siempre. Es una amistad real.", "siguiente": "ca_223" },
         { "id": "ca_223", "tipo": "evento", "eventos": [{ "nombre": "vista_nublada", "parametros": { "segundos": 1 } }, { "nombre": "valeria_fuera_de_foco", "parametros": { "activo": true } }], "siguiente": "ca_230" },
@@ -291,20 +293,20 @@
       "titulo": "Escena 4 — Conversación en el tren",
       "disparador": "al_entrar",
       "camara": "pesada",
-      "descripcion": "Lucas mira por la ventana. Pasa el túnel.",
+      "descripcion": "Mateo y Lucas parados uno al lado del otro junto a la puerta. Lucas mira por la ventana. Afuera, el túnel negro y las luces que pasan rápido. Valeria aparece dos veces: primero afuera de la ventana, después al fondo del vagón.",
       "inicio": "tr_201",
       "nodos": [
         { "id": "tr_201", "tipo": "linea", "personaje": "lucas", "texto": { "es": "¿Vos alguna vez le dijiste algo? A ella, digo." }, "acotacion": "Sin mirar a Mateo.", "siguiente": "tr_202" },
-        { "id": "tr_202", "tipo": "evento", "eventos": [{ "nombre": "esperar", "parametros": { "segundos": 2 } }], "siguiente": "tr_203" },
+        { "id": "tr_202", "tipo": "evento", "eventos": [{ "nombre": "valeria_aparece", "parametros": { "lugar": "ventana_tren" } }, { "nombre": "esperar", "parametros": { "segundos": 2 } }], "nota": "Silencio. Detrás de Lucas, del otro lado del vidrio, está Valeria en el túnel, mirándolos. Se queda a la par del tren mientras las luces pasan por detrás de ella.", "siguiente": "tr_203" },
         { "id": "tr_203", "tipo": "linea", "personaje": "lucas", "texto": { "es": "A mí me parece que ella lo sabía igual." }, "acotacion": "Casi para él mismo.", "nota": "El jugador no puede responder esta línea.", "siguiente": "tr_204" },
-        { "id": "tr_204", "tipo": "evento", "eventos": [{ "nombre": "esperar", "parametros": { "segundos": 6 } }], "nota": "Casi llegando.", "siguiente": "tr_205" },
+        { "id": "tr_204", "tipo": "evento", "eventos": [{ "nombre": "valeria_aparece", "parametros": { "lugar": "fondo_vagon" } }, { "nombre": "esperar", "parametros": { "segundos": 6 } }], "nota": "Casi llegando. Las luces del vagón parpadean: Valeria ya no está en la ventana. Está parada al fondo del vagón, quieta, mirándolos.", "siguiente": "tr_205" },
         { "id": "tr_205", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Cuando termine esto, creo que me voy de la ciudad." }, "pista": "Es un plan de escape. Lucas ya sabe cómo termina esta noche.", "siguiente": "tr_206" },
         { "id": "tr_206", "tipo": "opciones", "tiempo_limite": 0, "opciones": [
           { "id": "tr_206_a", "texto": { "es": "¿A dónde?" }, "siguiente": "tr_207" },
           { "id": "tr_206_b", "texto": { "es": "Bien." }, "acotacion": "Sin crueldad, solo cansancio.", "siguiente": "tr_207" }
         ] },
         { "id": "tr_207", "tipo": "linea", "personaje": "lucas", "texto": { "es": "No importa. Solo... lejos." }, "siguiente": "tr_208" },
-        { "id": "tr_208", "tipo": "evento", "eventos": [{ "nombre": "sonido", "parametros": { "nombre": "tren_frena" } }], "nota": "Pausa. El tren frena.", "siguiente": "tr_209" },
+        { "id": "tr_208", "tipo": "evento", "eventos": [{ "nombre": "sonido", "parametros": { "nombre": "tren_frena" } }, { "nombre": "valeria_desaparece", "parametros": {} }], "nota": "Pausa. El tren frena. Con el sacudón las luces parpadean y Valeria ya no está.", "siguiente": "tr_209" },
         { "id": "tr_209", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Ya llegamos." } }
       ]
     },

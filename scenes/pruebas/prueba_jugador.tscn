@@ -1,0 +1,345 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pruebas/prueba_jugador.gd" id="1_prueba"]
+[ext_resource type="PackedScene" uid="uid://do0d81ybovc11" path="res://scenes/characters/jugador.tscn" id="2_jugador"]
+[ext_resource type="PackedScene" uid="uid://bo1mi5rcgksmi" path="res://scenes/props/linterna.tscn" id="3_linterna"]
+[ext_resource type="Script" uid="uid://dms0pdxnnxjro" path="res://scripts/ui/linterna.gd" id="4_linterna_gd"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cielo"]
+sky_top_color = Color(0.3, 0.38, 0.52, 1)
+sky_horizon_color = Color(0.62, 0.64, 0.68, 1)
+ground_bottom_color = Color(0.18, 0.18, 0.2, 1)
+ground_horizon_color = Color(0.62, 0.64, 0.68, 1)
+
+[sub_resource type="Sky" id="Sky_cielo"]
+sky_material = SubResource("ProceduralSkyMaterial_cielo")
+
+[sub_resource type="Environment" id="Environment_prueba"]
+background_mode = 2
+sky = SubResource("Sky_cielo")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[sub_resource type="Shader" id="Shader_grilla"]
+code = "shader_type spatial;
+
+// Grilla de 1 m en coordenadas del mundo: sirve para ver si los pies patinan.
+uniform vec3 color_a : source_color = vec3(0.46, 0.47, 0.5);
+uniform vec3 color_b : source_color = vec3(0.4, 0.41, 0.44);
+uniform vec3 color_linea : source_color = vec3(0.28, 0.29, 0.31);
+
+varying vec3 pos_mundo;
+varying vec3 normal_mundo;
+
+void vertex() {
+	pos_mundo = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	normal_mundo = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+}
+
+void fragment() {
+	vec3 n = abs(normal_mundo);
+	vec2 p = n.y > 0.5 ? pos_mundo.xz : (n.x > n.z ? pos_mundo.zy : pos_mundo.xy);
+	vec2 celda = floor(p);
+	float tablero = mod(celda.x + celda.y, 2.0);
+	vec2 f = fract(p);
+	float linea = max(step(f.x, 0.015), step(f.y, 0.015));
+	ALBEDO = mix(mix(color_a, color_b, tablero), color_linea, linea);
+	ROUGHNESS = 0.9;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_grilla"]
+shader = SubResource("Shader_grilla")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_madera"]
+albedo_color = Color(0.36, 0.25, 0.16, 1)
+roughness = 0.8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0, 0, 0, 0.55)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="PruebaJugador" type="Node3D" unique_id=1406617131]
+script = ExtResource("1_prueba")
+
+[node name="Ambiente" type="WorldEnvironment" parent="." unique_id=1730144906]
+environment = SubResource("Environment_prueba")
+
+[node name="Sol" type="DirectionalLight3D" parent="." unique_id=1129462735]
+transform = Transform3D(0.819152, 0.439385, -0.368688, 0, 0.642788, 0.766044, 0.573576, -0.627507, 0.526541, 0, 8, 0)
+shadow_enabled = true
+directional_shadow_max_distance = 40.0
+
+[node name="Jugador" parent="." unique_id=1590112379 instance=ExtResource("2_jugador")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.001, 1)
+
+[node name="CamaraDebug" type="Camera3D" parent="." unique_id=1311529874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 4)
+
+[node name="Piso" type="CSGBox3D" parent="." unique_id=1838105546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(80, 1, 80)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="Escalones15" type="CSGCombiner3D" parent="." unique_id=1247789925]
+use_collision = true
+
+[node name="Escalon1" type="CSGBox3D" parent="Escalones15" unique_id=1093341761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.075, -3.16)
+size = Vector3(2.2, 0.15, 0.32)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="Escalon2" type="CSGBox3D" parent="Escalones15" unique_id=1093341762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.15, -3.48)
+size = Vector3(2.2, 0.3, 0.32)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="Escalon3" type="CSGBox3D" parent="Escalones15" unique_id=1093341763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.225, -3.8)
+size = Vector3(2.2, 0.45, 0.32)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="Escalon4" type="CSGBox3D" parent="Escalones15" unique_id=1093341764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.3, -4.12)
+size = Vector3(2.2, 0.6, 0.32)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="Escalon5" type="CSGBox3D" parent="Escalones15" unique_id=1093341765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.375, -4.44)
+size = Vector3(2.2, 0.75, 0.32)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="Escalon6" type="CSGBox3D" parent="Escalones15" unique_id=1093341766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.45, -4.76)
+size = Vector3(2.2, 0.9, 0.32)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="Escalon7" type="CSGBox3D" parent="Escalones15" unique_id=1093341767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.525, -5.08)
+size = Vector3(2.2, 1.05, 0.32)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="Escalon8" type="CSGBox3D" parent="Escalones15" unique_id=1093341768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.6, -5.4)
+size = Vector3(2.2, 1.2, 0.32)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="Arriba" type="CSGBox3D" parent="Escalones15" unique_id=1093341769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.6, -7.06)
+size = Vector3(2.2, 1.2, 3)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="Escalones10" type="CSGCombiner3D" parent="." unique_id=1247789926]
+use_collision = true
+
+[node name="Escalon1" type="CSGBox3D" parent="Escalones10" unique_id=1093341771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0.05, -3.15)
+size = Vector3(2.2, 0.1, 0.3)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="Escalon2" type="CSGBox3D" parent="Escalones10" unique_id=1093341772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0.1, -3.45)
+size = Vector3(2.2, 0.2, 0.3)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="Escalon3" type="CSGBox3D" parent="Escalones10" unique_id=1093341773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0.15, -3.75)
+size = Vector3(2.2, 0.3, 0.3)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="Escalon4" type="CSGBox3D" parent="Escalones10" unique_id=1093341774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0.2, -4.05)
+size = Vector3(2.2, 0.4, 0.3)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="Escalon5" type="CSGBox3D" parent="Escalones10" unique_id=1093341775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0.25, -4.35)
+size = Vector3(2.2, 0.5, 0.3)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="Escalon6" type="CSGBox3D" parent="Escalones10" unique_id=1093341776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0.3, -4.65)
+size = Vector3(2.2, 0.6, 0.3)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="Escalon7" type="CSGBox3D" parent="Escalones10" unique_id=1093341777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0.35, -4.95)
+size = Vector3(2.2, 0.7, 0.3)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="Escalon8" type="CSGBox3D" parent="Escalones10" unique_id=1093341778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0.4, -5.25)
+size = Vector3(2.2, 0.8, 0.3)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="Escalon9" type="CSGBox3D" parent="Escalones10" unique_id=1093341779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0.45, -5.55)
+size = Vector3(2.2, 0.9, 0.3)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="Escalon10" type="CSGBox3D" parent="Escalones10" unique_id=1093341780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0.5, -5.85)
+size = Vector3(2.2, 1, 0.3)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="Arriba" type="CSGBox3D" parent="Escalones10" unique_id=1093341781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0.5, -7.5)
+size = Vector3(2.2, 1, 3)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="Rampa15" type="CSGCombiner3D" parent="." unique_id=1247789927]
+use_collision = true
+
+[node name="Rampa" type="CSGBox3D" parent="Rampa15" unique_id=1093341791]
+transform = Transform3D(1, 0, 0, 0, 0.965926, -0.258819, 0, 0.258819, 0.965926, 5, 0.355, -4.905)
+size = Vector3(2.2, 0.3, 3.864)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="Arriba" type="CSGBox3D" parent="Rampa15" unique_id=1093341792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.5, -8.232)
+size = Vector3(2.2, 1, 3)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="Rampa30" type="CSGCombiner3D" parent="." unique_id=1247789928]
+use_collision = true
+
+[node name="Rampa" type="CSGBox3D" parent="Rampa30" unique_id=1093341793]
+transform = Transform3D(1, 0, 0, 0, 0.866025, -0.5, 0, 0.5, 0.866025, 8.5, 0.37, -3.941)
+size = Vector3(2.2, 0.3, 2)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="Arriba" type="CSGBox3D" parent="Rampa30" unique_id=1093341794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0.5, -6.232)
+size = Vector3(2.2, 1, 3)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="Caja" type="CSGBox3D" parent="." unique_id=1093341795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.225, 2.5)
+use_collision = true
+size = Vector3(1, 0.45, 1)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="Tunel" type="CSGCombiner3D" parent="." unique_id=1247789929]
+use_collision = true
+
+[node name="ParedIzquierda" type="CSGBox3D" parent="Tunel" unique_id=1093341796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 1.1, 7)
+size = Vector3(0.2, 2.2, 4)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="ParedDerecha" type="CSGBox3D" parent="Tunel" unique_id=1093341797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 1.1, 7)
+size = Vector3(0.2, 2.2, 4)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="Techo" type="CSGBox3D" parent="Tunel" unique_id=1093341798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 7)
+size = Vector3(2.6, 0.2, 4)
+material = SubResource("ShaderMaterial_grilla")
+
+[node name="Mesa" type="CSGBox3D" parent="." unique_id=1093341799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.4, -1.5)
+use_collision = true
+size = Vector3(0.8, 0.8, 0.5)
+material = SubResource("StandardMaterial3D_madera")
+
+[node name="Linterna" parent="." unique_id=1093341800 instance=ExtResource("3_linterna")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.85, -1.5)
+script = ExtResource("4_linterna_gd")
+
+[node name="Carteles" type="Node3D" parent="." unique_id=1093341801]
+
+[node name="Escalones15" type="Label3D" parent="Carteles" unique_id=1093341802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.9, -3)
+billboard = 1
+pixel_size = 0.004
+text = "Escalones de 15 cm"
+font_size = 40
+outline_size = 10
+
+[node name="Escalones10" type="Label3D" parent="Carteles" unique_id=1093341803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 1.9, -3)
+billboard = 1
+pixel_size = 0.004
+text = "Escalones de 10 cm"
+font_size = 40
+outline_size = 10
+
+[node name="Rampa15" type="Label3D" parent="Carteles" unique_id=1093341804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.9, -3)
+billboard = 1
+pixel_size = 0.004
+text = "Rampa de 15°"
+font_size = 40
+outline_size = 10
+
+[node name="Rampa30" type="Label3D" parent="Carteles" unique_id=1093341805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 1.9, -3)
+billboard = 1
+pixel_size = 0.004
+text = "Rampa de 30°"
+font_size = 40
+outline_size = 10
+
+[node name="Terreno" type="Label3D" parent="Carteles" unique_id=1093341806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -8.8)
+billboard = 1
+pixel_size = 0.004
+text = "Terreno irregular"
+font_size = 40
+outline_size = 10
+
+[node name="Tunel" type="Label3D" parent="Carteles" unique_id=1093341807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 5)
+billboard = 1
+pixel_size = 0.004
+text = "Túnel bajo: agachate (Ctrl o C)"
+font_size = 40
+outline_size = 10
+
+[node name="Linterna" type="Label3D" parent="Carteles" unique_id=1093341808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.35, -1.5)
+billboard = 1
+pixel_size = 0.004
+text = "Linterna: mirala y apretá E"
+font_size = 40
+outline_size = 10
+
+[node name="Caja" type="Label3D" parent="Carteles" unique_id=1093341809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.0, 2.5)
+billboard = 1
+pixel_size = 0.004
+text = "Saltá arriba (Espacio)"
+font_size = 40
+outline_size = 10
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1093341810]
+
+[node name="Panel" type="PanelContainer" parent="HUD" unique_id=1093341811]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -60.0
+offset_right = 470.0
+offset_bottom = -12.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margen" type="MarginContainer" parent="HUD/Panel" unique_id=1093341812]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="Texto" type="Label" parent="HUD/Panel/Margen" unique_id=1093341813]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "PRUEBA DEL JUGADOR"

@@ -4,19 +4,46 @@ extends CanvasLayer
 #  PANTALLA DE CARGA — RENCOR
 #  Autoload "Cargador". Para cambiar de escena usar siempre:
 #      Cargador.cambiar_escena("res://scenes/levels/xxx.tscn")
-#  Pone una pantalla negra con barra de progreso y carga la
-#  escena en segundo plano (ResourceLoader con hilos).
-#  Cada escena arranca su propio fade in desde negro, así que
-#  al terminar la pantalla se oculta sin animación.
+#
+#  Fondo negro con grano de película. Abajo a la izquierda aparece,
+#  de a poco, el nombre del lugar al que se va (LUGARES), como el
+#  rótulo de una película, con una línea fina debajo que se llena con
+#  la carga. La escena se carga en segundo plano (ResourceLoader con
+#  hilos). Si el lugar tiene nombre, se ve al menos MINIMO_CON_NOMBRE
+#  segundos para que se alcance a leer. Antes de cambiar, el rótulo se
+#  apaga; cada escena hace después su propio fade in desde negro.
 # ============================================================
 
-const VELOCIDAD_BARRA := 4.0   # qué tan rápido la barra alcanza el progreso real
+const Estilo = preload("res://scripts/ui/estilo.gd")
 
-var fondo        : ColorRect
-var barra        : ProgressBar
+## Nombre que se muestra al cargar cada escena. Las que no están, sin nombre.
+const LUGARES := {
+	"res://scenes/levels/oficina.tscn": "Oficina de maestros",
+	"res://scenes/levels/casa.tscn": "El cuarto de Mateo",
+	"res://scenes/levels/calle.tscn": "Camino a la estación",
+	"res://scenes/levels/estacion_de_tren.tscn": "La estación",
+	"res://scenes/levels/tren.tscn": "El tren",
+	"res://scenes/levels/patio_escuela.tscn": "La escuela",
+	"res://scenes/levels/escuela_por_dentro.tscn": "Los pasillos",
+}
+const MINIMO_CON_NOMBRE := 2.4    # segundos
+const APARECER := 0.7
+const DESAPARECER := 0.5
+const SUAVIDAD_LINEA := 4.0       # qué tan rápido la línea alcanza el progreso real
+
+var fondo: ColorRect
+var contenido: Control
+var lugar: Label
+var linea_fondo: ColorRect
+var linea: ColorRect
 var ruta_destino := ""
 var progreso_real := 0.0
-var cargando     := false
+var progreso_visto := 0.0
+var cargando := false
+var _inicio := 0.0
+var _minimo := 0.0
+var _tween: Tween
+
 
 func _ready() -> void:
 	layer = 99                               # por debajo del menú debug (100)
@@ -24,6 +51,7 @@ func _ready() -> void:
 	_construir_ui()
 	fondo.visible = false
 	set_process(false)
+	get_viewport().size_changed.connect(_ajustar)
 
 
 # ----------------------------------------------------------
@@ -41,8 +69,16 @@ func cambiar_escena(ruta: String) -> void:
 	cargando = true
 	ruta_destino = ruta
 	progreso_real = 0.0
-	barra.value = 0.0
+	progreso_visto = 0.0
+	lugar.text = LUGARES.get(ruta, "")
+	lugar.visible = lugar.text != ""
+	_minimo = MINIMO_CON_NOMBRE if lugar.visible else 0.0
+	_inicio = Time.get_ticks_msec() / 1000.0
+	_ajustar()
+	_poner_linea()
 	fondo.visible = true
+	contenido.modulate.a = 0.0
+	_animar(1.0, APARECER)
 	get_tree().paused = false
 	set_process(true)
 
@@ -64,22 +100,38 @@ func _process(delta: float) -> void:
 			_terminar()
 			return
 
-	barra.value = lerpf(barra.value, progreso_real * 100.0, clampf(delta * VELOCIDAD_BARRA, 0.0, 1.0))
+	progreso_visto = lerpf(progreso_visto, progreso_real, clampf(delta * SUAVIDAD_LINEA, 0.0, 1.0))
+	_poner_linea()
 
-	# Esperamos a que la barra llegue casi al final antes de cambiar
-	if estado == ResourceLoader.THREAD_LOAD_LOADED and barra.value > 98.0:
+	# Cambia cuando cargó, la línea llegó casi al final y el nombre se alcanzó a leer
+	var paso := Time.get_ticks_msec() / 1000.0 - _inicio
+	if estado == ResourceLoader.THREAD_LOAD_LOADED and progreso_visto > 0.985 and paso >= _minimo:
 		set_process(false)
-		barra.value = 100.0
-		var escena: PackedScene = ResourceLoader.load_threaded_get(ruta_destino)
-		get_tree().change_scene_to_packed(escena)
-		await get_tree().scene_changed
-		_terminar()
+		progreso_visto = 1.0
+		_poner_linea()
+		_cambiar()
+
+
+func _cambiar() -> void:
+	await _animar(0.0, DESAPARECER)
+	var escena: PackedScene = ResourceLoader.load_threaded_get(ruta_destino)
+	get_tree().change_scene_to_packed(escena)
+	await get_tree().scene_changed
+	_terminar()
 
 
 func _terminar() -> void:
 	set_process(false)
 	fondo.visible = false
 	cargando = false
+
+
+func _animar(alfa: float, segundos: float) -> void:
+	if _tween and _tween.is_valid():
+		_tween.kill()
+	_tween = create_tween()
+	_tween.tween_property(contenido, "modulate:a", alfa, segundos).set_trans(Tween.TRANS_SINE)
+	await _tween.finished
 
 
 # ----------------------------------------------------------
@@ -92,30 +144,46 @@ func _construir_ui() -> void:
 	fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(fondo)
 
-	var texto := Label.new()
-	texto.text = "Cargando..."
-	texto.modulate = Color(1, 1, 1, 0.6)
-	texto.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	texto.offset_left = -210
-	texto.offset_right = 210
-	texto.offset_top = -92
-	texto.offset_bottom = -68
-	texto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	fondo.add_child(texto)
+	var velo := Estilo.velo()
+	(velo.material as ShaderMaterial).set_shader_parameter("vineta", 0.0)
+	fondo.add_child(velo)
 
-	barra = ProgressBar.new()
-	barra.show_percentage = false
-	barra.custom_minimum_size = Vector2(420, 4)
-	barra.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	barra.offset_left = -210
-	barra.offset_right = 210
-	barra.offset_top = -60
-	barra.offset_bottom = -56
+	contenido = Control.new()
+	contenido.set_anchors_preset(Control.PRESET_FULL_RECT)
+	contenido.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fondo.add_child(contenido)
 
-	var estilo_fondo := StyleBoxFlat.new()
-	estilo_fondo.bg_color = Color(1, 1, 1, 0.08)
-	var estilo_relleno := StyleBoxFlat.new()
-	estilo_relleno.bg_color = Color(0.75, 0.1, 0.1, 0.9)  # rojo apagado
-	barra.add_theme_stylebox_override("background", estilo_fondo)
-	barra.add_theme_stylebox_override("fill", estilo_relleno)
-	fondo.add_child(barra)
+	lugar = Label.new()
+	contenido.add_child(lugar)
+
+	linea_fondo = ColorRect.new()
+	linea_fondo.color = Color(1, 1, 1, 0.12)
+	contenido.add_child(linea_fondo)
+
+	linea = ColorRect.new()
+	linea.color = Color(Estilo.COLOR_TEXTO, 0.75)
+	contenido.add_child(linea)
+
+
+# Abajo a la izquierda, con medidas pensadas para 1080 de alto
+func _ajustar() -> void:
+	if fondo == null:
+		return
+	var tam := get_viewport().get_visible_rect().size
+	var s := Estilo.escala(get_viewport())
+	var izquierda := roundf(tam.x * 0.085)
+	var t_lugar := roundi(46 * s)
+	Estilo.texto(lugar, t_lugar, Estilo.COLOR_TEXTO, 300, roundi(t_lugar * 0.08), true)
+	lugar.size = Vector2.ZERO
+	var base := tam.y * 0.86
+	lugar.position = Vector2(izquierda, base - t_lugar * 1.6)
+	var grosor := maxf(1.0, roundf(1.5 * s))
+	linea_fondo.position = Vector2(izquierda, base)
+	linea_fondo.size = Vector2(roundf(300 * s), grosor)
+	linea.position = linea_fondo.position
+	_poner_linea()
+
+
+func _poner_linea() -> void:
+	if linea_fondo:
+		linea.size = Vector2(linea_fondo.size.x * progreso_visto, linea_fondo.size.y)

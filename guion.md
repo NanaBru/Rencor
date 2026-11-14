@@ -81,19 +81,21 @@ PISTA: El jugador va a cargar esa imagen toda la noche. 'Mateo miró el cuchillo
 
 
 Llega Lucas
-* Suena el celular. Notificación: mensaje de Lucas — 'Ya estoy afuera'. *
+* Vibra el celular en la mesa de noche. Es Lucas. Mateo atiende. *
+LUCAS (por teléfono):  "¿Ya estás despierto? Estoy acá afuera."
+LUCAS (por teléfono):  "¿Puedo pasar?"
 El jugador tiene dos opciones de respuesta:
 ▸ 'Pasa, la puerta está abierta.'
 ▸ 'No seas pesado, ya salgo.'
 
 
 Si el jugador elige: 'Pasa, la puerta está abierta'
-* Lucas entra. Es tranquilo, sonriente, el tipo de persona que parece siempre tener todo bajo control. Su presencia en el cuarto es natural, como si hubiera estado ahí mil veces, porque lo ha estado. *
+* Mateo corta. Lucas abre la puerta del cuarto y entra. Es tranquilo, sonriente, el tipo de persona que parece siempre tener todo bajo control. Su presencia en el cuarto es natural, como si hubiera estado ahí mil veces, porque lo ha estado. *
 MATEO:  "¿Ya estás feliz? Hoy me dieron libre para salir. Más te vale que valga la pena."
 * La vista se nubla levemente. Negro por los bordes, un segundo. Vuelve a la normalidad. Esto pasa cada vez que Mateo menciona algo relacionado con ese período de su vida. *
 * Si el jugador deja de mirar a Lucas, Valeria aparece detrás de él, en alguna parte del cuarto. Siempre un poco afuera del foco. Si el jugador vuelve a mirar a Lucas, ella desaparece. *
 Si el jugador elige: 'No seas pesado, ya salgo'
-* Lucas entra igual. Sonríe. *
+* Mateo corta. Lucas entra igual. Sonríe. *
 LUCAS:  "Entrometido como siempre, ¿eh?"
 MATEO:  "Siempre fuiste así."
 * Dicho con el cansancio afectuoso de alguien que conoce a otra persona desde siempre. El jugador siente que esta es una amistad real y duradera. Eso es importante. *
@@ -245,9 +247,11 @@ La conversación en el tren
 LUCAS:  "¿Vos alguna vez le dijiste algo? A ella, digo."
 [sin mirar a Mateo]
 * Silencio. *
+* Detrás de Lucas, del otro lado del vidrio de la puerta, está Valeria en el túnel. Se queda a la par del tren mientras las luces pasan por detrás de ella. Mira a Mateo. Lucas, que mira por esa misma ventana, no la ve. *
 LUCAS:  "A mí me parece que ella lo sabía igual."
 [casi para él mismo]
 * El jugador no puede responder esa línea. Mateo no contesta. Lucas tampoco espera respuesta. *
+* Las luces del vagón parpadean. Valeria ya no está en la ventana: está parada al fondo del vagón, quieta, mirándolos. *
 * Casi llegando: *
 LUCAS:  "Cuando termine esto, creo que me voy de la ciudad."
 El jugador elige:
@@ -255,7 +259,7 @@ El jugador elige:
 ▸ 'Bien.' (sin crueldad, solo cansancio)
 LUCAS:  "No importa. Solo... lejos."
 [para ambas opciones]
-* Pausa. El tren frena. *
+* Pausa. El tren frena. Con el sacudón las luces parpadean y Valeria ya no está. *
 LUCAS:  "Ya llegamos."
 PISTA: 'Cuando termine esto' suena a cierre emocional. Es un plan de escape después de lo que va a hacer en la oficina. Lucas ya sabe cómo termina esta noche.
 

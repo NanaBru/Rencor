@@ -1,0 +1,128 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pruebas/prueba_dialogos.gd" id="1_prueba"]
+[ext_resource type="PackedScene" uid="uid://do0d81ybovc11" path="res://scenes/characters/jugador.tscn" id="2_jugador"]
+[ext_resource type="PackedScene" uid="uid://dgcarpdycefd1" path="res://models/characters/protas/amigo con animaciones y textura/amigo.glb" id="3_lucas"]
+[ext_resource type="Script" path="res://scripts/dialogos/disparador_dialogo.gd" id="4_disparador"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cielo"]
+sky_top_color = Color(0.3, 0.38, 0.52, 1)
+sky_horizon_color = Color(0.62, 0.64, 0.68, 1)
+ground_bottom_color = Color(0.18, 0.18, 0.2, 1)
+ground_horizon_color = Color(0.62, 0.64, 0.68, 1)
+
+[sub_resource type="Sky" id="Sky_cielo"]
+sky_material = SubResource("ProceduralSkyMaterial_cielo")
+
+[sub_resource type="Environment" id="Environment_prueba"]
+background_mode = 2
+sky = SubResource("Sky_cielo")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_piso"]
+albedo_color = Color(0.42, 0.42, 0.43, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_piso"]
+size = Vector3(40, 0.2, 40)
+
+[sub_resource type="BoxMesh" id="BoxMesh_piso"]
+material = SubResource("StandardMaterial3D_piso")
+size = Vector3(40, 0.2, 40)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_madera"]
+albedo_color = Color(0.36, 0.25, 0.16, 1)
+roughness = 0.8
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mesa"]
+size = Vector3(0.8, 0.8, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mesa"]
+material = SubResource("StandardMaterial3D_madera")
+size = Vector3(0.8, 0.8, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_telefono"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+roughness = 0.4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_telefono"]
+size = Vector3(0.3, 0.2, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_telefono"]
+material = SubResource("StandardMaterial3D_telefono")
+size = Vector3(0.08, 0.012, 0.16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_zona"]
+size = Vector3(3, 2.5, 3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_zona"]
+albedo_color = Color(0.3, 0.3, 0.31, 1)
+roughness = 1.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_zona"]
+material = SubResource("StandardMaterial3D_zona")
+size = Vector2(3, 3)
+
+[node name="PruebaDialogos" type="Node3D"]
+script = ExtResource("1_prueba")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_prueba")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.25, 0.433013, 0, 0.866025, 0.5, -0.5, -0.433013, 0.75, 0, 8, 0)
+light_energy = 0.9
+shadow_enabled = true
+
+[node name="Piso" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="Forma" type="CollisionShape3D" parent="Piso"]
+shape = SubResource("BoxShape3D_piso")
+
+[node name="Malla" type="MeshInstance3D" parent="Piso"]
+mesh = SubResource("BoxMesh_piso")
+
+[node name="Jugador" parent="." instance=ExtResource("2_jugador")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.01, 0)
+
+[node name="Lucas" parent="." instance=ExtResource("3_lucas")]
+transform = Transform3D(0.115, 0, 0, 0, 0.115, 0, 0, 0, 0.115, 0, 0, -3)
+
+[node name="Mesa" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.4, -1.5)
+
+[node name="Forma" type="CollisionShape3D" parent="Mesa"]
+shape = SubResource("BoxShape3D_mesa")
+
+[node name="Malla" type="MeshInstance3D" parent="Mesa"]
+mesh = SubResource("BoxMesh_mesa")
+
+[node name="DialogoTelefono" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.806, -1.5)
+script = ExtResource("4_disparador")
+conversacion = "casa_telefono"
+texto_interaccion = "Presiona E para agarrar el teléfono"
+
+[node name="Telefono" type="StaticBody3D" parent="DialogoTelefono"]
+collision_layer = 4
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="DialogoTelefono/Telefono"]
+shape = SubResource("BoxShape3D_telefono")
+
+[node name="Malla" type="MeshInstance3D" parent="DialogoTelefono/Telefono"]
+mesh = SubResource("BoxMesh_telefono")
+
+[node name="DialogoZona" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.25, 0)
+script = ExtResource("4_disparador")
+conversacion = "escuela_patio"
+
+[node name="Forma" type="CollisionShape3D" parent="DialogoZona"]
+shape = SubResource("BoxShape3D_zona")
+
+[node name="MarcaZona" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.005, 0)
+mesh = SubResource("PlaneMesh_zona")

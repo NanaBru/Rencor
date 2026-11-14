@@ -10,6 +10,7 @@ extends CanvasLayer
 # ============================================================
 
 const CARPETA_NIVELES := "res://scenes/levels"
+const CARPETA_PRUEBAS := "res://scenes/pruebas"
 const ESCENA_MENU     := "res://scenes/ui/menu_principal.tscn"
 
 var raiz           : CenterContainer
@@ -64,12 +65,14 @@ func _cerrar() -> void:
 func _ir_a(ruta: String) -> void:
 	raiz.visible = false
 	get_tree().paused = false
+	Dialogos.reiniciar()   # para volver a ver las conversaciones de la escena
 	Cargador.cambiar_escena(ruta)
 
 
 func _recargar() -> void:
 	raiz.visible = false
 	get_tree().paused = false
+	Dialogos.reiniciar()
 	get_tree().reload_current_scene()
 
 
@@ -100,9 +103,16 @@ func _construir_ui() -> void:
 	vbox.add_child(titulo)
 	vbox.add_child(HSeparator.new())
 
-	for ruta in _buscar_niveles():
+	for ruta in _buscar_escenas(CARPETA_NIVELES):
 		var nombre := ruta.get_file().get_basename().replace("_", " ").capitalize()
 		vbox.add_child(_crear_boton(nombre, _ir_a.bind(ruta)))
+
+	var pruebas := _buscar_escenas(CARPETA_PRUEBAS)
+	if not pruebas.is_empty():
+		vbox.add_child(HSeparator.new())
+		for ruta in pruebas:
+			var nombre := ruta.get_file().get_basename().replace("_", " ").capitalize()
+			vbox.add_child(_crear_boton(nombre, _ir_a.bind(ruta)))
 
 	vbox.add_child(HSeparator.new())
 	vbox.add_child(_crear_boton("Menú principal", _ir_a.bind(ESCENA_MENU)))
@@ -121,12 +131,12 @@ func _crear_boton(texto: String, accion: Callable) -> Button:
 	return boton
 
 
-# Lista los .tscn de scenes/levels (en un export aparecen como .tscn.remap)
-func _buscar_niveles() -> Array[String]:
-	var niveles: Array[String] = []
-	for archivo in DirAccess.get_files_at(CARPETA_NIVELES):
+# Lista los .tscn de una carpeta (en un export aparecen como .tscn.remap)
+func _buscar_escenas(carpeta: String) -> Array[String]:
+	var escenas: Array[String] = []
+	for archivo in DirAccess.get_files_at(carpeta):
 		var limpio := archivo.trim_suffix(".remap")
 		if limpio.ends_with(".tscn"):
-			niveles.append(CARPETA_NIVELES.path_join(limpio))
-	niveles.sort()
-	return niveles
+			escenas.append(carpeta.path_join(limpio))
+	escenas.sort()
+	return escenas

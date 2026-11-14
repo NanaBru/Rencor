@@ -8,7 +8,9 @@ Documentación viva del proyecto. Su objetivo es no perder contexto: qué es el 
 | [narrativa.md](narrativa.md) | Resumen del guion por escena y estado de implementación de cada una. El guion completo sigue en [`../guion.md`](../guion.md). |
 | [dialogos.md](dialogos.md) | Sistema de diálogos: formato de `dialogos/guion.json`, editor visual, doblaje y decisiones de diseño. |
 | [estado-tecnico.md](estado-tecnico.md) | Migración a Godot 4.7, errores y warnings de consola, bugs conocidos y deuda técnica. |
+| [pendientes.md](pendientes.md) | **Hoja de ruta**: lo que falta para cerrar la historia y darle vida al juego (diálogos vivos, modelos, ambientación, licencias). |
 | [changelog.md](changelog.md) | Registro de cambios, con fecha. |
+| [creditos.md](creditos.md) | Recursos de terceros (captura de movimiento, modelos, tipografías, sonidos) con autor y licencia, qué hay que acreditar y qué conviene reemplazar. |
 
 ## Reglas para mantener esto al día
 

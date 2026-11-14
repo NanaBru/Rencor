@@ -3156,7 +3156,6 @@ bind/27/pose = Transform3D(-1.5891694e-05, 1.647478e-05, 39.36911, 3.7636917e-05
 resource_name = "Take 001"
 length = 10.01
 loop_mode = 2
-
 tracks/0/type = "position_3d"
 tracks/0/imported = true
 tracks/0/enabled = true
@@ -12276,7 +12275,7 @@ script = ExtResource("20_h636r")
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("37_tm775")
-scene_to_load = "res://scenes/levels/patio_escuela.tscn"
+scene_to_load = "res://scenes/levels/tren.tscn"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Tren/AnimatableBody3D" unique_id=1599886883]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.14946, -2.6932883, 2.9245274)

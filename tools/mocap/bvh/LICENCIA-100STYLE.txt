@@ -1,0 +1,12 @@
+Captura de movimiento: The 100STYLE Dataset - Ian Mason
+https://www.ianxmason.com/100style
+Licencia: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Se puede usar en proyectos comerciales, siempre que se dé crédito.
+Hay que poner en los créditos del juego:
+  "The 100STYLE Dataset - Ian Mason" (CC BY 4.0)
+
+Archivos de esta carpeta: estilo "Neutral" (Neutral_FW, BW, SW, FR, BR, SR, ID, TR1), 60 fps.
+Las animaciones del juego (models/animaciones/) se generan a partir de ellos con
+tools/mocap/importar_mocap.gd: se recortan ciclos y se pasan al esqueleto de cada modelo.

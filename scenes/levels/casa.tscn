@@ -59,6 +59,7 @@
 [ext_resource type="Texture2D" uid="uid://cn4lhfimn6rf4" path="res://models/modelos organizados/casa/casa_102.png" id="86_3yt1o"]
 [ext_resource type="Texture2D" uid="uid://pb50lqnl1y3k" path="res://models/modelos organizados/casa/casa_103.png" id="87_wvfu0"]
 [ext_resource type="Script" uid="uid://b6uy3owncs221" path="res://scripts/levels/casa.gd" id="88_casa_script"]
+[ext_resource type="Script" path="res://scripts/props/celular.gd" id="89_celular"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_a0p00"]
 
@@ -2215,7 +2216,7 @@ skeleton = NodePath("")
 [node name="StaticBody3D" type="StaticBody3D" parent="Sketchfab_Scene/Sketchfab_model/Collada visual scene group" unique_id=739836840 groups=["door"]]
 collision_layer = 4
 script = ExtResource("51_u8piw")
-scene_to_load = "res://scenes/levels/estacion_de_tren.tscn"
+scene_to_load = "res://scenes/levels/calle.tscn"
 
 [node name="Material331" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/Collada visual scene group/StaticBody3D" unique_id=158134415]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 317.1656, -7.042491e-14)
@@ -2369,6 +2370,10 @@ visible = false
 material_override = SubResource("ShaderMaterial_fgaio")
 mesh = SubResource("ArrayMesh_kphvp")
 skeleton = NodePath("")
+
+[node name="Celular" type="StaticBody3D" parent="." unique_id=1838205517]
+transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.9659258, 2.15, 0.83, 4.36)
+script = ExtResource("89_celular")
 
 [editable path="CharacterBody3D"]
 [editable path="amigo"]

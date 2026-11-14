@@ -59,6 +59,7 @@
 [ext_resource type="Texture2D" uid="uid://b57hluqoptwas" path="res://models/modelos organizados/Escuela/puerta/otra puerta/door_metal_door_window_2.png" id="55_7ubxc"]
 [ext_resource type="Texture2D" uid="uid://ciy5mvxbuydeq" path="res://models/modelos organizados/Escuela/puerta/otra puerta/door_metal_door_window_3.png" id="56_b7txe"]
 [ext_resource type="Script" uid="uid://bpbbrwdy5by2r" path="res://scripts/ui/Puertas/Puerta Casa.gd" id="57_7ubxc"]
+[ext_resource type="Script" path="res://scripts/levels/patio_escuela.gd" id="90_patio"]
 [ext_resource type="Texture2D" uid="uid://b24gogal5q7vj" path="res://textures/puerta/pareddddd.png" id="57_h2cue"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0jsqy"]
@@ -2027,6 +2028,7 @@ size = Vector3(2.6429882, 1.2138062, 0.092063904)
 size = Vector3(1.7143021, 1, 0.19378662)
 
 [node name="PatioEscuela" type="Node3D" unique_id=1900366783]
+script = ExtResource("90_patio")
 
 [node name="CharacterBody3D" parent="." unique_id=1325944965 instance=ExtResource("1_yu6vy")]
 transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, -8.724024, 0.6890943, -2.579918)

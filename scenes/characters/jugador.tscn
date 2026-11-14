@@ -3,13 +3,12 @@
 [ext_resource type="Script" uid="uid://cfe15qc2dnhp" path="res://scripts/player/jugador.gd" id="1_iw742"]
 [ext_resource type="AudioStream" uid="uid://blqs7xw4jiilx" path="res://audio/sfx/puerta.mp3" id="2_65j3h"]
 [ext_resource type="PackedScene" uid="uid://cvj36tmsgp3bv" path="res://scenes/ui/LabelFPS.tscn" id="2_w28g1"]
+[ext_resource type="Script" path="res://scripts/player/cuerpo_procedural.gd" id="3_cuerpo"]
+[ext_resource type="PackedScene" uid="uid://bl11gdqdy02fw" path="res://models/characters/protas/mateo/mateo.glb" id="4_modelo"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w28g1"]
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_jugador"]
 radius = 0.4
 height = 2.002
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_65j3h"]
-radius = 0.2
 
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=565829474]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -38,11 +37,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74757123, 0)
 stream = ExtResource("2_65j3h")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=770823840]
-shape = SubResource("CapsuleShape3D_w28g1")
+shape = SubResource("CylinderShape3D_jugador")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D" unique_id=139764878]
-mesh = SubResource("CapsuleMesh_65j3h")
-skeleton = NodePath("../..")
+[node name="Cuerpo" type="Node3D" parent="." unique_id=1873459012 node_paths=PackedStringArray("camara", "luz")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.001, 0)
+script = ExtResource("3_cuerpo")
+camara = NodePath("../Camera3D")
+luz = NodePath("../Camera3D/SpotLight3D")
+
+[node name="Modelo" parent="Cuerpo" unique_id=1298734561 instance=ExtResource("4_modelo")]
+transform = Transform3D(-1.016, 0, 0, 0, 1.016, 0, 0, 0, -1.016, 0, 0, 0.1)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=879242788]
 

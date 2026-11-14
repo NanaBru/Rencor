@@ -1,195 +1,87 @@
 [gd_scene format=3 uid="uid://tclrns3h55hr"]
 
 [ext_resource type="Script" uid="uid://bnlbsq2sn70ji" path="res://scripts/ui/menu_principal.gd" id="1_menu"]
+[ext_resource type="PackedScene" path="res://models/modelos organizados/Escuela/sala de clases/1/old_abandoned_classroom.glb" id="2_aula"]
+[ext_resource type="Script" path="res://scripts/audio/viento.gd" id="3_viento"]
 
-[node name="MenuPrincipal" type="Control" unique_id=1883645838]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[sub_resource type="Environment" id="Environment_noche"]
+background_mode = 1
+background_color = Color(0.05, 0.06, 0.085, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.3, 0.36, 0.48, 1)
+ambient_light_energy = 0.2
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.045, 0.055, 0.075, 1)
+fog_density = 0.035
+
+[sub_resource type="StandardMaterial3D" id="Material_polvo"]
+transparency = 1
+albedo_color = Color(0.9, 0.9, 0.88, 0.45)
+roughness = 1.0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_polvo"]
+material = SubResource("Material_polvo")
+size = Vector2(0.006, 0.006)
+
+[node name="MenuPrincipal" type="Node"]
 script = ExtResource("1_menu")
 
-[node name="Background" type="ColorRect" parent="." unique_id=1576269936]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.02, 0.01, 0.01, 1)
+[node name="Mundo" type="Node3D" parent="."]
 
-[node name="VignetteRect" type="ColorRect" parent="." unique_id=1428955685]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0, 0, 0, 0)
+[node name="Aula" parent="Mundo" instance=ExtResource("2_aula")]
 
-[node name="Titulo" type="Label" parent="." unique_id=1798843642]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.18
-anchor_right = 0.5
-anchor_bottom = 0.18
-offset_left = -350.0
-offset_top = -60.0
-offset_right = 350.0
-offset_bottom = 60.0
-theme_override_colors/font_color = Color(0.85, 0.08, 0.08, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 4
-theme_override_constants/shadow_offset_y = 4
-theme_override_font_sizes/font_size = 96
-text = "RENCOR"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="Ambiente" type="WorldEnvironment" parent="Mundo"]
+environment = SubResource("Environment_noche")
 
-[node name="Subtitulo" type="Label" parent="." unique_id=217024941]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.32
-anchor_right = 0.5
-anchor_bottom = 0.32
-offset_left = -250.0
-offset_top = -20.0
-offset_right = 250.0
-offset_bottom = 20.0
-theme_override_colors/font_color = Color(0.55, 0.55, 0.55, 1)
-theme_override_font_sizes/font_size = 18
-text = "Presiona cualquier tecla para comenzar..."
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="Luna" type="DirectionalLight3D" parent="Mundo"]
+transform = Transform3D(-0.9333, 0.1974, -0.2999, 0, 0.8353, 0.5498, 0.359, 0.5131, -0.7796, 0, 2, 0)
+light_color = Color(0.68, 0.76, 0.95, 1)
+light_energy = 1.55
+shadow_enabled = true
+directional_shadow_max_distance = 30.0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=901887477]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.42
-anchor_right = 0.5
-anchor_bottom = 0.42
-offset_left = -140.0
-offset_right = 140.0
-offset_bottom = 220.0
-theme_override_constants/separation = 16
+[node name="Camara" type="Camera3D" parent="Mundo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, -3.6, 1.9)
+current = true
+fov = 60.0
 
-[node name="BtnJugar" type="Button" parent="VBoxContainer" unique_id=263267214]
-custom_minimum_size = Vector2(280, 48)
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "NUEVA PARTIDA"
+[node name="Recorrido" type="Node3D" parent="Mundo"]
 
-[node name="BtnContinuar" type="Button" parent="VBoxContainer" unique_id=1434027123]
-custom_minimum_size = Vector2(280, 48)
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "CONTINUAR"
+[node name="DesdeA" type="Marker3D" parent="Mundo/Recorrido"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, -3.6, 1.9)
 
-[node name="BtnOpciones" type="Button" parent="VBoxContainer" unique_id=677275333]
-custom_minimum_size = Vector2(280, 48)
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "OPCIONES"
+[node name="MiraA" type="Marker3D" parent="Mundo/Recorrido"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -3.75, -3)
 
-[node name="BtnSalir" type="Button" parent="VBoxContainer" unique_id=849967856]
-custom_minimum_size = Vector2(280, 48)
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "SALIR"
+[node name="DesdeB" type="Marker3D" parent="Mundo/Recorrido"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, -3.55, 2.5)
 
-[node name="PanelOpciones" type="Control" parent="." unique_id=27681054]
-visible = false
-modulate = Color(1, 1, 1, 0)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -250.0
-offset_top = -180.0
-offset_right = 250.0
-offset_bottom = 180.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="MiraB" type="Marker3D" parent="Mundo/Recorrido"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, -3.72, -2.6)
 
-[node name="PanelBG" type="ColorRect" parent="PanelOpciones" unique_id=1672342196]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.05, 0.02, 0.02, 0.97)
+[node name="Polvo" type="CPUParticles3D" parent="Mundo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -3.7, -0.3)
+amount = 260
+lifetime = 16.0
+preprocess = 16.0
+mesh = SubResource("QuadMesh_polvo")
+emission_shape = 3
+emission_box_extents = Vector3(3, 1.2, 2.6)
+direction = Vector3(0.3, 0.2, 0.1)
+spread = 180.0
+gravity = Vector3(0, -0.003, 0)
+initial_velocity_min = 0.004
+initial_velocity_max = 0.02
+scale_amount_min = 0.6
+scale_amount_max = 1.6
 
-[node name="VBox" type="VBoxContainer" parent="PanelOpciones" unique_id=1949917325]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 24.0
-offset_top = 20.0
-offset_right = -24.0
-offset_bottom = -20.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 20
+[node name="Viento" type="AudioStreamPlayer" parent="Mundo"]
+volume_db = -60.0
+script = ExtResource("3_viento")
 
-[node name="LblOpciones" type="Label" parent="PanelOpciones/VBox" unique_id=1660214070]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.85, 0.08, 0.08, 1)
-theme_override_font_sizes/font_size = 28
-text = "OPCIONES"
-horizontal_alignment = 1
-
-[node name="LblVol" type="Label" parent="PanelOpciones/VBox" unique_id=1518729671]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
-theme_override_font_sizes/font_size = 16
-text = "Volumen General"
-
-[node name="SliderVolumen" type="HSlider" parent="PanelOpciones/VBox" unique_id=7813028]
-custom_minimum_size = Vector2(0, 28)
-layout_mode = 2
-min_value = -40.0
-max_value = 6.0
-
-[node name="LblSens" type="Label" parent="PanelOpciones/VBox" unique_id=1056106070]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
-theme_override_font_sizes/font_size = 16
-text = "Sensibilidad del Ratón"
-
-[node name="SliderSensibilidad" type="HSlider" parent="PanelOpciones/VBox" unique_id=35007319]
-custom_minimum_size = Vector2(0, 28)
-layout_mode = 2
-min_value = 0.0001
-max_value = 0.003
-step = 0.0001
-value = 0.001
-
-[node name="BtnCerrar" type="Button" parent="PanelOpciones/VBox" unique_id=1091223564]
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-text = "CERRAR"
-
-[node name="FadeRect" type="ColorRect" parent="." unique_id=840154324]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0, 0, 0, 1)
-
-[node name="ParpadeoTimer" type="Timer" parent="." unique_id=249709622]
-wait_time = 0.8
-autostart = true
+[node name="Interfaz" type="CanvasLayer" parent="."]

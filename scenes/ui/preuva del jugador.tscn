@@ -1,4 +1,4 @@
-[gd_scene load_steps=52 format=4 uid="uid://bhqgutcbya3t8"]
+[gd_scene format=4 uid="uid://bhqgutcbya3t8"]
 
 [ext_resource type="Texture2D" uid="uid://c1r8trbvcvaba" path="res://models/modelos organizados/casa 13mb NO LO USO/apartment_floor_plan_0.png" id="1_6hn5w"]
 [ext_resource type="Texture2D" uid="uid://d1e6rbiv14eii" path="res://models/modelos organizados/casa 13mb NO LO USO/apartment_floor_plan_1.png" id="2_51n3o"]
@@ -477,89 +477,89 @@ background_energy_multiplier = 1.5
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_51n3o"]
 data = PackedVector3Array(1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, -1, 0, -1, 1, 0, -1)
 
-[node name="Node3D" type="Node3D"]
+[node name="Node3D" type="Node3D" unique_id=767599756]
 
-[node name="Sketchfab_Scene" type="Node3D" parent="."]
+[node name="Sketchfab_Scene" type="Node3D" parent="." unique_id=939383944]
 transform = Transform3D(1.06, 0, 0, 0, 1.06, 0, 0, 0, 1.06, 1.397, -2.569, -0.814)
 
-[node name="Sketchfab_model" type="Node3D" parent="Sketchfab_Scene"]
+[node name="Sketchfab_model" type="Node3D" parent="Sketchfab_Scene" unique_id=2035590340]
 transform = Transform3D(1, 0, 0, 0, 2.220446e-16, 1, 0, -1, 2.220446e-16, 0, 0, 0)
 
-[node name="USDRoot" type="Node3D" parent="Sketchfab_Scene/Sketchfab_model"]
+[node name="USDRoot" type="Node3D" parent="Sketchfab_Scene/Sketchfab_model" unique_id=1939756167]
 transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, 0, 0)
 
-[node name="model" type="Node3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot"]
+[node name="model" type="Node3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot" unique_id=246051065]
 
-[node name="Geom" type="Node3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot/model"]
+[node name="Geom" type="Node3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot/model" unique_id=2100577745]
 
-[node name="skpC0CF__USDInstance_1" type="Node3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot/model/Geom"]
+[node name="skpC0CF__USDInstance_1" type="Node3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot/model/Geom" unique_id=1329671408]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -293.84634, 0, 290.74225)
 
-[node name="FrontSide_0" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot/model/Geom/skpC0CF__USDInstance_1"]
+[node name="FrontSide_0" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot/model/Geom/skpC0CF__USDInstance_1" unique_id=980459544]
 mesh = SubResource("ArrayMesh_b38cb")
 skeleton = NodePath("")
 
-[node name="FrontSide_1" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot/model/Geom/skpC0CF__USDInstance_1"]
+[node name="FrontSide_1" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot/model/Geom/skpC0CF__USDInstance_1" unique_id=1425404009]
 mesh = SubResource("ArrayMesh_f5coh")
 skeleton = NodePath("")
 
-[node name="FrontSide_2" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot/model/Geom/skpC0CF__USDInstance_1"]
+[node name="FrontSide_2" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot/model/Geom/skpC0CF__USDInstance_1" unique_id=544976121]
 mesh = SubResource("ArrayMesh_ad6bq")
 skeleton = NodePath("")
 
-[node name="FrontSide_3" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot/model/Geom/skpC0CF__USDInstance_1"]
+[node name="FrontSide_3" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot/model/Geom/skpC0CF__USDInstance_1" unique_id=1828786778]
 mesh = SubResource("ArrayMesh_5e7dx")
 skeleton = NodePath("")
 
-[node name="FrontSide_4" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot/model/Geom/skpC0CF__USDInstance_1"]
+[node name="FrontSide_4" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot/model/Geom/skpC0CF__USDInstance_1" unique_id=154191651]
 mesh = SubResource("ArrayMesh_vlyct")
 skeleton = NodePath("")
 
-[node name="FrontSide_5" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot/model/Geom/skpC0CF__USDInstance_1"]
+[node name="FrontSide_5" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot/model/Geom/skpC0CF__USDInstance_1" unique_id=936328026]
 mesh = SubResource("ArrayMesh_s2hlc")
 skeleton = NodePath("")
 
-[node name="FrontSide_6" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot/model/Geom/skpC0CF__USDInstance_1"]
+[node name="FrontSide_6" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot/model/Geom/skpC0CF__USDInstance_1" unique_id=176548077]
 mesh = SubResource("ArrayMesh_28vbb")
 skeleton = NodePath("")
 
-[node name="FrontSide_7" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot/model/Geom/skpC0CF__USDInstance_1"]
+[node name="FrontSide_7" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot/model/Geom/skpC0CF__USDInstance_1" unique_id=622717521]
 mesh = SubResource("ArrayMesh_mdw0q")
 skeleton = NodePath("")
 
-[node name="FrontSide_8" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot/model/Geom/skpC0CF__USDInstance_1"]
+[node name="FrontSide_8" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot/model/Geom/skpC0CF__USDInstance_1" unique_id=17841234]
 mesh = SubResource("ArrayMesh_58blr")
 skeleton = NodePath("")
 
-[node name="FrontSide_9" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot/model/Geom/skpC0CF__USDInstance_1"]
+[node name="FrontSide_9" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot/model/Geom/skpC0CF__USDInstance_1" unique_id=1581521124]
 mesh = SubResource("ArrayMesh_mvdax")
 skeleton = NodePath("")
 
-[node name="BackSide_0" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot/model/Geom/skpC0CF__USDInstance_1"]
+[node name="BackSide_0" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot/model/Geom/skpC0CF__USDInstance_1" unique_id=1341562219]
 mesh = SubResource("ArrayMesh_mk5pg")
 skeleton = NodePath("")
 
-[node name="BackSide_02" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot/model/Geom/skpC0CF__USDInstance_1"]
+[node name="BackSide_02" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/USDRoot/model/Geom/skpC0CF__USDInstance_1" unique_id=889392430]
 mesh = SubResource("ArrayMesh_qph6e")
 skeleton = NodePath("")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1184233592]
 transform = Transform3D(1, 0, 0, 0, 0.037079703, 0.99931234, 0, -0.99931234, 0.037079703, -3.5801067, 5.0590057, -2.256986)
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=620529383]
 environment = SubResource("Environment_51n3o")
 
-[node name="CharacterBody3D" parent="." instance=ExtResource("12_7uwtk")]
+[node name="CharacterBody3D" parent="." unique_id=938150502 instance=ExtResource("12_7uwtk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.672, 1.15, -5.836)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1585898251]
 transform = Transform3D(24.095, 0, 0, 0, 24.095, 0, 0, 0, 24.095, 0, 0, 0)
 mesh = SubResource("PlaneMesh_0d8jb")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D"]
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=1732008335]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=1656817044]
 shape = SubResource("ConcavePolygonShape3D_51n3o")
 
-[node name="Linterna" parent="." instance=ExtResource("13_51n3o")]
+[node name="Linterna" parent="." unique_id=988116395 instance=ExtResource("13_51n3o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6943805, 0.6244707, 0)
