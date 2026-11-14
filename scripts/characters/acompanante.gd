@@ -4,7 +4,7 @@ extends Node
 #  ACOMPAÑANTE — Lucas caminando con el jugador por un recorrido
 #
 #  La versión reutilizable de lo que hace calle.gd: toma el modelo
-#  de Lucas (amigo.glb), lo mete en un CuerpoProcedural (captura de
+#  de Lucas (lucas.glb), lo mete en un CuerpoProcedural (captura de
 #  movimiento, pasitos al girar, pies en el piso) y lo lleva por una
 #  lista de puntos, un paso adelante del jugador y a su propio ritmo:
 #   - si el jugador se queda, sigue unos metros, frena y lo espera
@@ -25,7 +25,7 @@ extends Node
 signal llego(indice: int)
 
 const NPC_CAMINANTE := preload("res://scripts/characters/npc_caminante.gd")
-const LOCOMOCION := preload("res://models/animaciones/locomocion_amigo.res")
+const LOCOMOCION := preload("res://models/animaciones/locomocion_lucas.res")
 
 const PASO := 1.3                 # m/s: su ritmo
 const PASO_APURADO := 2.2
@@ -74,6 +74,8 @@ func preparar(modelo: Node3D, el_jugador: Node3D, puntos: Array, datos: Array = 
 		padre.remove_child(modelo)
 	cuerpo.add_child(modelo)
 	modelo.transform = Transform3D(Basis(Vector3.UP, PI).scaled(Vector3.ONE * escala), Vector3.ZERO)
+	# parado usa el AnimationPlayer del modelo: el reposo y los gestos de los diálogos
+	Gestos.preparar(modelo, LOCOMOCION)
 	raiz.add_child(cuerpo)
 	get_parent().add_child(raiz)
 	cambiar_recorrido(puntos, datos)

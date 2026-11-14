@@ -19,8 +19,8 @@ extends Node3D
 # ============================================================
 
 const MODELO_MATEO := preload("res://models/characters/protas/mateo/mateo.glb")
-const MODELO_LUCAS := preload("res://models/characters/protas/amigo con animaciones y textura/amigo.glb")
-const ANIMACIONES_LUCAS := preload("res://models/animaciones/locomocion_amigo.res")
+const MODELO_LUCAS := preload("res://models/characters/protas/lucas/lucas.glb")
+const ANIMACIONES_LUCAS := preload("res://models/animaciones/locomocion_lucas.res")
 const LLAVE := preload("res://models/props/llave_deposito.glb")
 const SANGRE := preload("res://materials/sangre.gdshader")
 const Respiracion := preload("res://scripts/audio/respiracion.gd")
@@ -41,7 +41,7 @@ func _enter_tree() -> void:
 	var cuerpo_jugador = get_node_or_null("Jugador/Cuerpo")
 	if cuerpo_jugador:
 		cuerpo_jugador.otro_modelo = MODELO_LUCAS
-		cuerpo_jugador.escala_otro_modelo = 0.0964
+		cuerpo_jugador.escala_otro_modelo = 1.04   # Lucas mide 1,76 m: así los ojos quedan a la altura de la cámara de Mateo
 		cuerpo_jugador.animaciones_otro_modelo = ANIMACIONES_LUCAS
 
 

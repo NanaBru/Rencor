@@ -33,12 +33,13 @@ const FPS := 30.0
 const SUAVIZADO := 0.4   # s: suavizado del recorrido de la cadera (saca el balanceo de cada paso)
 
 const OBJETIVOS := [
-	{"modelo": "res://models/characters/protas/amigo con animaciones y textura/amigo.glb",
-	 "salida": "res://models/animaciones/locomocion_amigo.res"},
 	{"modelo": "res://models/characters/protas/mateo/mateo.glb",
 	 "salida": "res://models/animaciones/locomocion_mateo.res"},
 	{"modelo": "res://models/characters/protas/valeria/valeria.glb",
-	 "salida": "res://models/animaciones/locomocion_valeria.res"},
+	 "salida": "res://models/animaciones/locomocion_valeria.res",
+	 "abrir_brazos": 6.0, "adelantar_brazos": 6.0},   # hombros angostos y más cadera
+	{"modelo": "res://models/characters/protas/lucas/lucas.glb",
+	 "salida": "res://models/animaciones/locomocion_lucas.res"},
 ]
 
 # Frames útiles de cada archivo (Frame_Cuts.csv del dataset: saca las poses T del principio y el final)
@@ -95,7 +96,7 @@ const DIRECCIONES := {
 # Solo brazos y piernas se alinean con la pose de reposo de la captura. La columna, el
 # cuello, la cabeza, las manos y los pies conservan la postura del modelo (si no, por
 # ejemplo, un modelo con la cabeza un poco adelantada la tendría tirada para atrás).
-const ALINEADOS := ["LeftShoulder", "LeftArm", "LeftForeArm", "LeftHand", "RightShoulder", "RightArm",
+const ALINEADOS := ["LeftArm", "LeftForeArm", "LeftHand", "RightArm",
 	"RightForeArm", "RightHand", "LeftUpLeg", "LeftLeg", "RightUpLeg", "RightLeg"]
 
 const PREFIJOS := ["mixamorig_", "mixamorig:", "mixamorig1_", ""]
@@ -512,7 +513,7 @@ func _global(b: Bvh, locales: Array, j: int) -> Quaternion:
 # ----------------------------------------------------------
 #  Modelo de destino
 # ----------------------------------------------------------
-func _preparar_objetivo(ruta: String, b: Bvh) -> Dictionary:
+func _preparar_objetivo(ruta: String, b: Bvh, ajustes: Dictionary = {}) -> Dictionary:
 	var escena := (load(ruta) as PackedScene).instantiate()
 	var sk: Skeleton3D = escena.find_children("*", "Skeleton3D", true, false)[0]
 	var reproductores := escena.find_children("*", "AnimationPlayer", true, false)
@@ -624,6 +625,32 @@ func _preparar_objetivo(ruta: String, b: Bvh) -> Dictionary:
 		"k": alto_t / alto_s, "suelo": suelo, "cadera": cadera, "alto_s": alto_s}
 	for i in n:
 		info["nombres"].append(sk.get_bone_name(i))
+
+	# Ajuste de brazos por modelo (abrir / adelantar, en grados), sobre toda la cadena del
+	# brazo. Sirve para cuerpos más angostos o con más cadera que la persona capturada: los
+	# brazos de la captura les quedarían metidos en la cadera o atrás de la espalda.
+	var extra: Array[Quaternion] = []
+	extra.resize(n)
+	extra.fill(Quaternion.IDENTITY)
+	var abrir := deg_to_rad(float(ajustes.get("abrir_brazos", 0.0)))
+	var adelantar := deg_to_rad(float(ajustes.get("adelantar_brazos", 0.0)))
+	if abrir != 0.0 or adelantar != 0.0:
+		var izq := giro * izquierda
+		var abajo := -arriba
+		var s_abrir := signf(frente_escena.cross(abajo).dot(izq))
+		var s_adelantar := signf(izq.cross(abajo).dot(frente_escena))
+		for lado in [["LeftArm", 1.0], ["RightArm", -1.0]]:
+			var raiz_brazo: int = hueso.call(lado[0])
+			if raiz_brazo == -1:
+				continue
+			var q := Quaternion(izq, adelantar * s_adelantar) * Quaternion(frente_escena, abrir * s_abrir * lado[1])
+			for i in n:
+				var j := i
+				while j != -1 and j != raiz_brazo:
+					j = padre[j]
+				if j == raiz_brazo:
+					extra[i] = q
+	info["extra"] = extra
 	print("  esqueleto en '%s', %d huesos, escala captura→modelo %.4f" % [ruta_esqueleto, n, info["k"]])
 	escena.free()
 	return info
@@ -647,7 +674,7 @@ func _retargetear(b: Bvh, pose: Array, obj: Dictionary) -> Array:
 		var f: int = obj["fuente"][i]
 		var p: int = obj["padre"][i]
 		if f >= 0:
-			g_t[i] = giro * qm * g_s[f] * qm.inverse() * obj["alinear"][i] * obj["rt"][i]
+			g_t[i] = obj["extra"][i] * giro * qm * g_s[f] * qm.inverse() * obj["alinear"][i] * obj["rt"][i]
 		else:
 			g_t[i] = (g_t[p] if p >= 0 else giro) * obj["rest_local"][i]
 	var l_t: Array[Quaternion] = []
@@ -724,7 +751,7 @@ func _init() -> void:
 	for objetivo in OBJETIVOS:
 		print("Modelo ", objetivo["modelo"])
 		var cualquiera: Bvh = archivos.values()[0]
-		var obj := _preparar_objetivo(objetivo["modelo"], cualquiera)
+		var obj := _preparar_objetivo(objetivo["modelo"], cualquiera, objetivo)
 		var biblioteca := AnimationLibrary.new()
 		for clip in CLIPS:
 			if not tramos.has(clip[0]):

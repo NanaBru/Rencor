@@ -18,7 +18,7 @@ extends Node3D
 # ============================================================
 
 const Acompanante := preload("res://scripts/characters/acompanante.gd")
-const MODELO_LUCAS := preload("res://models/characters/protas/amigo con animaciones y textura/amigo.glb")
+const MODELO_LUCAS := preload("res://models/characters/protas/lucas/lucas.glb")
 const LLAVE := preload("res://models/props/llave_deposito.glb")
 const INTERACTUABLE := preload("res://scripts/props/interactuable.gd")
 const SONIDO_PUERTA := preload("res://audio/sfx/puerta.mp3")
@@ -183,7 +183,7 @@ func _llega_lucas() -> void:
 	_sonido_puerta.play()   # pasos, la puerta
 	_lucas = MODELO_LUCAS.instantiate()
 	_lucas.name = "Lucas"
-	_lucas.scale = Vector3.ONE * 0.094
+	_lucas.scale = Vector3.ONE
 	add_child(_lucas)
 	var p: Vector3 = jugador.global_position
 	var piso := _piso(PUERTA_SALA)
@@ -195,7 +195,7 @@ func _llega_lucas() -> void:
 	var puntos: Array[Vector3] = [piso, destino]
 	_acompanante.preparar(_lucas, jugador, puntos)
 	_acompanante.guiar = false
-	Dialogos.registrar_personaje("lucas", _lucas, "CharacterArmature|Waiting_Idle")
+	Dialogos.registrar_personaje("lucas", _lucas, Gestos.REPOSO)
 	while _acompanante.falta() > 0.05:
 		await get_tree().process_frame
 	# frente a Mateo; la confesión

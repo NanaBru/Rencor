@@ -13,8 +13,8 @@ extends Node3D
 #  I                 cambia el idioma (es / en)
 # ============================================================
 
-const REPOSO := "CharacterArmature|Waiting_Idle"
-const CAMINAR := "CharacterArmature|Walking"
+const REPOSO := Gestos.REPOSO
+const CAMINAR := "loco/caminar_adelante"
 const VELOCIDAD_LUCAS := 1.1
 
 @onready var lucas: Node3D = $Lucas
@@ -31,6 +31,7 @@ var anim: AnimationPlayer
 
 func _ready() -> void:
 	Dialogos.reiniciar()
+	Gestos.preparar(lucas, preload("res://models/animaciones/locomocion_lucas.res"))
 	Dialogos.registrar_personaje("lucas", lucas, REPOSO)
 	Dialogos.evento.connect(_al_evento)
 	ids = Dialogos.lista_conversaciones()

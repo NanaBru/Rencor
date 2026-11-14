@@ -28,7 +28,7 @@
 [ext_resource type="Texture2D" uid="uid://bw2y78u32cdb5" path="res://textures/personaje/cara sensurada/cara sensurada.png" id="57_bx5s6"]
 [ext_resource type="Texture2D" uid="uid://bsf813r0id1ln" path="res://models/modelos organizados/casa/casa_67.png" id="57_hhcmp"]
 [ext_resource type="Shader" uid="uid://80ep3li0lvf7" path="res://textures/personaje/shaders personajes/cara sensurada.gdshader" id="57_q8hib"]
-[ext_resource type="PackedScene" uid="uid://dgcarpdycefd1" path="res://models/characters/protas/amigo con animaciones y textura/amigo.glb" id="58_q8hib"]
+[ext_resource type="PackedScene" path="res://models/characters/protas/lucas/lucas.glb" id="58_q8hib"]
 [ext_resource type="Texture2D" uid="uid://22ky4tn20j3l" path="res://models/modelos organizados/casa/casa_69.png" id="58_scifn"]
 [ext_resource type="Texture2D" uid="uid://b4hd758vwkv8f" path="res://models/modelos organizados/casa/casa_70.png" id="59_8ucys"]
 [ext_resource type="Texture2D" uid="uid://0ql5qfhul1ew" path="res://models/modelos organizados/casa/casa_71.png" id="60_0vhhh"]
@@ -2288,92 +2288,11 @@ script = ExtResource("53_u8piw")
 
 [node name="Node3D" type="Node3D" parent="." unique_id=2012285457]
 
-[node name="amigo" parent="." unique_id=1449570276 instance=ExtResource("58_q8hib")]
-transform = Transform3D(0.113862604, 0, -0.01613409, 0, 0.115, 0, 0.01613409, 0, 0.113862604, 1.2212744, -0.010482378, -2.2910507)
-
-[node name="Skeleton3D" parent="amigo/CharacterArmature" parent_id_path=PackedInt32Array(1449570276, 1970955222) index="0" unique_id=2020077451]
-bones/0/position = Vector3(0.11255121, 1.4578397, -1114.5367)
-bones/0/rotation = Quaternion(0.72666395, 0.056799382, -0.008731401, -0.6845854)
-bones/1/position = Vector3(-2.4778142e-06, 101.352066, -10.08691)
-bones/1/rotation = Quaternion(-0.021846738, 0.0111885425, 0.02758061, 0.9993182)
-bones/2/position = Vector3(-3.7157279e-06, 118.82857, -1.0304928e-05)
-bones/2/rotation = Quaternion(0.010091027, 0.0014669657, 0.01379242, 0.9998529)
-bones/3/position = Vector3(-1.3946513e-07, 135.80307, 1.9974157e-05)
-bones/3/rotation = Quaternion(0.0098681, 0.0016587226, 0.013839839, 0.99985415)
-bones/4/position = Vector3(1.3108694e-05, 152.77931, -2.5920344e-06)
-bones/4/rotation = Quaternion(0.098533496, -0.0010767041, 0.0038806326, 0.9951256)
-bones/5/position = Vector3(-9.9226445e-06, 72.82165, 32.71631)
-bones/5/rotation = Quaternion(-0.065958396, 0.011932662, -0.0014932886, 0.9977499)
-bones/6/position = Vector3(-5.534702e-06, 233.35045, 104.83663)
-bones/7/position = Vector3(-8.157306e-06, 255.81876, 3.9632646e-06)
-bones/8/position = Vector3(67.107216, 119.837, -2.9337187)
-bones/8/rotation = Quaternion(-0.71441275, -0.27335128, 0.55297184, -0.33032677)
-bones/9/position = Vector3(-2.2942226e-05, 139.90277, -3.5198493e-05)
-bones/9/rotation = Quaternion(0.3877689, 0.13709627, 0.043414515, 0.9104698)
-bones/10/position = Vector3(2.417605e-05, 244.8491, 2.151262e-05)
-bones/10/rotation = Quaternion(0.0017606554, -0.0030164255, 0.01261233, 0.99991435)
-bones/11/position = Vector3(7.940918e-06, 297.80545, 3.975017e-05)
-bones/11/rotation = Quaternion(0.051614106, -0.2849191, 0.019727468, 0.95695776)
-bones/12/position = Vector3(8.230563e-08, 62.163113, -3.4018594e-06)
-bones/12/rotation = Quaternion(0.047699686, 0.70924467, 0.04669468, 0.70179516)
-bones/13/position = Vector3(0.00012457308, 39.86501, -9.775221e-06)
-bones/13/rotation = Quaternion(0.44120023, 0.061955467, 0.11015263, 0.8884651)
-bones/14/position = Vector3(-2.3306491, 34.34747, -39.422054)
-bones/14/rotation = Quaternion(-0.035427485, 0.026599035, 0.029316846, 0.99858797)
-bones/15/position = Vector3(-4.4419303, 31.320093, -29.302778)
-bones/16/position = Vector3(7.110835e-05, 43.12008, 5.817414e-05)
-bones/17/position = Vector3(-67.10714, 119.90526, -3.6165602)
-bones/17/rotation = Quaternion(0.7072081, -0.27447662, 0.57423455, 0.30785406)
-bones/18/position = Vector3(4.5018733e-06, 139.90279, -6.4622465e-05)
-bones/18/rotation = Quaternion(0.31544808, -0.2295561, -0.06466553, 0.9184852)
-bones/19/position = Vector3(4.723401e-05, 244.79253, -1.5382539e-05)
-bones/19/rotation = Quaternion(0.008268284, 0.0029512846, -0.057792146, 0.9982901)
-bones/20/position = Vector3(1.108845e-06, 296.563, -4.272748e-05)
-bones/20/rotation = Quaternion(0.059270587, 0.17386921, 0.0025644624, 0.98298013)
-bones/21/position = Vector3(4.357016e-05, 72.00261, 5.1912324e-05)
-bones/21/rotation = Quaternion(0.036034305, -0.7781831, -0.048615992, 0.6251152)
-bones/22/position = Vector3(3.19479e-05, 35.603703, 1.3828231e-05)
-bones/22/rotation = Quaternion(0.3615168, -0.055344034, -0.13271959, 0.92121017)
-bones/23/position = Vector3(0.82321596, 37.238117, -34.439426)
-bones/23/rotation = Quaternion(0.014855949, 0.0046580434, 0.006939667, 0.99985474)
-bones/24/position = Vector3(7.3339634, 29.819944, -29.27972)
-bones/25/position = Vector3(6.8664536e-05, 42.430237, -3.0517615e-05)
-bones/26/position = Vector3(82.61711, -56.335308, 14.547745)
-bones/26/rotation = Quaternion(0.13634464, 0.07632696, 0.9837084, -0.08889412)
-bones/27/position = Vector3(-2.570622e-05, 472.74597, -3.6890608e-05)
-bones/27/rotation = Quaternion(-0.14238518, -0.014199482, 0.025576344, 0.9893789)
-bones/28/position = Vector3(2.4619847e-05, 469.61276, 8.5206775e-06)
-bones/28/rotation = Quaternion(0.4371994, -0.1230181, 0.038738847, 0.8900689)
-bones/29/position = Vector3(-7.9999794e-05, 197.6161, 5.1471994e-05)
-bones/29/rotation = Quaternion(0.3927542, -0.06870229, 0.019421775, 0.9168681)
-bones/30/position = Vector3(4.5066845e-05, 77.703865, -9.060556e-06)
-bones/31/position = Vector3(3.1645402e-05, 77.70391, -4.053117e-06)
-bones/32/position = Vector3(-82.617096, -56.335114, -19.589735)
-bones/32/rotation = Quaternion(-0.08880107, 0.019551257, 0.99551404, -0.026154049)
-bones/33/position = Vector3(-2.2826222e-05, 473.3572, 5.5070905e-06)
-bones/33/rotation = Quaternion(-0.122323655, 0.084542915, -0.019385742, 0.98869294)
-bones/34/position = Vector3(8.374729e-06, 469.8214, -1.789818e-05)
-bones/34/rotation = Quaternion(0.47740817, 0.11713633, -0.076106474, 0.8675069)
-bones/35/position = Vector3(4.7013837e-06, 199.93301, -1.8011673e-05)
-bones/35/rotation = Quaternion(0.40600282, 0.07253034, -0.017826077, 0.91081464)
-bones/36/position = Vector3(-1.687833e-05, 79.82268, -2.8610266e-06)
-bones/37/position = Vector3(-2.3690982e-05, 79.8226, 5.7220436e-06)
-
-[node name="CharacterMesh" parent="amigo/CharacterArmature/Skeleton3D" index="0" unique_id=1238785716]
-transform = Transform3D(1.24, 0, 0, 0, 2.5631452, 0.10878492, 0, -0.24680279, 1.1297747, 9.36, -6.22, 247.168)
-material_override = SubResource("ShaderMaterial_q8hib")
-material_overlay = SubResource("ShaderMaterial_etyfi")
-
-[node name="FaceMaskCensor" type="MeshInstance3D" parent="amigo/CharacterArmature/Skeleton3D" index="2" unique_id=1472302967]
-transform = Transform3D(-376.681, -31.073523, -18.741468, 22.845959, 9.319627, -305.26672, 21.214521, -561.7721, -4.027627, -25.718994, 88.7771, -1761.0934)
-visible = false
-material_override = SubResource("ShaderMaterial_fgaio")
-mesh = SubResource("ArrayMesh_kphvp")
-skeleton = NodePath("")
+[node name="Lucas" parent="." unique_id=1449570276 instance=ExtResource("58_q8hib")]
+transform = Transform3D(0.99011, 0, -0.140296, 0, 1, 0, 0.140296, 0, 0.99011, 1.2212744, -0.010482378, -2.2910507)
 
 [node name="Celular" type="StaticBody3D" parent="." unique_id=1838205517]
 transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.9659258, 2.15, 0.83, 4.36)
 script = ExtResource("89_celular")
 
 [editable path="CharacterBody3D"]
-[editable path="amigo"]

@@ -1209,9 +1209,9 @@ func _jugador_y_lucas() -> void:
 	jugador.rotation.y = PI          # mirando hacia el fondo del pasillo (+Z)
 	raiz.add_child(jugador)
 
-	var lucas: Node3D = load("res://models/characters/protas/amigo con animaciones y textura/amigo.glb").instantiate()
+	var lucas: Node3D = load("res://models/characters/protas/lucas/lucas.glb").instantiate()
 	lucas.name = "Lucas"
-	lucas.scale = Vector3.ONE * 0.094
+	lucas.scale = Vector3.ONE
 	lucas.position = Vector3(0.35, PISO_1P, 8.1)
 	lucas.rotation.y = PI            # mira hacia -Z (al jugador)
 	raiz.add_child(lucas)

@@ -27,16 +27,13 @@ func _ready() -> void:
 		for malla: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
 			malla.material_override = material
 	var ap: AnimationPlayer = null
-	var reproductores := find_children("*", "AnimationPlayer", true, false)
-	if not reproductores.is_empty():
-		ap = reproductores[0]
-	elif animaciones:
-		var modelo := get_node_or_null("Modelo")
-		if modelo:
-			ap = AnimationPlayer.new()
-			modelo.add_child(ap)
-	if ap and animaciones and not ap.has_animation_library("loco"):
-		ap.add_animation_library("loco", animaciones)
+	var modelo := get_node_or_null("Modelo") as Node3D
+	if modelo and animaciones:
+		ap = Gestos.preparar(modelo, animaciones)   # reposo y gestos ("gestos/...")
+	else:
+		var reproductores := find_children("*", "AnimationPlayer", true, false)
+		if not reproductores.is_empty():
+			ap = reproductores[0]
 	if ap and ap.has_animation(animacion):
 		ap.get_animation(animacion).loop_mode = Animation.LOOP_LINEAR
 		ap.play(animacion)

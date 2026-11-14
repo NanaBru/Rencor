@@ -5,11 +5,12 @@
   "personajes": {
     "mateo":   { "nombre": "Mateo",   "color": "#7fb2ff", "con_voz": true,  "animaciones": [] },
     "lucas":   { "nombre": "Lucas",   "color": "#ff8a65", "con_voz": true,  "animaciones": [
-      "CharacterArmature|Idle_Pose", "CharacterArmature|Waiting_Idle", "CharacterArmature|Walking",
-      "CharacterArmature|Thoughtful_Head_Nod", "CharacterArmature|Pointing_Forward",
-      "CharacterArmature|Dismissing_Gesture", "CharacterArmature|Angry_Gesture", "CharacterArmature|Closing"
+      "gestos/asentir", "gestos/desestimar", "gestos/senalar", "gestos/enojo", "gestos/mirar_suelo",
+      "gestos/hombros", "gestos/suspiro", "gestos/mirar_costado", "gestos/mano_cara"
     ] },
-    "valeria": { "nombre": "Valeria", "color": "#c792ea", "con_voz": false, "animaciones": [] },
+    "valeria": { "nombre": "Valeria", "color": "#c792ea", "con_voz": false, "animaciones": [
+      "gestos/asentir", "gestos/mirar_suelo", "gestos/mirar_costado", "gestos/suspiro"
+    ] },
     "voz":     { "nombre": "???",     "color": "#9e9e9e", "con_voz": true,  "animaciones": [], "nota": "Voz en off de la escena 0. Es Lucas, pero el jugador no lo sabe." },
     "carta":   { "nombre": "Carta de Valeria", "color": "#e6d3a3", "con_voz": false, "animaciones": [], "nota": "Texto en pantalla con letra manuscrita. Sin voz." }
   },
@@ -134,7 +135,7 @@
         { "id": "ca_232", "tipo": "evento", "eventos": [{ "nombre": "esperar", "parametros": { "segundos": 1.5 } }], "nota": "Pausa. Lucas mira el suelo un segundo.", "siguiente": "ca_233" },
         { "id": "ca_233", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Los ladrones quitaron a la única testigo. Eso dicen. Pero algo no cierra." }, "acotacion": "Con la convicción de alguien que busca justicia. O con la actuación perfecta de alguien que sabe exactamente qué pasó.", "siguiente": "ca_234" },
         { "id": "ca_234", "tipo": "linea", "personaje": "mateo", "texto": { "es": "Basta. No quiero volver a recordar eso. Ella ya no está. Eso no importa más." }, "acotacion": "La voz sube un poco, más de lo esperado. Hay algo debajo de ese enojo.", "siguiente": "ca_235" },
-        { "id": "ca_235", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Calmate, Mateo. Vamos a buscar la cápsula del tiempo y volvemos. Solo eso." }, "animacion": "CharacterArmature|Dismissing_Gesture", "siguiente": "ca_236" },
+        { "id": "ca_235", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Calmate, Mateo. Vamos a buscar la cápsula del tiempo y volvemos. Solo eso." }, "animacion": "gestos/desestimar", "siguiente": "ca_236" },
         { "id": "ca_236", "tipo": "opciones", "tiempo_limite": 0, "opciones": [
           { "id": "ca_236_a", "texto": { "es": "Bueno. Vamos." }, "siguiente": "ca_240" },
           { "id": "ca_236_b", "texto": { "es": "¿Para qué querés la cápsula? ¿Qué esperás encontrar?" }, "siguiente": "ca_240" }
@@ -175,7 +176,7 @@
           { "id": "ci_005_a", "texto": { "es": "Nunca." }, "siguiente": "ci_006" },
           { "id": "ci_005_b", "texto": { "es": "Más de las que debería." }, "siguiente": "ci_006" }
         ] },
-        { "id": "ci_006", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Yo vine una vez. Seis meses después." }, "animacion": "CharacterArmature|Thoughtful_Head_Nod", "pista": "Mentira: volvió varias veces, la segunda para esconder la carta de Valeria en la oficina.", "siguiente": "ci_007" },
+        { "id": "ci_006", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Yo vine una vez. Seis meses después." }, "animacion": "gestos/asentir", "pista": "Mentira: volvió varias veces, la segunda para esconder la carta de Valeria en la oficina.", "siguiente": "ci_007" },
         { "id": "ci_007", "tipo": "linea", "personaje": "mateo", "texto": { "es": "¿Para qué?" }, "siguiente": "ci_008" },
         { "id": "ci_008", "tipo": "linea", "personaje": "lucas", "texto": { "es": "No sé. Necesitaba ver si el lugar era igual." }, "siguiente": "ci_009" },
         { "id": "ci_009", "tipo": "evento", "eventos": [{ "nombre": "esperar", "parametros": { "segundos": 4 } }], "nota": "Silencio en el diálogo. Solo viento. Dura dos segundos más de lo cómodo." }
@@ -202,7 +203,7 @@
       "descripcion": "Lucas habla mientras camina, mirando al frente.",
       "inicio": "es_001",
       "nodos": [
-        { "id": "es_001", "tipo": "linea", "personaje": "lucas", "texto": { "es": "¿Te acordás cuando veníamos acá a los catorce?" }, "animacion": "CharacterArmature|Walking", "siguiente": "es_002" },
+        { "id": "es_001", "tipo": "linea", "personaje": "lucas", "texto": { "es": "¿Te acordás cuando veníamos acá a los catorce?" }, "siguiente": "es_002" },
         { "id": "es_002", "tipo": "linea", "personaje": "mateo", "texto": { "es": "Algo." }, "siguiente": "es_003" },
         { "id": "es_003", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Valeria siempre se asustaba cuando pasaba el tren rápido." }, "acotacion": "Sonríe un poco.", "siguiente": "es_004" },
         { "id": "es_004", "tipo": "evento", "eventos": [{ "nombre": "esperar", "parametros": { "segundos": 1.5 } }], "siguiente": "es_005" },
@@ -343,7 +344,7 @@
         { "id": "ex_116", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Necesitamos la llave del depósito para cruzar." }, "siguiente": "ex_120" },
         { "id": "ex_120", "tipo": "evento", "eventos": [{ "nombre": "esperar", "parametros": { "segundos": 1 } }], "nota": "Lucas mira el edificio.", "siguiente": "ex_121" },
         { "id": "ex_121", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Yo voy al salón del club de jardinería. Creo que ahí había una copia de la llave del depósito." }, "siguiente": "ex_122" },
-        { "id": "ex_122", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Vos fijate en la oficina de dirección. En el escritorio siempre había llaves colgadas." }, "animacion": "CharacterArmature|Pointing_Forward", "siguiente": "ex_123" },
+        { "id": "ex_122", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Vos fijate en la oficina de dirección. En el escritorio siempre había llaves colgadas." }, "animacion": "gestos/senalar", "siguiente": "ex_123" },
         { "id": "ex_123", "tipo": "linea", "personaje": "mateo", "texto": { "es": "¿Cómo sabés eso?" }, "siguiente": "ex_124" },
         { "id": "ex_124", "tipo": "linea", "personaje": "lucas", "texto": { "es": "¿No te acordás? Cuando el director nos retó por entrar sin permiso. Nos hizo esperar ahí adentro una hora." }, "acotacion": "Sonríe, como recordando algo chistoso.", "pista": "Lucas no va al club de jardinería: va directo a la oficina, donde ya dejó la carta de Valeria.", "siguiente": "ex_125" },
         { "id": "ex_125", "tipo": "evento", "eventos": [{ "nombre": "lucas_accion", "parametros": { "accion": "irse_por_el_patio" } }], "nota": "Respuesta perfecta. El jugador la acepta y se separan." }
@@ -449,7 +450,7 @@
         { "id": "cl_034", "tipo": "evento", "eventos": [{ "nombre": "esperar", "parametros": { "segundos": 1.5 } }], "siguiente": "cl_035" },
         { "id": "cl_035", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Yo la amaba. Vos la dejabas esperar." }, "eventos": [{ "nombre": "musica", "parametros": { "accion": "subir", "volumen": 0.5 } }], "nota": "La línea más injusta y difícil del juego. Tiene una parte de verdad, y Lucas la usa.", "siguiente": "cl_036" },
         { "id": "cl_036", "tipo": "linea", "personaje": "mateo", "texto": { "es": "Eso no te da derecho—" }, "siguiente": "cl_037" },
-        { "id": "cl_037", "tipo": "linea", "personaje": "lucas", "texto": { "es": "¡Ella no te eligió a vos! ¡Ella no eligió nada porque vos nunca le diste la oportunidad de elegir!" }, "acotacion": "La voz finalmente se rompe. Tres años de rencor salen juntos.", "animacion": "CharacterArmature|Angry_Gesture", "siguiente": "cl_038" },
+        { "id": "cl_037", "tipo": "linea", "personaje": "lucas", "texto": { "es": "¡Ella no te eligió a vos! ¡Ella no eligió nada porque vos nunca le diste la oportunidad de elegir!" }, "acotacion": "La voz finalmente se rompe. Tres años de rencor salen juntos.", "animacion": "gestos/enojo", "siguiente": "cl_038" },
         { "id": "cl_038", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Todo esto es tu culpa. Si vos hubieras dicho algo, si vos hubieras estado— ella estaría acá." }, "siguiente": "cl_039" },
         { "id": "cl_039", "tipo": "linea", "personaje": "lucas", "texto": { "es": "Y ahora estás acá con su carta preguntándome qué le dije, como si vos no supieras lo que sos." }, "nota": "El jugador no puede responder. No hay opciones. Mateo no dice nada.", "siguiente": "cl_050" },
         { "id": "cl_050", "tipo": "evento", "eventos": [{ "nombre": "musica", "parametros": { "accion": "cortar" } }, { "nombre": "camara", "parametros": { "accion": "caer_al_suelo" } }], "nota": "Rápido. Sin música. Sin aviso. La cámara cae; la linterna rueda iluminando las patas de los muebles.", "siguiente": "cl_051" },

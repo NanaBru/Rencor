@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/pruebas/prueba_dialogos.gd" id="1_prueba"]
 [ext_resource type="PackedScene" uid="uid://do0d81ybovc11" path="res://scenes/characters/jugador.tscn" id="2_jugador"]
-[ext_resource type="PackedScene" uid="uid://dgcarpdycefd1" path="res://models/characters/protas/amigo con animaciones y textura/amigo.glb" id="3_lucas"]
+[ext_resource type="PackedScene" path="res://models/characters/protas/lucas/lucas.glb" id="3_lucas"]
 [ext_resource type="Script" path="res://scripts/dialogos/disparador_dialogo.gd" id="4_disparador"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cielo"]
@@ -88,7 +88,7 @@ mesh = SubResource("BoxMesh_piso")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.01, 0)
 
 [node name="Lucas" parent="." instance=ExtResource("3_lucas")]
-transform = Transform3D(0.115, 0, 0, 0, 0.115, 0, 0, 0, 0.115, 0, 0, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
 
 [node name="Mesa" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.4, -1.5)

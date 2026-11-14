@@ -18,7 +18,7 @@
 [ext_resource type="FontFile" path="res://ui/fuentes/PermanentMarker.ttf" id="16_ucqmv"]
 [ext_resource type="PackedScene" path="res://scenes/characters/jugador.tscn" id="17_w2jte"]
 [ext_resource type="Script" path="res://scripts/player/jugador.gd" id="18_i7y88"]
-[ext_resource type="PackedScene" path="res://models/characters/protas/amigo con animaciones y textura/amigo.glb" id="19_kivak"]
+[ext_resource type="PackedScene" path="res://models/characters/protas/lucas/lucas.glb" id="19_kivak"]
 [ext_resource type="Script" path="res://scripts/dialogos/disparador_dialogo.gd" id="20_floqy"]
 [ext_resource type="Script" path="res://scripts/audio/viento.gd" id="21_2h7mh"]
 [ext_resource type="AudioStream" path="res://audio/sfx/puerta.mp3" id="22_cg2ge"]
@@ -6713,7 +6713,7 @@ collision_layer = 0
 script = ExtResource("18_i7y88")
 
 [node name="Lucas" type="Node3D" parent="." unique_id=1245695969 instance=ExtResource("19_kivak")]
-transform = Transform3D(-0.094, 0, -8.217741e-09, 0, 0.094, 0, 8.217741e-09, 0, -0.094, 0.35, 3.6, 8.1)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.35, 3.6, 8.1)
 
 [node name="RecorridoLucas" type="Node3D" parent="." unique_id=1967019975]
 

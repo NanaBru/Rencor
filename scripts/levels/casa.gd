@@ -14,8 +14,7 @@ extends Node3D
 
 const Cinematica = preload("res://scripts/player/cinematica_camara.gd")
 
-const ANIM_REPOSO := "CharacterArmature|Waiting_Idle"
-const ANIM_CAMINAR := "CharacterArmature|Walking"
+const Acompanante := preload("res://scripts/characters/acompanante.gd")
 
 # Despertar: dónde queda parado el jugador y hacia dónde mira
 const PARADO := Vector3(2.38, 1.1, 5.5)
@@ -33,8 +32,6 @@ const LUCAS_PASILLO := Vector3(0.7, 0.0, 3.25)     # detrás de la puerta (y: la
 const LUCAS_ADENTRO := Vector3(0.72, 0.0, 4.8)     # recién pasó la puerta
 const CUARTO := AABB(Vector3(-1.6, -1.0, 4.75), Vector3(4.1, 4.0, 3.3))   # donde se puede parar
 const DISTANCIA_CHARLA := 1.45
-const VELOCIDAD_LUCAS := 1.3                # m/s: entra tranquilo
-const VELOCIDAD_ANIMACION := 1.63           # m/s a los que camina Walking a escala 0.115
 
 signal lucas_llego
 
@@ -42,20 +39,20 @@ signal lucas_llego
 @export var segundos_hasta_llamada := 3.0
 
 @onready var jugador = $CharacterBody3D
-@onready var lucas: Node3D = $amigo
+@onready var lucas: Node3D = $Lucas
 @onready var celular = get_node_or_null("Celular")
 
 var hoja_puerta: Node3D
 var sonido_puerta: AudioStreamPlayer3D
-var _ruta: Array[Vector3] = []          # Lucas caminando: puntos que le faltan
-var _girar_hacia_jugador := 0.0         # segundos que le quedan para darse vuelta
+var _acompanante                        # Lucas caminando (scripts/characters/acompanante.gd)
+var _mirando_al_jugador := false
 
 
 func _ready() -> void:
 	if lucas:
 		# Queda registrado para los diálogos (el jugador lo mira cuando habla).
 		# Arranca oculto: todavía no llegó, primero llama por teléfono.
-		Dialogos.registrar_personaje("lucas", lucas, ANIM_REPOSO)
+		Dialogos.registrar_personaje("lucas", lucas, Gestos.REPOSO)
 		lucas.visible = false
 	_separar_hoja_puerta()
 	Dialogos.evento.connect(_al_evento)
@@ -159,15 +156,29 @@ func _lucas_entra() -> void:
 	# Cortó: unos segundos hasta que llega a la puerta
 	await get_tree().create_timer(1.4, false).timeout
 	var y := lucas.global_position.y
-	lucas.global_position = Vector3(LUCAS_PASILLO.x, y, LUCAS_PASILLO.z)
-	lucas.rotation.y = 0.0                  # mira hacia +Z: hacia el cuarto
+	var pasillo := Vector3(LUCAS_PASILLO.x, y, LUCAS_PASILLO.z)
+	var adentro := Vector3(LUCAS_ADENTRO.x, y, LUCAS_ADENTRO.z)
+	var lugar := _lugar_para_charlar(adentro, y)
+	# Camina con la captura de movimiento, como en la calle y la escuela
+	_acompanante = Acompanante.new()
+	_acompanante.name = "Acompanante"
+	add_child(_acompanante)
+	var puntos: Array[Vector3] = [pasillo, adentro, lugar]
+	if adentro.distance_to(lugar) < 0.1:
+		puntos = [pasillo, adentro]
+	_acompanante.preparar(lucas, jugador, puntos)
+	_acompanante.guiar = false
+	_acompanante.activo = false        # espera a que se abra la puerta
 	lucas.visible = true
+	Dialogos.registrar_personaje("lucas", lucas, Gestos.REPOSO)
 	_abrir_puerta()
 	await get_tree().create_timer(0.35, false).timeout
-	var adentro := Vector3(LUCAS_ADENTRO.x, y, LUCAS_ADENTRO.z)
-	var ruta: Array[Vector3] = [adentro, _lugar_para_charlar(adentro, y)]
-	_caminar(ruta)
-	await lucas_llego
+	_acompanante.activo = true
+	while _acompanante.falta() > 0.05:
+		await get_tree().process_frame
+	_acompanante.activo = false
+	_mirando_al_jugador = true
+	lucas_llego.emit()
 	Dialogos.enfocar("lucas")
 	jugador.bloquear_interaccion("casa_llamada", false)
 	Dialogos.soltar()
@@ -186,51 +197,11 @@ func _lugar_para_charlar(adentro: Vector3, y: float) -> Vector3:
 	return lugar
 
 
-func _caminar(puntos: Array[Vector3]) -> void:
-	_ruta = puntos
-	var ap := _reproductor(lucas)
-	if ap and ap.has_animation(ANIM_CAMINAR):
-		ap.get_animation(ANIM_CAMINAR).loop_mode = Animation.LOOP_LINEAR
-		ap.play(ANIM_CAMINAR, 0.35)
-
-
+# Ya en el cuarto, se queda mirando a Mateo (gira despacio si él se mueve)
 func _process(delta: float) -> void:
-	if not _ruta.is_empty():
-		_avanzar_lucas(delta)
-	elif _girar_hacia_jugador > 0.0:
-		_girar_hacia_jugador -= delta
-		var d: Vector3 = jugador.global_position - lucas.global_position
-		lucas.rotation.y = lerp_angle(lucas.rotation.y, atan2(d.x, d.z), 1.0 - exp(-5.0 * delta))
-
-
-func _avanzar_lucas(delta: float) -> void:
-	var ap := _reproductor(lucas)
-	var punto := _ruta[0]
-	var falta := punto - lucas.global_position
-	falta.y = 0.0
-	var distancia := falta.length()
-	# En el último tramo frena de a poco, con la animación al mismo ritmo
-	var velocidad := VELOCIDAD_LUCAS
-	if _ruta.size() == 1:
-		velocidad *= clampf(distancia / 0.6, 0.4, 1.0)
-	if ap:
-		ap.speed_scale = velocidad / VELOCIDAD_ANIMACION
-	if distancia > 0.001:
-		lucas.global_position += falta / distancia * minf(velocidad * delta, distancia)
-		lucas.rotation.y = lerp_angle(lucas.rotation.y, atan2(falta.x, falta.z), 1.0 - exp(-7.0 * delta))
-	if distancia < 0.04:
-		_ruta.remove_at(0)
-		if _ruta.is_empty():
-			if ap:
-				ap.speed_scale = 1.0
-				ap.play(ANIM_REPOSO, 0.5)
-			_girar_hacia_jugador = 1.2
-			lucas_llego.emit()
-
-
-func _reproductor(nodo: Node) -> AnimationPlayer:
-	var encontrados := nodo.find_children("*", "AnimationPlayer", true, false)
-	return encontrados[0] as AnimationPlayer if not encontrados.is_empty() else null
+	if _mirando_al_jugador and _acompanante and _acompanante.raiz:
+		var raiz: Node3D = _acompanante.raiz
+		raiz.mover(raiz.global_position, jugador.global_position - raiz.global_position, 3.0, delta)
 
 
 # ----------------------------------------------------------

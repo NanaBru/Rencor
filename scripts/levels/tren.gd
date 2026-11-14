@@ -26,6 +26,7 @@ const ESCENA_SIGUIENTE := "res://scenes/levels/patio_escuela.tscn"
 const CAJA_VAGON := AABB(Vector3(-10.5, -6.5, 24.0), Vector3(5.0, 7.0, 25.0))
 const METRO := preload("res://models/modelos organizados/via del tren/otra via del tren/metro.glb")
 const AmbienteTren := preload("res://scripts/audio/ambiente_tren.gd")
+const LOCOMOCION_LUCAS := preload("res://models/animaciones/locomocion_lucas.res")
 
 # Estación de llegada: la misma del modelo, en espejo a lo largo (Z), así el andén sigue
 # del lado de la puerta pero no es igual a la de salida. Ya parado el tren, la estación va
@@ -95,7 +96,8 @@ func _ready() -> void:
 		_energia_vagon.append(luz.light_energy)
 	anden.visible = false   # aparece lejos al frenar y llega con el tren
 
-	Dialogos.registrar_personaje("lucas", lucas, "CharacterArmature|Waiting_Idle")
+	Gestos.preparar(lucas, LOCOMOCION_LUCAS)
+	Dialogos.registrar_personaje("lucas", lucas, Gestos.REPOSO)
 	Dialogos.evento.connect(_al_evento)
 	Dialogos.conversacion_terminada.connect(_al_terminar_conversacion)
 

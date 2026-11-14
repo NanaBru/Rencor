@@ -20,10 +20,10 @@ extends Node3D
 # ============================================================
 
 const Acompanante := preload("res://scripts/characters/acompanante.gd")
-const MODELO_LUCAS := preload("res://models/characters/protas/amigo con animaciones y textura/amigo.glb")
+const MODELO_LUCAS := preload("res://models/characters/protas/lucas/lucas.glb")
 const VIENTO := preload("res://scripts/audio/viento.gd")
 
-const ESCALA_LUCAS := 0.094
+const ESCALA_LUCAS := 1.0
 const REJA := Vector3(-22.0, 0.0, -4.6)        # el paso de la entrada del patio (y se calcula)
 const EDIFICIO := Vector3(-25.7, 2.5, -34.7)    # la puerta: adonde mira Lucas
 
@@ -66,7 +66,7 @@ func _ready() -> void:
 	datos[PARADA_PATIO] = {"espera": "dialogo:escuela_patio", "mira": EDIFICIO}
 	_acompanante.preparar(_lucas, jugador, puntos, datos)
 	_acompanante.llego.connect(_al_llegar)
-	Dialogos.registrar_personaje("lucas", _lucas, "CharacterArmature|Waiting_Idle")
+	Dialogos.registrar_personaje("lucas", _lucas, Gestos.REPOSO)
 	Dialogos.evento.connect(_al_evento)
 	_sonidos()
 

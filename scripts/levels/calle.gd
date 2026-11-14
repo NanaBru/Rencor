@@ -21,12 +21,12 @@ extends Node3D
 #   - Al bajar la escalera del subte, fundido y estación.
 # ============================================================
 
-const ANIM_REPOSO := "CharacterArmature|Waiting_Idle"
+const ANIM_REPOSO := Gestos.REPOSO
 const ESCENA_SIGUIENTE := "res://scenes/levels/estacion_de_tren.tscn"
 const CHARLA_ESQUINA := "ciudad_camino"
 
 const NPC_CAMINANTE := preload("res://scripts/characters/npc_caminante.gd")
-const LOCOMOCION_LUCAS := preload("res://models/animaciones/locomocion_amigo.res")
+const LOCOMOCION_LUCAS := preload("res://models/animaciones/locomocion_lucas.res")
 
 const PASO_LUCAS := 1.35            # m/s: su ritmo, paseando
 const PASO_APURADO := 2.3           # si el jugador lo alcanza, apura (camina rápido, no corre)
@@ -124,7 +124,7 @@ func _preparar_recorrido() -> void:
 
 # Lucas camina con la misma captura de movimiento que el jugador (CuerpoProcedural):
 # el modelo pasa a estar adentro de un cuerpo, y el cuerpo adentro de una raíz que
-# mueve esta escena. Parado, sigue usando sus animaciones (Waiting_Idle, los gestos).
+# mueve esta escena. Parado, usa el reposo y los gestos de Gestos (scripts/characters/gestos.gd).
 func _preparar_cuerpo_lucas() -> void:
 	var raiz := Node3D.new()
 	raiz.set_script(NPC_CAMINANTE)
@@ -140,6 +140,7 @@ func _preparar_cuerpo_lucas() -> void:
 	cuerpo.add_child(lucas)
 	# las animaciones miran a +Z y el cuerpo a -Z
 	lucas.transform = Transform3D(Basis(Vector3.UP, PI).scaled(Vector3.ONE * escala), Vector3.ZERO)
+	Gestos.preparar(lucas, LOCOMOCION_LUCAS)   # parado: reposo y gestos de los diálogos
 	raiz.add_child(cuerpo)
 	add_child(raiz)
 	_lucas_raiz = raiz
